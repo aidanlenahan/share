@@ -6,7 +6,8 @@ Each group needs a practice file (`**N.** stem`, four `- A.`..`- D.` options, th
 `## Answer Key` with `**N. X.** explanation`) and a Quizlet flashcard file
 (`term\\wd\\definition\\ww\\...`). Reference-dropdown content lives in tools/ref.json.
 
-Open-ended groups (no flashcard file, cards=None) use `**N.** stem` with no options, and
+Groups may omit flashcards (cards=None). A file with `- A.` options is parsed as multiple
+choice either way; open-ended groups (no options) use `**N.** stem` with no options, and
 `**N.**` on its own line in the Answer Key followed by the worked solution. Math is KaTeX:
 \\( inline \\) and $$ display $$ (single $ is left alone so dollar amounts stay plain text).
 """
@@ -16,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TOOLS = ROOT / "tools"
 
-SUBJECTS = [("chem", "Chemistry"), ("psych", "Psychology"), ("chem2", "Chem 11-15"), ("calc", "Calc")]
+SUBJECTS = [("chem", "Chemistry"), ("psych", "Psychology"), ("chem2", "Chem Archive"), ("calc", "Calc")]
 GROUPS = [
     # subject, slug, tab name, practice file, flashcard file, Quizlet URL
     ("chem", "7-8", "Lectures 7–8", "chem/Lectures_7-8_Practice_Problems.md", "chem/flashcards/Lectures_7-8_Flashcards.txt",
@@ -31,8 +32,13 @@ GROUPS = [
      "https://quizlet.com/1227000552/mya-chem-chapter-13-flash-cards/"),
     ("chem", "8-9", "Lectures 8–9", "chem/Lectures_8-9_Practice_Problems.md", "chem/flashcards/Lectures_8-9_Flashcards.txt",
      "https://quizlet.com/1227360162/mya-chem-lectures-8-9-flash-cards"),
+    ("chem", "12-13", "Lectures 12–13", "chem/Lectures_12-13_Practice_Problems.md", None, None),
+    ("chem", "14-15", "Lectures 14–15", "chem/Lectures_14-15_Practice_Problems.md", None, None),
+    ("chem", "16-17", "Lectures 16–17", "chem/Lectures_16-17_Practice_Problems.md", None, None),
+    ("chem", "12-17", "Lectures 12–17", "chem/Lectures_12-17_Practice_Exam.md", None, None),
     ("psych", "psych-3-5", "Chapters 3–5", "psych/Psych_Ch3-5_Practice_Exam.md", "psych/flashcards/Psych_Ch3-5_Flashcards.txt",
      "https://quizlet.com/1230928513/"),
+    ("psych", "psych-social", "Social Psych", "psych/Psych_Social_Practice_Exam.md", None, None),
     ("chem2", "l12", "Lecture 12", "chem/Lecture_12_Practice_Problems.md", "chem/flashcards/Lecture_12_Flashcards.txt",
      "https://quizlet.com/1235720323/mya-chem-lecture-12-flash-cards"),
     ("chem2", "l13", "Lecture 13", "chem/Lecture_13_Practice_Problems.md", "chem/flashcards/Lecture_13_Flashcards.txt",
@@ -177,7 +183,8 @@ def main():
     for subject, slug, name, exam, cards, quizlet in GROUPS:
         if not (ROOT / exam).exists() or (cards and not (ROOT / cards).exists()):
             print(f"SKIP {slug}: missing {exam if not (ROOT / exam).exists() else cards}"); continue
-        secs = parse(ROOT / exam) if cards else parse_open(ROOT / exam)
+        mcq = bool(cards) or re.search(r"^\s*-\s*A\.\s", (ROOT / exam).read_text(encoding="utf-8"), re.M)
+        secs = parse(ROOT / exam) if mcq else parse_open(ROOT / exam)
         n = sum(len(s["qs"]) for s in secs)
         ncards = 0
         if cards:
@@ -187,7 +194,7 @@ def main():
         r = ref.get(slug, {})
         data.append({"subject": subject, "slug": slug, "name": name, "title": r.get("subtitle", ""),
                      "intro": r.get("ref_html", ""), "sections": secs, "count": n, "cards": ncards, "quizlet": quizlet,
-                     **({"open": True} if not cards else {})})
+                     **({"open": True} if not mcq else {})})
         print(f"{subject:6} {slug:10} {n:3} questions {ncards:4} cards")
     present = {g["subject"] for g in data}
     payload = {"subjects": [{"id": i, "name": nm} for i, nm in SUBJECTS if i in present], "groups": data}
