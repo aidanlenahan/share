@@ -68,22 +68,25 @@ body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Instrument S
 svg.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .wrap{max-width:780px;margin:0 auto;padding:0 16px}
 
-header{position:sticky;top:0;z-index:5;background:color-mix(in oklch,var(--bg) 92%,transparent);backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--line)}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 10px}
+header{position:sticky;top:0;z-index:6;background:color-mix(in oklch,var(--bg) 92%,transparent);backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--line);transition:transform .35s var(--ease)}
+/* Auto-hiding header: slides away while scrolling down, back on scroll up / top-edge hover / focus. */
+body.hdr-hidden header{transform:translateY(-100%)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0 8px}
 .top .subj{margin-left:auto}
 .subj button{font-weight:600}
 .brand{font-size:19px;font-weight:600;letter-spacing:-.01em;margin:0}
 .iconbtn{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
 .iconbtn:hover{color:var(--text);border-color:var(--line-strong)}
-nav{display:grid;grid-template-columns:repeat(var(--n,5),minmax(max-content,1fr));overflow-x:auto;scrollbar-width:none;gap:4px;padding:4px;margin-bottom:12px;background:var(--sunken);border-radius:12px}
-nav button{white-space:nowrap;border:0;background:transparent;color:var(--muted);border-radius:9px;padding:8px 6px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .25s var(--ease),color .25s var(--ease)}
+nav{display:grid;grid-template-columns:repeat(var(--n,5),minmax(max-content,1fr));overflow-x:auto;scrollbar-width:none;gap:4px;padding:4px;margin-bottom:10px;background:var(--sunken);border-radius:12px}
+nav button{white-space:nowrap;border:0;background:transparent;color:var(--muted);border-radius:9px;padding:7px 6px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .25s var(--ease),color .25s var(--ease)}
 nav button:hover{color:var(--text)}
 nav button .dot{width:8px;height:8px;border-radius:50%;background:var(--gc)}
 nav button[aria-selected="true"]{background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
 nav .short{display:none}
 nav small{font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
 
-main{padding:36px 0 96px}
+main{padding:28px 0 96px}
+.side{min-width:0}
 .intro h2{font-size:clamp(30px,6vw,42px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;font-weight:600}
 .intro p{margin:0;color:var(--muted);max-width:62ch;font-size:17px}
 .meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:22px 0 0}
@@ -106,20 +109,44 @@ details.ref h4 + .flist{margin-bottom:14px}
 .flist li + li{border-top:1px solid var(--line)}
 .flist li:nth-child(even){background:var(--sunken)}
 
-.bar{position:sticky;top:var(--hh,112px);z-index:4;background:var(--bg);padding:16px 0 14px;margin:20px 0 4px;border-bottom:1px solid var(--line)}
-.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.bar{position:sticky;top:var(--top,0px);z-index:4;background:var(--bg);padding:10px 0 8px;margin:20px 0 4px;border-bottom:1px solid var(--line);transition:top .35s var(--ease)}
+.controls{display:flex;gap:8px;align-items:center}
+.controls .tools{margin-left:auto}
 .seg{display:inline-flex;padding:3px;background:var(--sunken);border-radius:10px;gap:2px}
-.seg button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:14px;font-weight:500;padding:6px 11px;border-radius:8px;cursor:pointer}
+.seg button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:14px;font-weight:500;padding:6px 11px;border-radius:8px;cursor:pointer;white-space:nowrap}
 .seg button:hover{color:var(--text)}
 .seg button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
-.tools{display:flex;gap:6px}
-.tool{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:14px;font-weight:500;padding:6px 11px;border-radius:9px;cursor:pointer}
+.tools{display:flex;gap:6px;align-items:center}
+.tool{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:14px;font-weight:500;padding:6px 11px;border-radius:9px;cursor:pointer;white-space:nowrap}
 .tool:hover{border-color:var(--line-strong)}
 .tool[aria-pressed="true"]{border-color:var(--gc);color:var(--gc)}
-.prog{height:6px;border-radius:99px;background:var(--sunken);overflow:hidden;display:flex;margin-top:14px}
+/* Collapsed nav: a small pill in the control bar (zero extra height) that brings the nav back. */
+.ctx{display:none;align-items:center;gap:6px;flex:none;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:13.5px;font-weight:600;padding:6px 8px 6px 10px;border-radius:9px;cursor:pointer;white-space:nowrap;animation:pop .22s var(--ease) both}
+.ctx:hover{border-color:var(--line-strong)}
+.ctx .dot{width:8px;height:8px;border-radius:50%;background:var(--gc)}
+.ctx svg{color:var(--muted)}
+body.hdr-hidden .ctx{display:inline-flex}
+.mwrap{position:relative;display:flex}
+.acts{display:flex;gap:6px}
+#morebtn{display:none;position:relative}
+#morebtn .pip{position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:var(--gc)}
+.fwrap{position:relative}
+#fbtn[aria-expanded="true"]{border-color:var(--gc);background:var(--gc-soft)}
+#fbtn .badge{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--gc);color:var(--on-accent);font-size:11.5px;font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
+.fpop{position:absolute;right:0;top:calc(100% + 8px);z-index:7;width:min(360px,calc(100vw - 24px));background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px oklch(20% 0.02 260 / .18),var(--shadow);padding:14px;animation:pop .22s var(--ease) both;transform-origin:top right}
+.fpop[hidden]{display:none}
+@keyframes pop{from{opacity:0;transform:translateY(-4px) scale(.98)}to{opacity:1;transform:none}}
+.fpop h4{margin:0 0 8px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.fpop .seg{display:flex;width:100%}
+.fpop .seg button{flex:1;padding:6px 4px}
+.fpop .tags{margin-top:0}
+.fpop .fsec + .fsec{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.fpop .keys{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.meter{display:flex;align-items:center;gap:14px;margin-top:9px}
+.prog{flex:1;min-width:60px;height:5px;border-radius:99px;background:var(--sunken);overflow:hidden;display:flex}
 .prog i{display:block;height:100%;transition:width .5s var(--ease)}
 .prog .g{background:var(--good)} .prog .b{background:var(--bad)} .prog .a{background:var(--gc)}
-.stats{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;font-size:14px;margin-top:8px;color:var(--muted);font-variant-numeric:tabular-nums}
+.stats{display:flex;gap:6px 14px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .stats b{color:var(--text);font-weight:600}
 .stats .s-good{color:var(--good)} .stats .s-bad{color:var(--bad)}
 
@@ -169,7 +196,7 @@ code{background:var(--sunken);padding:1px 5px;border-radius:5px;font-size:.92em}
 .flag:hover{opacity:1;border-color:var(--line)}
 .flag[aria-pressed="true"]{opacity:1;color:var(--gc)}
 .flag[aria-pressed="true"] svg{fill:currentColor}
-.keys{margin-top:8px;font-size:12.5px;color:var(--muted)}
+.keys{font-size:12.5px;color:var(--muted)}
 .keys kbd{font:inherit;font-size:11.5px;font-weight:600;border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--surface);color:var(--text)}
 @media (hover:none){.keys{display:none}}
 .undo{display:inline-flex;align-items:center;gap:6px;margin-top:10px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:inherit;font-size:13px;font-weight:500;padding:5px 10px;border-radius:8px;cursor:pointer}
@@ -188,18 +215,46 @@ code{background:var(--sunken);padding:1px 5px;border-radius:5px;font-size:.92em}
 .self{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 .self .tool[data-v="R"][aria-pressed="true"]{border-color:var(--good);color:var(--good);background:var(--good-soft)}
 .self .tool[data-v="W"][aria-pressed="true"]{border-color:var(--bad);color:var(--bad);background:var(--bad-soft)}
-@media (max-width:420px){.brand{display:none}}
+@media (max-width:420px){
+  .brand{display:none}
+  .top{gap:8px}
+  .top .subj{min-width:0;overflow-x:auto;scrollbar-width:none}
+  .subj button{padding:6px 8px;font-size:13.5px}
+}
 @media (max-width:620px){
   nav .full{display:none} nav .short{display:inline}
-  nav button{padding:8px 4px;gap:6px;font-size:14px}
-  main{padding-top:26px}
-  .bar{position:static}
+  nav button{padding:7px 4px;gap:6px;font-size:14px}
+  main{padding-top:22px}
   nav small{display:none}
   .q{padding:16px}
-  .controls{gap:8px}
+  .controls{gap:6px}
   .seg button{padding:6px 9px}
+  .controls .lg{display:none}
+  #morebtn{display:inline-flex}
+  .mwrap.open #morebtn{border-color:var(--gc);background:var(--gc-soft)}
+  .acts{display:none;position:absolute;right:0;top:calc(100% + 8px);z-index:7;flex-direction:column;gap:2px;min-width:180px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 12px 40px oklch(20% 0.02 260 / .18),var(--shadow);animation:pop .22s var(--ease) both}
+  .mwrap.open .acts{display:flex}
+  .acts .tool{border-color:transparent;justify-content:flex-start;padding:9px 10px;width:100%}
+  .acts .tool span{display:inline}
+  .acts .tool[aria-pressed="true"]{background:var(--gc-soft)}
   .tool span{display:none}
+  .tool{padding:7px 9px}
   .self .tool span{display:inline}
+  .meter{flex-wrap:wrap;gap:6px}
+  .prog{flex-basis:100%}
+  .stats{width:100%;justify-content:space-between}
+}
+/* Desktop: intro and reference move to a sticky left column so questions start at the top. */
+@media (min-width:1100px){
+  .wrap{max-width:1240px;padding:0 28px}
+  main.wrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:44px;align-items:start}
+  .side{position:sticky;top:calc(var(--top,0px) + 20px);max-height:calc(100vh - var(--top,0px) - 40px);overflow-y:auto;scrollbar-width:thin;padding:6px 6px 12px 0;transition:top .35s var(--ease),max-height .35s var(--ease)}
+  .intro h2{font-size:34px}
+  .intro p{font-size:15.5px}
+  .meta{margin-top:16px;gap:10px}
+  details.ref{margin-top:18px}
+  details.ref .body{font-size:14px}
+  .col .bar{margin-top:0}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -216,6 +271,8 @@ code{background:var(--sunken);padding:1px 5px;border-radius:5px;font-size:.92em}
   <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4"/><path d="M6 4h11l-2 4 2 4H6"/></symbol>
   <symbol id="i-redo" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></symbol>
+  <symbol id="i-filter"viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M8 7h7"/></symbol>
 </svg>
 <header>
@@ -253,6 +310,7 @@ function setSubject(id){
 setSubject(state.subject);
 const save = () => store.set('mya-chem-v2', state);
 let fresh = null; // question number whose explanation was just revealed
+let filtersOpen = false; // Filters popover stays open across re-renders until dismissed
 // KaTeX: \( inline \) and $$ display $$ only, so plain dollar amounts in chem/psych text are untouched.
 const typeset = el => { if(el && window.renderMathInElement) renderMathInElement(el, {delimiters:[
   {left:'$$', right:'$$', display:true}, {left:'\\[', right:'\\]', display:true}, {left:'\\(', right:'\\)', display:false}], throwOnError:false}); };
@@ -279,6 +337,7 @@ PAYLOAD.subjects.forEach(x => {
   };
   subjBox.appendChild(b);
 });
+const shortName = g => g.name.replace(/^Lectures? /, 'L ').replace(/^Chapter /, 'Ch ');
 function buildTabs(){
  tabs.innerHTML = '';
  tabs.style.setProperty('--n', DATA.length);
@@ -286,8 +345,7 @@ function buildTabs(){
  DATA.forEach((g, i) => {
   const b = document.createElement('button');
   b.setAttribute('role','tab'); b.style.setProperty('--gc', COLOR_OF[g.slug][0]);
-  const short = g.name.replace(/^Lectures? /, 'L ').replace(/^Chapter /, 'Ch ');
-  b.innerHTML = `<span class="dot"></span><span class="full">${g.name}</span><span class="short">${short}</span><small>${g.count}</small>`;
+  b.innerHTML = `<span class="dot"></span><span class="full">${g.name}</span><span class="short">${shortName(g)}</span><small>${g.count}</small>`;
   b.onclick = () => {
     if(state.tab === i) return;
     state.scroll ||= {}; state.scroll[DATA[state.tab].slug] = Math.round(scrollY);
@@ -298,6 +356,49 @@ function buildTabs(){
  });
 }
 buildTabs();
+
+// Header: hides while scrolling down; returns via the arrow pill, near the top, on keyboard focus, or (touch) on scroll up.
+const header = document.querySelector('header');
+let hdrHidden = false, lastY = scrollY, hideTimer;
+function setTop(){ document.documentElement.style.setProperty('--top', (hdrHidden ? 0 : header.offsetHeight) + 'px'); }
+function showHeader(v){
+  clearTimeout(hideTimer);
+  if(v === !hdrHidden) return;
+  // Collapse even if the nav was the last thing tapped/focused; drop that focus so it can't re-open it.
+  if(!v && header.contains(document.activeElement)) document.activeElement.blur();
+  hdrHidden = !v; document.body.classList.toggle('hdr-hidden', hdrHidden); setTop();
+}
+// Desktop (mouse): once collapsed, the nav re-opens only from the arrow pill in the control bar.
+// Touch: scrolling up also re-opens it.
+const desktopNav = matchMedia('(hover:hover) and (pointer:fine)');
+addEventListener('scroll', () => {
+  const y = scrollY, dy = y - lastY;
+  if(y < 80) showHeader(true);
+  else if(dy > 6) showHeader(false);
+  else if(dy < -10 && !desktopNav.matches) showHeader(true);
+  if(Math.abs(dy) > 6 || y < 80) lastY = y;
+}, {passive:true});
+header.addEventListener('focusin', () => showHeader(true));
+addEventListener('resize', setTop);
+// Close the Filters popover on an outside click or Escape.
+function closeFilters(){
+  if(!filtersOpen) return; filtersOpen = false;
+  const p = document.getElementById('fpop'), b = document.getElementById('fbtn');
+  if(p) p.hidden = true; if(b) b.setAttribute('aria-expanded', false);
+}
+function closeMore(){
+  const w = document.querySelector('.mwrap.open'); if(!w) return false;
+  w.classList.remove('open'); w.querySelector('#morebtn').setAttribute('aria-expanded', false); return true;
+}
+addEventListener('pointerdown', e => {
+  if(filtersOpen && !e.target.closest('.fwrap')) closeFilters();
+  if(!e.target.closest('.mwrap')) closeMore();
+});
+addEventListener('keydown', e => {
+  if(e.key !== 'Escape') return;
+  if(filtersOpen){ closeFilters(); document.getElementById('fbtn')?.focus(); }
+  else if(closeMore()) document.getElementById('morebtn')?.focus();
+});
 
 const allQs = g => g.sections.flatMap(s => s.qs);
 function graded(gs, q){
@@ -316,8 +417,9 @@ function render(){
   root.style.setProperty('--gc', COLOR_OF[g.slug][0]); root.style.setProperty('--gc-soft', COLOR_OF[g.slug][1]);
   const open = !!g.open, exam = !open && state.mode === 'exam';
   const main = document.getElementById('main');
+  const nTags = tagsOf(g).length, active = (gs.filter !== 'all') + (gs.tag ? 1 : 0);
   main.innerHTML = `
-    <section class="intro">
+    <aside class="side"><section class="intro">
       <h2 class="serif">${g.name}</h2>
       <p>${subtitle(g)}</p>
       <div class="meta">
@@ -325,33 +427,53 @@ function render(){
         <span class="counts">${g.cards ? `<b>${g.cards}</b> flashcards · ` : ''}<b>${g.count}</b> ${open ? 'open-ended problems with worked solutions' : 'practice problems'}</span>
       </div>
       ${g.intro.trim() ? `<details class="ref"><summary>${g.subject === 'psych' ? 'Key frameworks' : open ? 'Strategy and formulas' : 'Formulas and constants'}${icon('chev','i chev')}</summary><div class="body">${g.intro}</div></details>` : ''}
-    </section>
+    </section></aside>
+    <div class="col">
     <div class="bar">
       <div class="controls">
+        <button class="ctx" id="ctx" title="Show subjects and sets" aria-label="Show navigation (${g.name})"><span class="dot"></span><span>${shortName(g)}</span>${icon('chev')}</button>
         ${open ? '' : `<div class="seg" role="group" aria-label="Quiz mode">
-          <button data-mode="instant" aria-pressed="${!exam}">Instant feedback</button>
-          <button data-mode="exam" aria-pressed="${exam}">Exam mode</button>
+          <button data-mode="instant" aria-pressed="${!exam}">Instant<span class="lg"> feedback</span></button>
+          <button data-mode="exam" aria-pressed="${exam}">Exam<span class="lg"> mode</span></button>
         </div>`}
-        <div class="seg" role="group" aria-label="Filter questions">
-          <button data-f="all" aria-pressed="${gs.filter==='all'}">All</button>
-          <button data-f="open" aria-pressed="${gs.filter==='open'}">${open ? 'Not graded' : 'Unanswered'}</button>
-          <button data-f="missed" aria-pressed="${gs.filter==='missed'}">Missed</button>
-          <button data-f="flagged" aria-pressed="${gs.filter==='flagged'}">Flagged</button>
-        </div>
         <div class="tools">
-          <button class="tool" id="retry" title="Clear only the questions you missed, so you can try them again">${icon('redo')}<span>Retry missed</span></button>
-          <button class="tool" id="shuffle" aria-pressed="${!!gs.order}" title="Shuffle question order">${icon('shuffle')}<span>Shuffle</span></button>
-          <button class="tool" id="reset" title="Clear answers for this group">${icon('reset')}<span>Reset</span></button>
+          <div class="mwrap">
+            <button class="tool" id="morebtn" aria-expanded="false" aria-controls="acts" aria-label="More actions" title="More actions">${icon('more')}${gs.order ? '<i class="pip"></i>' : ''}</button>
+            <div class="acts" id="acts">
+              <button class="tool" id="retry" title="Clear only the questions you missed, so you can try them again" aria-label="Retry missed">${icon('redo')}<span>Retry missed</span></button>
+              <button class="tool" id="shuffle" aria-pressed="${!!gs.order}" title="Shuffle question order" aria-label="Shuffle">${icon('shuffle')}<span>Shuffle</span></button>
+              <button class="tool" id="reset" title="Clear answers for this group" aria-label="Reset">${icon('reset')}<span>Reset</span></button>
+            </div>
+          </div>
+          <div class="fwrap">
+            <button class="tool" id="fbtn" aria-expanded="${filtersOpen}" aria-controls="fpop" aria-label="Filters" title="Filter questions">${icon('filter')}<span>Filters</span>${active ? `<i class="badge">${active}</i>` : ''}</button>
+            <div class="fpop" id="fpop" role="dialog" aria-label="Filters" ${filtersOpen ? '' : 'hidden'}>
+              <div class="fsec"><h4>Show</h4>
+                <div class="seg" role="group" aria-label="Filter questions">
+                  <button data-f="all" aria-pressed="${gs.filter==='all'}">All</button>
+                  <button data-f="open" aria-pressed="${gs.filter==='open'}">${open ? 'Not graded' : 'Unanswered'}</button>
+                  <button data-f="missed" aria-pressed="${gs.filter==='missed'}">Missed</button>
+                  <button data-f="flagged" aria-pressed="${gs.filter==='flagged'}">Flagged</button>
+                </div>
+              </div>
+              ${nTags ? `<div class="fsec"><h4>${g.subject === 'psych' ? 'Chapter' : 'Lecture'}</h4><div class="tags" id="tags"></div></div>` : ''}
+              <div class="keys">${open ? 'Keys: <kbd>S</kbd> show or hide solution · <kbd>F</kbd> flag · <kbd>N</kbd> next not graded' : 'Keys: <kbd>A</kbd>–<kbd>D</kbd> answer · <kbd>F</kbd> flag · <kbd>N</kbd> next unanswered'}</div>
+            </div>
+          </div>
         </div>
       </div>
-      ${tagsOf(g).length ? `<div class="tags" id="tags"></div>` : ''}
-      <div class="prog" id="prog"></div>
-      <div class="stats" id="stats"></div>
-      <div class="keys">${open ? 'Keys: <kbd>S</kbd> show or hide solution · <kbd>F</kbd> flag · <kbd>N</kbd> next not graded' : 'Keys: <kbd>A</kbd>–<kbd>D</kbd> answer · <kbd>F</kbd> flag · <kbd>N</kbd> next unanswered'}</div>
+      <div class="meter"><div class="prog" id="prog"></div><div class="stats" id="stats"></div></div>
     </div>
     <div id="qs"></div>
-    ${exam && !gs.submitted ? `<div class="submit"><button class="quizlet" id="submit">Submit and grade</button></div>` : ''}`;
-  root.style.setProperty('--hh', document.querySelector('header').offsetHeight + 'px');
+    ${exam && !gs.submitted ? `<div class="submit"><button class="quizlet" id="submit">Submit and grade</button></div>` : ''}
+    </div>`;
+  setTop();
+
+  const fbtn = main.querySelector('#fbtn'), fpop = main.querySelector('#fpop');
+  fbtn.onclick = () => { filtersOpen = !filtersOpen; fpop.hidden = !filtersOpen; fbtn.setAttribute('aria-expanded', filtersOpen); };
+  const mwrap = main.querySelector('.mwrap'), more = main.querySelector('#morebtn');
+  more.onclick = () => more.setAttribute('aria-expanded', mwrap.classList.toggle('open'));
+  main.querySelector('#ctx').onclick = () => showHeader(true);
 
   main.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => {
     if(state.mode === b.dataset.mode) return;
@@ -359,7 +481,7 @@ function render(){
     ALL.forEach(x => { state.groups[x.slug].submitted = false; });
     fresh = null; save(); render();
   });
-  main.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { gs.filter = b.dataset.f; fresh = null; save(); render(); });
+  main.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { gs.filter = b.dataset.f; fresh = null; save(); render(); main.querySelector(`[data-f="${b.dataset.f}"]`).focus(); });
   main.querySelector('#reset').onclick = () => {
     if(!confirm(`Clear all answers for ${g.name}?`)) return;
     gs.answers = {}; gs.revealed = {}; gs.submitted = false; fresh = null; save(); render();
@@ -386,6 +508,12 @@ function render(){
   if(open) typeset(main.querySelector('.intro'));
 }
 
+function updateBadge(gs){
+  const b = document.getElementById('fbtn'); if(!b) return;
+  const n = (gs.filter !== 'all') + (gs.tag ? 1 : 0);
+  b.querySelector('.badge')?.remove();
+  if(n) b.insertAdjacentHTML('beforeend', `<i class="badge">${n}</i>`);
+}
 const tagsOf = g => [...new Set(allQs(g).map(q => q.tag).filter(Boolean))];
 function drawTags(g, gs){
   const box = document.getElementById('tags');
@@ -398,7 +526,7 @@ function drawTags(g, gs){
     return `<span class="pct ${cls}">${pct === null ? qs.length + ' Qs' : pct + '%'}</span>`;
   };
   box.innerHTML = ['', ...tagsOf(g)].map(t => `<button class="chip" data-tag="${t}" aria-pressed="${gs.tag === t}">${t || 'All'}${stat(t)}</button>`).join('');
-  box.querySelectorAll('.chip').forEach(b => b.onclick = () => { gs.tag = b.dataset.tag; fresh = null; save(); drawQs(g, gs); drawTags(g, gs); });
+  box.querySelectorAll('.chip').forEach(b => b.onclick = () => { gs.tag = b.dataset.tag; fresh = null; save(); drawQs(g, gs); drawTags(g, gs); updateBadge(gs); box.querySelector(`[data-tag="${b.dataset.tag}"]`).focus(); });
 }
 function drawStats(g, gs){
   drawTags(g, gs);
@@ -506,7 +634,7 @@ function qHTML(gs, q){
 render();
 
 // Keyboard: A-D / 1-4 answer the question in view, F flags it, N jumps to the next unanswered one.
-const topEdge = () => document.querySelector('header').offsetHeight + (innerWidth > 620 ? document.querySelector('.bar').offsetHeight : 0);
+const topEdge = () => (hdrHidden ? 0 : header.offsetHeight) + document.querySelector('.bar').offsetHeight;
 const inView = sel => [...document.querySelectorAll(sel)].find(el => el.getBoundingClientRect().bottom > topEdge() + 60);
 addEventListener('keydown', e => {
   if(e.ctrlKey || e.metaKey || e.altKey || /input|textarea|select/i.test(e.target.tagName)) return;
