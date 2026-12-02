@@ -36,6 +36,8 @@ GROUPS = [
     ("chem", "14-15", "Lectures 14–15", "chem/Lectures_14-15_Practice_Problems.md", None, None),
     ("chem", "16-17", "Lectures 16–17", "chem/Lectures_16-17_Practice_Problems.md", None, None),
     ("chem", "12-17", "Lectures 12–17", "chem/Lectures_12-17_Practice_Exam.md", None, None),
+    ("chem", "mixed", "Mixed Review", "chem/Chem_Mixed_Review_Exam.md", None, None),
+    ("chem", "concept", "Concept Review", "chem/Chem_Concept_Review_Exam.md", None, None),
     ("psych", "psych-3-5", "Chapters 3–5", "psych/Psych_Ch3-5_Practice_Exam.md", "psych/flashcards/Psych_Ch3-5_Flashcards.txt",
      "https://quizlet.com/1230928513/"),
     ("psych", "psych-social", "Social Psych", "psych/Psych_Social_Practice_Exam.md", None,
@@ -96,8 +98,8 @@ def block(lines):
     return "".join(out)
 
 QSTART = re.compile(r"^\*\*(\d+)\.\*\*\s*(.*)$")
-OPT = re.compile(r"^\s*[-*]?\s*\(?([A-D])[.)]\s+(.*)$")
-ANS = re.compile(r"^\*\*(\d+)\.\s*\(?([A-D])\)?[.:]?\*\*\s*(.*)$")
+OPT = re.compile(r"^\s*[-*]?\s*\(?([A-E])[.)]\s+(.*)$")
+ANS = re.compile(r"^\*\*(\d+)\.\s*\(?([A-E])\)?[.:]?\*\*\s*(.*)$")
 
 def parse(path):
     text = path.read_text(encoding="utf-8").splitlines()
@@ -132,11 +134,12 @@ def parse(path):
         tag = (("Ch " if m.group(1) == "Chapter" else "L ") + m.group(2)) if m else ""
         qs = []
         for q in s["qs"]:
-            assert set(q["opts"]) == set("ABCD"), (path.name, q["n"], sorted(q["opts"]))
+            L = "".join(sorted(q["opts"]))  # four (A-D) or five (A-E) options
+            assert L in ("ABCD", "ABCDE"), (path.name, q["n"], L)
             assert q["n"] not in seen, (path.name, "duplicate number", q["n"]); seen.add(q["n"])
             a, exp = answers[q["n"]]
             qs.append({"n": q["n"], "stem": block(q["stem"]),
-                       "opts": [[L, inline(q["opts"][L])] for L in "ABCD"],
+                       "opts": [[x, inline(q["opts"][x])] for x in L],
                        "ans": a, "exp": block(exp), "tag": tag})
         if qs: out.append({"title": s["title"], "qs": qs})
     assert set(answers) == seen, (path.name, "answer key mismatch", sorted(set(answers) ^ seen))
