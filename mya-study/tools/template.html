@@ -457,7 +457,7 @@ function render(){
                 </div>
               </div>
               ${nTags ? `<div class="fsec"><h4>${g.subject === 'psych' ? 'Chapter' : 'Lecture'}</h4><div class="tags" id="tags"></div></div>` : ''}
-              <div class="keys">${open ? 'Keys: <kbd>S</kbd> show or hide solution · <kbd>F</kbd> flag · <kbd>N</kbd> next not graded' : 'Keys: <kbd>A</kbd>–<kbd>D</kbd> answer · <kbd>F</kbd> flag · <kbd>N</kbd> next unanswered'}</div>
+              <div class="keys">${open ? 'Keys: <kbd>S</kbd> show or hide solution · <kbd>F</kbd> flag · <kbd>N</kbd> next not graded' : `Keys: <kbd>A</kbd>–<kbd>${lastOpt(g)}</kbd> answer · <kbd>F</kbd> flag · <kbd>N</kbd> next unanswered`}</div>
             </div>
           </div>
         </div>
@@ -514,6 +514,7 @@ function updateBadge(gs){
   b.querySelector('.badge')?.remove();
   if(n) b.insertAdjacentHTML('beforeend', `<i class="badge">${n}</i>`);
 }
+const lastOpt = g => 'ABCDE'[Math.max(4, ...allQs(g).map(q => q.opts.length)) - 1];
 const tagsOf = g => [...new Set(allQs(g).map(q => q.tag).filter(Boolean))];
 function drawTags(g, gs){
   const box = document.getElementById('tags');
@@ -633,13 +634,13 @@ function qHTML(gs, q){
 
 render();
 
-// Keyboard: A-D / 1-4 answer the question in view, F flags it, N jumps to the next unanswered one.
+// Keyboard: A-E / 1-5 answer the question in view, F flags it, N jumps to the next unanswered one.
 const topEdge = () => (hdrHidden ? 0 : header.offsetHeight) + document.querySelector('.bar').offsetHeight;
 const inView = sel => [...document.querySelectorAll(sel)].find(el => el.getBoundingClientRect().bottom > topEdge() + 60);
 addEventListener('keydown', e => {
   if(e.ctrlKey || e.metaKey || e.altKey || /input|textarea|select/i.test(e.target.tagName)) return;
   const k = e.key.toLowerCase();
-  const letter = {a:'A', b:'B', c:'C', d:'D', '1':'A', '2':'B', '3':'C', '4':'D'}[k];
+  const letter = {a:'A', b:'B', c:'C', d:'D', e:'E', '1':'A', '2':'B', '3':'C', '4':'D', '5':'E'}[k];
   if(letter){
     const el = inView('#qs .q:not(.done)');
     const btn = el && el.querySelector(`.opt[data-l="${letter}"]`);
