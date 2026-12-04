@@ -11,7 +11,16 @@ choice either way; open-ended groups (no options) use `**N.** stem` with no opti
 `**N.**` on its own line in the Answer Key followed by the worked solution. Math is KaTeX:
 \\( inline \\) and $$ display $$ (single $ is left alone so dollar amounts stay plain text).
 """
-import json, re, html
+import json, re, html, subprocess, datetime
+
+def added_date(rel):
+    """Date (YYYY-MM-DD) the practice file was first committed; today if not committed yet."""
+    try:
+        out = subprocess.run(["git", "log", "--follow", "--diff-filter=A", "--format=%as", "--", rel],
+                             cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
+    except (OSError, subprocess.CalledProcessError):
+        out = []
+    return out[-1] if out else datetime.date.today().isoformat()
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -201,7 +210,7 @@ def main():
             ncards = len(card_text.split("\\ww\\"))
             assert card_text.count("\\wd\\") == ncards, (cards, "separator mismatch")
         r = ref.get(slug, {})
-        data.append({"subject": subject, "slug": slug, "name": name, "title": r.get("subtitle", ""),
+        data.append({"subject": subject, "slug": slug, "name": name, "title": r.get("subtitle", ""), "date": added_date(exam),
                      "intro": r.get("ref_html", ""), "sections": secs, "count": n, "cards": ncards, "quizlet": quizlet,
                      **({"open": True} if not mcq else {})})
         print(f"{subject:6} {slug:10} {n:3} questions {ncards:4} cards")
