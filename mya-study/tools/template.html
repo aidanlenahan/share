@@ -72,18 +72,46 @@ header{position:sticky;top:0;z-index:6;background:color-mix(in oklch,var(--bg) 9
 /* Auto-hiding header: slides away while scrolling down, back on scroll up / top-edge hover / focus. */
 body.hdr-hidden header{transform:translateY(-100%)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0 8px}
-.top .subj{margin-left:auto}
-.subj button{font-weight:600}
 .brand{font-size:19px;font-weight:600;letter-spacing:-.01em;margin:0}
 .iconbtn{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
 .iconbtn:hover{color:var(--text);border-color:var(--line-strong)}
-nav{display:grid;grid-template-columns:repeat(var(--n,5),minmax(max-content,1fr));overflow-x:auto;scrollbar-width:none;gap:4px;padding:4px;margin-bottom:10px;background:var(--sunken);border-radius:12px}
-nav button{white-space:nowrap;border:0;background:transparent;color:var(--muted);border-radius:9px;padding:7px 6px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .25s var(--ease),color .25s var(--ease)}
-nav button:hover{color:var(--text)}
-nav button .dot{width:8px;height:8px;border-radius:50%;background:var(--gc)}
-nav button[aria-selected="true"]{background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
-nav .short{display:none}
-nav small{font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+#theme{margin-left:auto;flex:none}
+/* Set picker: header button opens a full-screen launcher of every set, grouped by subject. */
+.pk-trigger{display:flex;align-items:center;gap:9px;min-width:0;flex:0 1 520px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:15px;padding:7px 12px;border-radius:11px;cursor:pointer;text-align:left;box-shadow:var(--shadow);transition:border-color .2s var(--ease)}
+.pk-trigger:hover,.pk-trigger[aria-expanded="true"]{border-color:var(--gc)}
+.pk-trigger > svg.i:first-child{color:var(--gc)}
+.pk-trigger .s{color:var(--muted);white-space:nowrap}
+.pk-trigger .sl{color:var(--line-strong)}
+.pk-trigger .n{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk-trigger .chev{margin-left:auto;color:var(--muted)}
+html.pk-lock{overflow:hidden}
+.pk{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;opacity:0;transform:translateY(14px);transition:transform .32s var(--ease),opacity .2s var(--ease)}
+.pk[hidden]{display:none}
+.pk.on{opacity:1;transform:none}
+.pk-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;width:100%;max-width:1100px;margin:0 auto;padding:28px 24px 10px;flex:none}
+.pk-top h2{margin:0;font-size:clamp(28px,5vw,40px);font-weight:600;letter-spacing:-.01em}
+.pk-search{display:flex;align-items:center;gap:10px;margin-left:auto;flex:0 1 340px;min-width:0;border:1px solid var(--line);border-radius:11px;background:var(--surface);padding:9px 12px;color:var(--muted)}
+.pk-search:focus-within{color:var(--text);border-color:var(--gc)}
+.pk-search input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:16px;color:var(--text);outline:none}
+.pk-search input::-webkit-search-cancel-button{display:none}
+.pk-body{flex:1;overflow:auto;overscroll-behavior:contain}
+.pk-in{max-width:1100px;margin:0 auto;padding:4px 24px 80px}
+.pk-grp[hidden],.pk-item[hidden]{display:none}
+.pk-h{display:flex;align-items:baseline;gap:8px;margin:0;padding:30px 2px 12px;font-size:13px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.pk-h span{font-weight:500;letter-spacing:0;color:var(--line-strong)}
+.pk-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:12px}
+.pk-item{position:relative;display:flex;flex-direction:column;gap:4px;min-height:158px;padding:18px 16px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow);color:var(--text);font:inherit;text-align:left;cursor:pointer;overflow:hidden;transition:transform .2s var(--ease),border-color .2s}
+.pk-item::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--gc)}
+.pk-item .nm{font-family:Newsreader,Georgia,serif;font-size:21px;font-weight:600;line-height:1.2}
+.pk-item .sub{font-size:13.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pk-item .ct,.pk-item .pct{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pk-item .ct{margin-top:auto;padding-top:10px}
+.pk-item .pk-bar{display:flex;height:5px;margin-top:6px;border-radius:99px;background:var(--sunken);overflow:hidden}
+.pk-item .pk-bar i{display:block;height:100%} .pk-item .pk-bar .g{background:var(--good)} .pk-item .pk-bar .b{background:var(--bad)}
+.pk-item:hover,.pk-item.act{border-color:var(--gc);transform:translateY(-2px)}
+.pk-item.is-cur{border-color:var(--gc);box-shadow:0 0 0 1px var(--gc),var(--shadow)}
+.pk-item.is-cur .nm::after{content:"Current";display:inline-block;margin-left:8px;font:600 11px "Instrument Sans",sans-serif;color:var(--gc);background:var(--gc-soft);padding:1px 7px;border-radius:99px;vertical-align:4px}
+.pk-empty{color:var(--muted);text-align:center;padding:40px 0;margin:0}
 
 main{padding:28px 0 96px}
 .side{min-width:0}
@@ -218,14 +246,18 @@ code{background:var(--sunken);padding:1px 5px;border-radius:5px;font-size:.92em}
 @media (max-width:420px){
   .brand{display:none}
   .top{gap:8px}
-  .top .subj{min-width:0;overflow-x:auto;scrollbar-width:none}
-  .subj button{padding:6px 8px;font-size:13.5px}
 }
 @media (max-width:620px){
-  nav .full{display:none} nav .short{display:inline}
-  nav button{padding:7px 4px;gap:6px;font-size:14px}
+  .pk-trigger{flex:1}
+  .pk-trigger .s,.pk-trigger .sl{display:none}
+  .pk-top{padding:18px 16px 6px}
+  .pk-top h2{flex:1}
+  .pk-search{flex-basis:100%;margin-left:0;order:3}
+  .pk-in{padding:0 16px 60px}
+  .pk-list{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+  .pk-item{min-height:132px;padding:15px 13px 12px}
+  .pk-item .nm{font-size:18px}
   main{padding-top:22px}
-  nav small{display:none}
   .q{padding:16px}
   .controls{gap:6px}
   .seg button{padding:6px 9px}
@@ -273,19 +305,28 @@ code{background:var(--sunken);padding:1px 5px;border-radius:5px;font-size:.92em}
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
   <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></symbol>
   <symbol id="i-filter"viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M8 7h7"/></symbol>
 </svg>
 <header>
   <div class="wrap">
     <div class="top">
       <p class="brand serif">MYA Study</p>
-      <div class="seg subj" id="subjects" role="tablist" aria-label="Subject"></div>
+      <button class="pk-trigger" id="picker" aria-haspopup="dialog" aria-expanded="false"></button>
       <button class="iconbtn" id="theme" aria-label="Toggle light or dark theme"><svg class="i"><use href="#i-moon"/></svg></button>
     </div>
-    <nav id="tabs" role="tablist" aria-label="Study sets"></nav>
   </div>
 </header>
 <main class="wrap" id="main"></main>
+<div class="pk" id="pk" role="dialog" aria-modal="true" aria-label="Choose a study set" hidden>
+  <div class="pk-top">
+    <h2 class="serif">Study sets</h2>
+    <label class="pk-search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="pkq" placeholder="Search sets, topics, subjects" autocomplete="off" spellcheck="false" aria-label="Search study sets"></label>
+    <button class="iconbtn" id="pkx" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="pk-body"><div class="pk-in" id="pkbody"></div></div>
+</div>
 <script>
 const PAYLOAD = /*__DATA__*/null;
 const ALL = PAYLOAD.groups;
@@ -324,38 +365,113 @@ const applyTheme = t => {
 applyTheme(store.get('mya-chem-theme', store.get('chem713-theme', null)));
 themeBtn.onclick = () => { const next = isDark() ? 'light' : 'dark'; applyTheme(next); store.set('mya-chem-theme', next); };
 
-const tabs = document.getElementById('tabs');
-const subjBox = document.getElementById('subjects');
-PAYLOAD.subjects.forEach(x => {
-  const b = document.createElement('button');
-  b.textContent = x.name; b.dataset.id = x.id; b.setAttribute('role', 'tab');
-  b.onclick = () => {
-    if(state.subject === x.id) return;
-    state.scroll[DATA[state.tab].slug] = Math.round(scrollY);
-    setSubject(x.id); save(); fresh = null; buildTabs(); render();
-    scrollTo(0, state.scroll[DATA[state.tab].slug] || 0);
-  };
-  subjBox.appendChild(b);
-});
 const shortName = g => g.name.replace(/^Lectures? /, 'L ').replace(/^Chapter /, 'Ch ');
-function buildTabs(){
- tabs.innerHTML = '';
- tabs.style.setProperty('--n', DATA.length);
- [...subjBox.children].forEach(b => b.setAttribute('aria-pressed', b.dataset.id === state.subject));
- DATA.forEach((g, i) => {
-  const b = document.createElement('button');
-  b.setAttribute('role','tab'); b.style.setProperty('--gc', COLOR_OF[g.slug][0]);
-  b.innerHTML = `<span class="dot"></span><span class="full">${g.name}</span><span class="short">${shortName(g)}</span><small>${g.count}</small>`;
-  b.onclick = () => {
-    if(state.tab === i) return;
-    state.scroll ||= {}; state.scroll[DATA[state.tab].slug] = Math.round(scrollY);
-    state.tab = i; state.tabBy[state.subject] = i; save(); fresh = null; render();
-    scrollTo(0, state.scroll[g.slug] || 0);
-  };
-  tabs.appendChild(b);
- });
+const SUBJ_NAME = Object.fromEntries(PAYLOAD.subjects.map(x => [x.id, x.name]));
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// Set picker: the header button (and the collapsed-nav pill) open a full-screen launcher of every set.
+const picker = document.getElementById('picker'), pk = document.getElementById('pk');
+const pkBody = document.getElementById('pkbody'), pkq = document.getElementById('pkq');
+function paintPicker(){
+  const g = DATA[state.tab];
+  picker.innerHTML = `${icon('grid')}<span class="s">${SUBJ_NAME[g.subject]}</span><span class="sl">/</span><span class="n">${g.name}</span>${icon('chev','i chev')}`;
+  picker.setAttribute('aria-label', `Choose a study set. Current: ${SUBJ_NAME[g.subject]}, ${g.name}`);
 }
-buildTabs();
+function setProgress(g){
+  const gs = state.groups[g.slug]; let r = 0, w = 0;
+  allQs(g).forEach(q => { const a = gs.answers[q.n]; if(!a) return; (q.open ? a === 'R' : a === q.ans) ? r++ : w++; });
+  return {r, w, done: r + w};
+}
+function pkItem(g){
+  const s = setProgress(g), [col, soft] = COLOR_OF[g.slug], cur = g === DATA[state.tab];
+  const acc = s.done ? Math.round(s.r / s.done * 100) : 0;
+  const prog = !s.done ? 'Not started' : s.done === g.count ? `Done · ${acc}% right` : `${Math.round(s.done / g.count * 100)}% done · ${acc}% right`;
+  return `<button class="pk-item${cur ? ' is-cur' : ''}" data-slug="${g.slug}" style="--gc:${col};--gc-soft:${soft}"
+      data-q="${esc((g.name + ' ' + subtitle(g) + ' ' + SUBJ_NAME[g.subject]).toLowerCase())}"${cur ? ' aria-current="true"' : ''}>
+    <span class="nm">${g.name}</span><span class="sub">${esc(subtitle(g))}</span>
+    <span class="ct">${g.count} ${g.open ? 'problems' : 'Qs'}${g.cards ? ` · ${g.cards} cards` : ''}</span>
+    <span class="pk-bar"><i class="g" style="width:${s.r / g.count * 100}%"></i><i class="b" style="width:${s.w / g.count * 100}%"></i></span>
+    <span class="pct">${prog}</span></button>`;
+}
+function pkBuild(){
+  const going = ALL.filter(g => { const s = setProgress(g); return s.done > 0 && s.done < g.count; });
+  let h = going.length ? `<section class="pk-grp pk-cont"><h3 class="pk-h">Continue</h3><div class="pk-list">${going.map(pkItem).join('')}</div></section>` : '';
+  PAYLOAD.subjects.forEach(x => {
+    const gs = ALL.filter(g => g.subject === x.id);
+    h += `<section class="pk-grp"><h3 class="pk-h">${x.name}<span>${gs.length}</span></h3><div class="pk-list">${gs.map(pkItem).join('')}</div></section>`;
+  });
+  pkBody.innerHTML = h + '<p class="pk-empty" hidden>No sets match.</p>';
+}
+let pkAct = null;
+const pkVisible = () => [...pkBody.querySelectorAll('.pk-item')].filter(e => !e.hidden && !e.closest('.pk-grp').hidden);
+function pkSetAct(el){
+  if(pkAct) pkAct.classList.remove('act');
+  pkAct = el || null;
+  if(pkAct){ pkAct.classList.add('act'); pkAct.scrollIntoView({block:'nearest'}); }
+}
+pkq.oninput = () => {
+  const words = pkq.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  pkBody.querySelectorAll('.pk-item').forEach(el => el.hidden = !words.every(w => el.dataset.q.includes(w)));
+  pkBody.querySelectorAll('.pk-grp').forEach(sec => sec.hidden = (words.length > 0 && sec.classList.contains('pk-cont')) || ![...sec.querySelectorAll('.pk-item')].some(e => !e.hidden));
+  pkBody.querySelector('.pk-empty').hidden = pkVisible().length > 0;
+  pkSetAct(words.length ? pkVisible()[0] : null);
+};
+const pkIsOpen = () => !pk.hidden;
+let pkReturn = null;
+function openPicker(){
+  if(pkIsOpen()) return;
+  pkReturn = document.activeElement;
+  pkBuild(); pkq.value = ''; pk.hidden = false;
+  document.documentElement.classList.add('pk-lock'); picker.setAttribute('aria-expanded', 'true');
+  requestAnimationFrame(() => {
+    pk.classList.add('on');
+    const c = pkBody.querySelector('.pk-grp:not(.pk-cont) .is-cur'); if(c) c.scrollIntoView({block:'center'});
+    if(!matchMedia('(hover: none)').matches) pkq.focus({preventScroll:true}); else document.getElementById('pkx').focus({preventScroll:true});
+  });
+}
+function closePicker(){
+  if(!pkIsOpen()) return;
+  pk.classList.remove('on'); document.documentElement.classList.remove('pk-lock');
+  picker.setAttribute('aria-expanded', 'false'); pkSetAct(null);
+  setTimeout(() => { if(!pk.classList.contains('on')) pk.hidden = true; }, 260);
+  if(pkReturn && document.contains(pkReturn)) pkReturn.focus({preventScroll:true});
+}
+function goToSet(slug){
+  const g = ALL.find(x => x.slug === slug);
+  pkReturn = null; closePicker();
+  if(!g || g === DATA[state.tab]) return;
+  state.scroll[DATA[state.tab].slug] = Math.round(scrollY);
+  if(state.subject !== g.subject) setSubject(g.subject);
+  state.tab = DATA.indexOf(g); state.tabBy[state.subject] = state.tab;
+  save(); fresh = null; render();
+  scrollTo(0, state.scroll[g.slug] || 0);
+}
+picker.onclick = openPicker;
+document.getElementById('pkx').onclick = closePicker;
+pkBody.onclick = e => { const b = e.target.closest('.pk-item'); if(b) goToSet(b.dataset.slug); };
+// Capture phase, so A–E / F / N / Escape never reach the quiz or the filters while the launcher is open.
+addEventListener('keydown', e => {
+  const k = e.key, typing = /input|textarea|select/i.test(e.target.tagName);
+  const combo = (e.ctrlKey || e.metaKey) && k.toLowerCase() === 'k';
+  if(!pkIsOpen()){
+    if(combo || (k === '/' && !typing)){ e.preventDefault(); e.stopImmediatePropagation(); openPicker(); }
+    return;
+  }
+  e.stopImmediatePropagation();
+  if(k === 'Escape' || combo){ e.preventDefault(); closePicker(); }
+  else if(k === 'ArrowDown' || k === 'ArrowUp' || ((k === 'ArrowRight' || k === 'ArrowLeft') && !typing)){
+    e.preventDefault();
+    const v = pkVisible(); let i = v.indexOf(pkAct);
+    i = (k === 'ArrowDown' || k === 'ArrowRight') ? Math.min(v.length - 1, i + 1) : Math.max(0, i - 1);
+    pkSetAct(v[i]);
+  }
+  else if(k === 'Enter' && pkAct && e.target === pkq){ e.preventDefault(); goToSet(pkAct.dataset.slug); }
+  else if(k === 'Tab'){ // keep focus inside the dialog
+    const f = [pkq, document.getElementById('pkx'), ...pkVisible()];
+    const i = f.indexOf(document.activeElement);
+    if(e.shiftKey ? i <= 0 : i === f.length - 1){ e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
+  }
+}, true);
 
 // Header: hides while scrolling down; returns via the arrow pill, near the top, on keyboard focus, or (touch) on scroll up.
 const header = document.querySelector('header');
@@ -411,8 +527,7 @@ const subtitle = g => g.title.replace(/^Lectures?\s[\d–-]+\s*(Practice Problem
 
 function render(){
   const i = state.tab, g = DATA[i], gs = state.groups[g.slug];
-  [...tabs.children].forEach((b, j) => b.setAttribute('aria-selected', j === i));
-  tabs.children[i].scrollIntoView({block:'nearest', inline:'nearest'});
+  paintPicker();
   const root = document.documentElement;
   root.style.setProperty('--gc', COLOR_OF[g.slug][0]); root.style.setProperty('--gc-soft', COLOR_OF[g.slug][1]);
   const open = !!g.open, exam = !open && state.mode === 'exam';
@@ -431,7 +546,7 @@ function render(){
     <div class="col">
     <div class="bar">
       <div class="controls">
-        <button class="ctx" id="ctx" title="Show subjects and sets" aria-label="Show navigation (${g.name})"><span class="dot"></span><span>${shortName(g)}</span>${icon('chev')}</button>
+        <button class="ctx" id="ctx" title="All study sets (Ctrl K)" aria-label="Choose a study set. Current: ${g.name}"><span class="dot"></span><span>${shortName(g)}</span>${icon('chev')}</button>
         ${open ? '' : `<div class="seg" role="group" aria-label="Quiz mode">
           <button data-mode="instant" aria-pressed="${!exam}">Instant<span class="lg"> feedback</span></button>
           <button data-mode="exam" aria-pressed="${exam}">Exam<span class="lg"> mode</span></button>
@@ -473,7 +588,7 @@ function render(){
   fbtn.onclick = () => { filtersOpen = !filtersOpen; fpop.hidden = !filtersOpen; fbtn.setAttribute('aria-expanded', filtersOpen); };
   const mwrap = main.querySelector('.mwrap'), more = main.querySelector('#morebtn');
   more.onclick = () => more.setAttribute('aria-expanded', mwrap.classList.toggle('open'));
-  main.querySelector('#ctx').onclick = () => showHeader(true);
+  main.querySelector('#ctx').onclick = openPicker;
 
   main.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => {
     if(state.mode === b.dataset.mode) return;
