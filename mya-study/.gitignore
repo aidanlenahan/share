@@ -1,2 +1,16 @@
 .claude/
 chem/12+13 chapters.md
+
+# Source material dropped in for conversion: never commit
+tmp-import/*
+!tmp-import/.gitkeep
+
+# Copyrighted course material (lecture slides, textbooks)
+*.pdf
+*.epub
+*.ppt
+*.pptx
+*.key
+
+# Local design previews
+preview/
