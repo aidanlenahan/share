@@ -28,44 +28,44 @@ TOOLS = ROOT / "tools"
 
 SUBJECTS = [("chem", "Chemistry"), ("psych", "Psychology"), ("chem2", "Chem Archive"), ("calc", "Calc")]
 GROUPS = [
-    # subject, slug, tab name, practice file, flashcard file, Quizlet URL
-    ("chem", "7-8", "Lectures 7–8", "chem/Lectures_7-8_Practice_Problems.md", "chem/flashcards/Lectures_7-8_Flashcards.txt",
+    # id (permanent, used in links #set=ID; never reuse or renumber), subject, slug, tab name, practice file, flashcard file, Quizlet URL
+    (1, "chem", "7-8", "Lectures 7–8", "chem/Lectures_7-8_Practice_Problems.md", "chem/flashcards/Lectures_7-8_Flashcards.txt",
      "https://quizlet.com/1167794903/mya-chem-lectures-7-8-flash-cards/"),
-    ("chem", "9-10", "Lectures 9–10", "chem/Lectures_9-10_Practice_Problems.md", "chem/flashcards/Lectures_9-10_Flashcards.txt",
+    (2, "chem", "9-10", "Lectures 9–10", "chem/Lectures_9-10_Practice_Problems.md", "chem/flashcards/Lectures_9-10_Flashcards.txt",
      "https://quizlet.com/1226874419/mya-chem-lectures-9-10-flash-cards/"),
-    ("chem", "11", "Lecture 11", "chem/Lecture_11_Practice_Problems.md", "chem/flashcards/Lecture_11_Flashcards.txt",
+    (3, "chem", "11", "Lecture 11", "chem/Lecture_11_Practice_Problems.md", "chem/flashcards/Lecture_11_Flashcards.txt",
      "https://quizlet.com/1226999150/mya-chem-lecture-11-flash-cards/"),
-    ("chem", "ch12", "Chapter 12", "chem/Chapter_12_Practice_Problems.md", "chem/flashcards/Chapter_12_Flashcards.txt",
+    (4, "chem", "ch12", "Chapter 12", "chem/Chapter_12_Practice_Problems.md", "chem/flashcards/Chapter_12_Flashcards.txt",
      "https://quizlet.com/1227000035/mya-chem-chapter-12-flash-cards/"),
-    ("chem", "ch13", "Chapter 13", "chem/Chapter_13_Practice_Problems.md", "chem/flashcards/Chapter_13_Flashcards.txt",
+    (5, "chem", "ch13", "Chapter 13", "chem/Chapter_13_Practice_Problems.md", "chem/flashcards/Chapter_13_Flashcards.txt",
      "https://quizlet.com/1227000552/mya-chem-chapter-13-flash-cards/"),
-    ("chem", "8-9", "Lectures 8–9", "chem/Lectures_8-9_Practice_Problems.md", "chem/flashcards/Lectures_8-9_Flashcards.txt",
+    (6, "chem", "8-9", "Lectures 8–9", "chem/Lectures_8-9_Practice_Problems.md", "chem/flashcards/Lectures_8-9_Flashcards.txt",
      "https://quizlet.com/1227360162/mya-chem-lectures-8-9-flash-cards"),
-    ("chem", "12-13", "Lectures 12–13", "chem/Lectures_12-13_Practice_Problems.md", None, None),
-    ("chem", "14-15", "Lectures 14–15", "chem/Lectures_14-15_Practice_Problems.md", None, None),
-    ("chem", "16-17", "Lectures 16–17", "chem/Lectures_16-17_Practice_Problems.md", None, None),
-    ("chem", "12-17", "Lectures 12–17", "chem/Lectures_12-17_Practice_Exam.md", None, None),
-    ("chem", "mixed", "Mixed Review", "chem/Chem_Mixed_Review_Exam.md", None, None),
-    ("chem", "concept", "Concept Review", "chem/Chem_Concept_Review_Exam.md", None, None),
-    ("psych", "psych-3-5", "Chapters 3–5", "psych/Psych_Ch3-5_Practice_Exam.md", "psych/flashcards/Psych_Ch3-5_Flashcards.txt",
+    (7, "chem", "12-13", "Lectures 12–13", "chem/Lectures_12-13_Practice_Problems.md", None, None),
+    (8, "chem", "14-15", "Lectures 14–15", "chem/Lectures_14-15_Practice_Problems.md", None, None),
+    (9, "chem", "16-17", "Lectures 16–17", "chem/Lectures_16-17_Practice_Problems.md", None, None),
+    (10, "chem", "12-17", "Lectures 12–17", "chem/Lectures_12-17_Practice_Exam.md", None, None),
+    (11, "chem", "mixed", "Mixed Review", "chem/Chem_Mixed_Review_Exam.md", None, None),
+    (12, "chem", "concept", "Concept Review", "chem/Chem_Concept_Review_Exam.md", None, None),
+    (13, "psych", "psych-3-5", "Chapters 3–5", "psych/Psych_Ch3-5_Practice_Exam.md", "psych/flashcards/Psych_Ch3-5_Flashcards.txt",
      "https://quizlet.com/1230928513/"),
-    ("psych", "psych-social", "Social Psych", "psych/Psych_Social_Practice_Exam.md", None,
+    (14, "psych", "psych-social", "Social Psych", "psych/Psych_Social_Practice_Exam.md", None,
      "https://quizlet.com/1240926044/mya-social-psych-flash-cards"),
-    ("psych", "psych-errors", "Errors in Thinking", "psych/Psych_Errors_in_Thinking_Practice_Exam.md",
+    (15, "psych", "psych-errors", "Errors in Thinking", "psych/Psych_Errors_in_Thinking_Practice_Exam.md",
      "psych/flashcards/Psych_Errors_in_Thinking_Flashcards.txt",
      "https://quizlet.com/1241458810/mya-psych-errors-in-thinking-flash-cards/"),
-    ("psych", "psych-mixed", "Mixed Review", "psych/Psych_Mixed_Review_Practice_Exam.md",
+    (16, "psych", "psych-mixed", "Mixed Review", "psych/Psych_Mixed_Review_Practice_Exam.md",
      "psych/flashcards/Psych_Mixed_Review_Flashcards.txt", "https://quizlet.com/1243384032/mya-psych-mixed-12426-flash-cards/"),
-    ("chem2", "l12", "Lecture 12", "chem/Lecture_12_Practice_Problems.md", "chem/flashcards/Lecture_12_Flashcards.txt",
+    (17, "chem2", "l12", "Lecture 12", "chem/Lecture_12_Practice_Problems.md", "chem/flashcards/Lecture_12_Flashcards.txt",
      "https://quizlet.com/1235720323/mya-chem-lecture-12-flash-cards"),
-    ("chem2", "l13", "Lecture 13", "chem/Lecture_13_Practice_Problems.md", "chem/flashcards/Lecture_13_Flashcards.txt",
+    (18, "chem2", "l13", "Lecture 13", "chem/Lecture_13_Practice_Problems.md", "chem/flashcards/Lecture_13_Flashcards.txt",
      "https://quizlet.com/1235720659/mya-chem-lecture-13-flash-cards"),
-    ("chem2", "l14", "Lecture 14", "chem/Lecture_14_Practice_Problems.md", "chem/flashcards/Lecture_14_Flashcards.txt",
+    (19, "chem2", "l14", "Lecture 14", "chem/Lecture_14_Practice_Problems.md", "chem/flashcards/Lecture_14_Flashcards.txt",
      "https://quizlet.com/1235720913/mya-chem-lecture-14-flash-cards"),
-    ("chem2", "l15", "Lecture 15", "chem/Lecture_15_Practice_Problems.md", "chem/flashcards/Lecture_15_Flashcards.txt",
+    (20, "chem2", "l15", "Lecture 15", "chem/Lecture_15_Practice_Problems.md", "chem/flashcards/Lecture_15_Flashcards.txt",
      "https://quizlet.com/1235721240/mya-chem-lecture-15-flash-cards"),
-    ("calc", "opt", "Optimization", "calc/Optimization_Practice_Problems.md", None, None),
-    ("calc", "rr", "Related Rates", "calc/Related_Rates_Practice_Problems.md", None, None),
+    (21, "calc", "opt", "Optimization", "calc/Optimization_Practice_Problems.md", None, None),
+    (22, "calc", "rr", "Related Rates", "calc/Related_Rates_Practice_Problems.md", None, None),
 ]
 
 def inline(s):
@@ -198,7 +198,8 @@ def parse_open(path):
 def main():
     ref = json.loads((TOOLS / "ref.json").read_text(encoding="utf-8"))
     data = []
-    for subject, slug, name, exam, cards, quizlet in GROUPS:
+    assert len({g[0] for g in GROUPS}) == len(GROUPS), "duplicate set id"
+    for sid, subject, slug, name, exam, cards, quizlet in GROUPS:
         if not (ROOT / exam).exists() or (cards and not (ROOT / cards).exists()):
             print(f"SKIP {slug}: missing {exam if not (ROOT / exam).exists() else cards}"); continue
         mcq = bool(cards) or re.search(r"^\s*-\s*A\.\s", (ROOT / exam).read_text(encoding="utf-8"), re.M)
@@ -210,7 +211,7 @@ def main():
             ncards = len(card_text.split("\\ww\\"))
             assert card_text.count("\\wd\\") == ncards, (cards, "separator mismatch")
         r = ref.get(slug, {})
-        data.append({"subject": subject, "slug": slug, "name": name, "title": r.get("subtitle", ""), "date": added_date(exam),
+        data.append({"id": sid, "subject": subject, "slug": slug, "name": name, "title": r.get("subtitle", ""), "date": added_date(exam),
                      "intro": r.get("ref_html", ""), "sections": secs, "count": n, "cards": ncards, "quizlet": quizlet,
                      **({"open": True} if not mcq else {})})
         print(f"{subject:6} {slug:10} {n:3} questions {ncards:4} cards")
