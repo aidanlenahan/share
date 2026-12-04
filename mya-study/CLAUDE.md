@@ -2,6 +2,8 @@
 
 Static study site: `index.html` is a single page of interactive practice exams, grouped by subject (Chemistry, Psychology, Chem Archive, Calc). It is **generated**. Never hand-edit `index.html`.
 
+Navigation is a full-screen launcher ("Study sets"): the header button, the collapsed-header pill, Ctrl K or `/` open it; sets show as cards grouped by subject, with search and a "Continue" row. It is built from `GROUPS`, so a registered set appears there automatically.
+
 ## Core rules
 
 - **No fluff.** Output is test questions. No study tips, intros, summaries, motivational text, or "here's what I covered" padding in the exam files. Chat replies stay short: what was made, question/card counts, anything that needs the user's action.
@@ -74,7 +76,7 @@ Hard rules (enforced by `parse()`):
 - Line 1 is the `# Title`; the parser skips it. Its text is not shown anywhere.
 - `## Section` headings group questions (each becomes a serif section heading on the page). Use `Topic · Subtopic` style titles.
 - Questions are `**N.**` at the start of a line. Numbers are unique across the whole file and must run 1..N with no gaps.
-- **Exactly four options, `- A.` through `- D.`**, each on its own line. No E, no "all/none of the above".
+- **Four options `- A.`–`- D.`, or five `- A.`–`- E.`**, each on its own line (the build rejects any other set). Default to four; no "all/none of the above".
 - Any stem text must come **before** the options; lines after the options are dropped.
 - Exactly one heading matching `## Answer Key`. Every question has exactly one key entry `**N. X.** explanation`; the key and the questions must match one-to-one.
 - Explanations may continue on following lines (not starting with `#`).
