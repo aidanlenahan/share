@@ -46,7 +46,7 @@ GROUPS = [
      "psych/flashcards/Psych_Errors_in_Thinking_Flashcards.txt",
      "https://quizlet.com/1241458810/mya-psych-errors-in-thinking-flash-cards/"),
     ("psych", "psych-mixed", "Mixed Review", "psych/Psych_Mixed_Review_Practice_Exam.md",
-     "psych/flashcards/Psych_Mixed_Review_Flashcards.txt", "#quizlet-pending"),
+     "psych/flashcards/Psych_Mixed_Review_Flashcards.txt", "https://quizlet.com/1243384032/mya-psych-mixed-12426-flash-cards/"),
     ("chem2", "l12", "Lecture 12", "chem/Lecture_12_Practice_Problems.md", "chem/flashcards/Lecture_12_Flashcards.txt",
      "https://quizlet.com/1235720323/mya-chem-lecture-12-flash-cards"),
     ("chem2", "l13", "Lecture 13", "chem/Lecture_13_Practice_Problems.md", "chem/flashcards/Lecture_13_Flashcards.txt",
