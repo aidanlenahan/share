@@ -2,7 +2,7 @@
 
 Static study site: `index.html` is a single page of interactive practice exams, grouped by subject (Chemistry, Psychology, Chem Archive, Calc). It is **generated**. Never hand-edit `index.html`.
 
-Navigation is a full-screen launcher ("Study sets"): the header button, the collapsed-header pill, Ctrl K or `/` open it; sets show as cards grouped by subject, with search and a "Continue" row. It is built from `GROUPS`, so a registered set appears there automatically.
+Navigation is a full-screen launcher ("Study sets"): the header button, the collapsed-header pill, Ctrl K or `/` open it; sets show as cards grouped by subject, with search and a "Continue" row. It is built from `GROUPS`, so a registered set appears there automatically. Each card shows the date its practice file was first committed (`added_date()` in `build.py`, via `git log`; today if uncommitted), and the launcher sorts each subject by course order, newest, or oldest. Rebuild after committing a new set so its date is the real commit date.
 
 ## Core rules
 
