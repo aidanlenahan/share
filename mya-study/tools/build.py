@@ -69,6 +69,40 @@ GROUPS = [
     (22, "calc", "rr", "Related Rates", "calc/Related_Rates_Practice_Problems.md", None, None),
 ]
 
+# Built-in flashcard pages (tools/flashcards.html), one page per deck, linked from the owning set's exam page.
+# Only the sets listed here get them. Deck id = page name cards/<id>.html and the localStorage key; never rename.
+# Source: plain text, one card per line, "Term - definition" (the first " - " separates them).
+DECKS = {
+    "psych-full": [
+        ("psych-full-personality", "Personality", "psych/flashcards/Psych_Full_Review_Personality_Flashcards.txt"),
+        ("psych-full-errors", "Errors in Thinking", "psych/flashcards/Psych_Full_Review_Errors_Flashcards.txt"),
+        ("psych-full-social", "Social Psychology", "psych/flashcards/Psych_Full_Review_Social_Flashcards.txt"),
+    ],
+}
+
+def card_id(term):
+    """Stable card id from the term, so stars and progress survive reordering and definition edits."""
+    return re.sub(r"[^a-z0-9]+", "-", term.lower()).strip("-")
+
+def parse_deck(path):
+    cards = []
+    for i, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip():
+            continue
+        assert " - " in line, (path.name, i, "missing ' - ' separator")
+        t, d = (x.strip() for x in line.split(" - ", 1))
+        assert t and d, (path.name, i, "empty term or definition")
+        cards.append({"id": card_id(t), "t": t, "d": d})
+    ids = [c["id"] for c in cards]
+    assert len(set(ids)) == len(ids), (path.name, "duplicate terms", sorted({x for x in ids if ids.count(x) > 1}))
+    return cards
+
+def theme_css(tpl):
+    """The colour variables (light/dark) from the main page, so deck pages match it exactly."""
+    m = re.search(r"<style>\n(:root\{.*?)\*\{box-sizing:border-box\}", tpl, re.S)
+    assert m, "theme block not found in template.html"
+    return m.group(1)
+
 def inline(s):
     s = html.escape(s, quote=False)
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
@@ -211,11 +245,19 @@ def main():
             card_text = (ROOT / cards).read_text(encoding="utf-8")
             ncards = len(card_text.split("\\ww\\"))
             assert card_text.count("\\wd\\") == ncards, (cards, "separator mismatch")
+        decks = []
+        for did, dname, dpath in DECKS.get(slug, []):
+            decks.append({"id": did, "name": dname, "cards": parse_deck(ROOT / dpath), "href": f"cards/{did}.html"})
         r = ref.get(slug, {})
         data.append({"id": sid, "subject": subject, "slug": slug, "name": name, "title": r.get("subtitle", ""), "date": added_date(exam),
                      "intro": r.get("ref_html", ""), "sections": secs, "count": n, "cards": ncards, "quizlet": quizlet,
+                     **({"decks": [{"name": d["name"], "href": d["href"], "count": len(d["cards"])} for d in decks]} if decks else {}),
+                     "_decks": decks,
                      **({"open": True} if not mcq else {})})
         print(f"{subject:6} {slug:10} {n:3} questions {ncards:4} cards")
+    write_decks(data, (TOOLS / "template.html").read_text(encoding="utf-8"))
+    for g in data:
+        del g["_decks"]
     present = {g["subject"] for g in data}
     payload = {"subjects": [{"id": i, "name": nm} for i, nm in SUBJECTS if i in present], "groups": data}
     tpl = (TOOLS / "template.html").read_text(encoding="utf-8")
@@ -223,6 +265,21 @@ def main():
     (ROOT / "index.html").write_text(
         tpl.replace("/*__DATA__*/null", json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")), encoding="utf-8")
     print("wrote index.html")
+
+def write_decks(data, tpl_main):
+    tpl = (TOOLS / "flashcards.html").read_text(encoding="utf-8")
+    assert tpl.count("/*__DECK__*/null") == 1 and tpl.count("/*__THEME__*/") == 1
+    tpl = tpl.replace("/*__THEME__*/", theme_css(tpl_main))
+    out = ROOT / "cards"
+    for i, g in enumerate(data):
+        for d in g["_decks"]:
+            n = i % 6 + 1  # same accent colour the set has on the main page
+            deck = {"id": d["id"], "title": d["name"], "setName": g["name"], "back": f"../index.html#set={g['id']}",
+                    "color": [f"var(--g{n})", f"var(--g{n}-soft)"], "cards": d["cards"]}
+            out.mkdir(exist_ok=True)
+            (out / f"{d['id']}.html").write_text(
+                tpl.replace("/*__DECK__*/null", json.dumps(deck, ensure_ascii=False).replace("</", "<\\/")), encoding="utf-8")
+            print(f"       deck {d['id']:24} {len(d['cards']):4} cards -> cards/{d['id']}.html")
 
 if __name__ == "__main__":
     main()

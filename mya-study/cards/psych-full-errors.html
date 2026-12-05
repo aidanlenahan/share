@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flashcards · MYA Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:oklch(97.6% 0.006 85); --surface:oklch(99.4% 0.003 85); --sunken:oklch(94.6% 0.008 85);
+  --text:oklch(23% 0.012 260); --muted:oklch(48% 0.014 260); --line:oklch(89% 0.009 85); --line-strong:oklch(80% 0.012 85);
+  --good:oklch(50% 0.12 155); --good-soft:oklch(95% 0.035 155);
+  --bad:oklch(52% 0.16 25); --bad-soft:oklch(95.5% 0.03 25);
+  --g1:oklch(48% 0.11 250); --g1-soft:oklch(94.5% 0.025 250);
+  --g2:oklch(48% 0.12 305); --g2-soft:oklch(94.5% 0.03 305);
+  --g3:oklch(52% 0.12 55);  --g3-soft:oklch(95% 0.03 55);
+  --g4:oklch(50% 0.09 190); --g4-soft:oklch(95% 0.025 190);
+  --g5:oklch(52% 0.13 0);   --g5-soft:oklch(95.5% 0.025 0);
+  --g6:oklch(50% 0.11 145); --g6-soft:oklch(95% 0.03 145);
+  --on-accent:oklch(99% 0.003 85);
+  --shadow:0 1px 2px oklch(30% 0.02 260 / .06), 0 4px 14px oklch(30% 0.02 260 / .05);
+  --ease:cubic-bezier(.16,1,.3,1);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:oklch(18.5% 0.01 260); --surface:oklch(22% 0.011 260); --sunken:oklch(16% 0.01 260);
+    --text:oklch(93% 0.006 85); --muted:oklch(70% 0.012 260); --line:oklch(29% 0.012 260); --line-strong:oklch(38% 0.014 260);
+    --good:oklch(76% 0.13 155); --good-soft:oklch(29% 0.05 155);
+    --bad:oklch(74% 0.13 25); --bad-soft:oklch(30% 0.06 25);
+    --g1:oklch(76% 0.1 250); --g1-soft:oklch(29% 0.045 250);
+    --g2:oklch(76% 0.1 305); --g2-soft:oklch(29% 0.05 305);
+    --g3:oklch(79% 0.11 60);  --g3-soft:oklch(30% 0.045 60);
+  --g4:oklch(78% 0.09 190); --g4-soft:oklch(29% 0.04 190);
+  --g5:oklch(77% 0.11 0);   --g5-soft:oklch(30% 0.045 0);
+  --g6:oklch(78% 0.12 145); --g6-soft:oklch(29% 0.045 145);
+    --on-accent:oklch(18% 0.01 260);
+    --shadow:0 1px 2px oklch(0% 0 0 / .3), 0 6px 18px oklch(0% 0 0 / .25);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:oklch(18.5% 0.01 260); --surface:oklch(22% 0.011 260); --sunken:oklch(16% 0.01 260);
+  --text:oklch(93% 0.006 85); --muted:oklch(70% 0.012 260); --line:oklch(29% 0.012 260); --line-strong:oklch(38% 0.014 260);
+  --good:oklch(76% 0.13 155); --good-soft:oklch(29% 0.05 155);
+  --bad:oklch(74% 0.13 25); --bad-soft:oklch(30% 0.06 25);
+  --g1:oklch(76% 0.1 250); --g1-soft:oklch(29% 0.045 250);
+  --g2:oklch(76% 0.1 305); --g2-soft:oklch(29% 0.05 305);
+  --g3:oklch(79% 0.11 60);  --g3-soft:oklch(30% 0.045 60);
+  --g4:oklch(78% 0.09 190); --g4-soft:oklch(29% 0.04 190);
+  --g5:oklch(77% 0.11 0);   --g5-soft:oklch(30% 0.045 0);
+  --g6:oklch(78% 0.12 145); --g6-soft:oklch(29% 0.045 145);
+  --on-accent:oklch(18% 0.01 260);
+  --shadow:0 1px 2px oklch(0% 0 0 / .3), 0 6px 18px oklch(0% 0 0 / .25);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Instrument Sans",ui-sans-serif,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--gc);outline-offset:2px;border-radius:8px}
+.serif{font-family:Newsreader,Georgia,serif}
+svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:6;background:color-mix(in oklch,var(--bg) 92%,transparent);backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:12px;padding:10px 0 8px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);text-decoration:none;font-weight:600;font-size:15px;padding:6px 10px 6px 6px;border-radius:10px;border:1px solid var(--line);background:var(--surface)}
+.back:hover{color:var(--text);border-color:var(--line-strong)}
+.brand{font-size:19px;font-weight:600;margin:0}
+.iconbtn{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;font:inherit}
+.iconbtn:hover{color:var(--text);border-color:var(--line-strong)}
+.iconbtn[aria-pressed="true"]{color:var(--gc);border-color:var(--gc);background:var(--gc-soft)}
+#theme{margin-left:auto}
+main{padding:26px 0 96px}
+h1{font-size:clamp(30px,6vw,42px);line-height:1.1;letter-spacing:-.02em;margin:0 0 4px;font-weight:600}
+.sub{margin:0;color:var(--muted)}
+.note{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:18px 0 0;padding:9px 14px;border-radius:10px;background:var(--gc-soft);font-size:14.5px}
+.linkbtn{border:0;background:none;color:var(--gc);font:inherit;font-weight:600;cursor:pointer;padding:2px 4px;text-decoration:underline;text-underline-offset:3px}
+.toolbar{display:flex;align-items:center;gap:8px;margin:22px 0 10px}
+.count{font-weight:600;font-variant-numeric:tabular-nums;margin-right:auto}
+.count span{color:var(--muted);font-weight:500}
+.progress{height:6px;border-radius:99px;background:var(--sunken);overflow:hidden;margin-bottom:16px}
+.progress i{display:block;height:100%;width:0;background:var(--gc);transition:width .35s var(--ease)}
+.tally{display:flex;justify-content:space-between;gap:10px;margin:-4px 0 12px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 11px;border-radius:99px;border:1px solid}
+.pill.learn{color:var(--bad);border-color:color-mix(in oklch,var(--bad) 45%,transparent);background:var(--bad-soft)}
+.pill.know{color:var(--good);border-color:color-mix(in oklch,var(--good) 45%,transparent);background:var(--good-soft)}
+.pill svg.i{width:15px;height:15px}
+.stage{position:relative;perspective:1600px;touch-action:pan-y}
+.card{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;color:inherit;font:inherit;text-align:center;border-radius:18px;transition:transform .25s var(--ease),opacity .25s}
+.card.drag{transition:none}
+.inner{display:grid;min-height:min(56vh,380px);transform-style:preserve-3d;transition:transform .5s var(--ease)}
+.card.flipped .inner{transform:rotateY(180deg)}
+.face{grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:56px 28px 40px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--shadow);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow-wrap:anywhere}
+.face.back{transform:rotateY(180deg)}
+.side{position:absolute;top:16px;left:20px;font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.txt{white-space:pre-wrap;max-width:60ch}
+.front .txt{font-family:Newsreader,Georgia,serif;font-weight:600;font-size:clamp(26px,5vw,38px);line-height:1.2}
+.back .txt{font-size:clamp(18px,3vw,22px);line-height:1.5}
+.face.long .txt{font-size:clamp(16px,2.6vw,19px);font-family:inherit;font-weight:500}
+.card:focus-visible .face{outline:2px solid var(--gc);outline-offset:3px}
+.cardacts{position:absolute;top:10px;right:12px;display:flex;gap:4px;z-index:2}
+.cardacts .iconbtn{border-color:transparent;background:transparent}
+.cardacts .iconbtn:hover{background:var(--sunken)}
+#star[aria-pressed="true"]{color:var(--g3);background:transparent;border-color:transparent}
+#star[aria-pressed="true"] svg{fill:currentColor}
+.hint{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:12.5px;color:var(--muted);pointer-events:none}
+.card.go-left{transform:translateX(-40px);opacity:0}
+.card.go-right{transform:translateX(40px);opacity:0}
+.nav{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px 0 6px}
+.navbtn{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:99px;border:1px solid var(--line-strong);background:var(--surface);color:var(--text);cursor:pointer}
+.navbtn:hover:not(:disabled){border-color:var(--gc);color:var(--gc)}
+.navbtn:disabled{opacity:.4;cursor:default}
+.sortbtn{display:inline-flex;align-items:center;gap:8px;min-width:150px;justify-content:center;padding:12px 18px;border-radius:99px;border:1.5px solid;font:inherit;font-weight:600;cursor:pointer;background:var(--surface)}
+.sortbtn.learn{color:var(--bad);border-color:var(--bad)} .sortbtn.learn:hover{background:var(--bad-soft)}
+.sortbtn.know{color:var(--good);border-color:var(--good)} .sortbtn.know:hover{background:var(--good-soft)}
+.keys{text-align:center;color:var(--muted);font-size:13px;margin:6px 0 0}
+kbd{font:600 11.5px ui-monospace,monospace;border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--surface)}
+.done{margin:22px 0 0;padding:28px 24px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--shadow);text-align:center}
+.done h2{margin:0 0 6px;font-size:30px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:22px 0}
+.stat{padding:12px;border-radius:12px;background:var(--sunken)}
+.stat b{display:block;font-size:26px;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+.stat.know b{color:var(--good)} .stat.learn b{color:var(--bad)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface);color:var(--text);font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--gc)}
+.btn.primary{background:var(--gc);border-color:var(--gc);color:var(--on-accent)}
+.list{margin:48px 0 0}
+.list h2{font-size:22px;margin:0 0 12px}
+.lhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lhead .seg{margin-left:auto}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:3px}
+.seg button{border:0;background:none;font:inherit;font-size:14px;padding:5px 11px;border-radius:7px;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--gc-soft);color:var(--text);font-weight:600}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) auto;gap:16px;align-items:start;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);margin-top:8px}
+.row .t{font-weight:600}
+.row .d{color:var(--text)}
+.row .mk{display:inline-block;margin-top:4px;font-size:12px;font-weight:600}
+.row .mk.learn{color:var(--bad)} .row .mk.know{color:var(--good)}
+.row .iconbtn{border-color:transparent;background:transparent}
+.row .iconbtn[aria-pressed="true"]{color:var(--g3);background:transparent;border-color:transparent}
+.row .iconbtn[aria-pressed="true"] svg{fill:currentColor}
+.empty{margin:22px 0 0;padding:28px;text-align:center;border:1px dashed var(--line-strong);border-radius:18px;color:var(--muted)}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--text);padding:0;width:min(440px,calc(100vw - 24px));box-shadow:var(--shadow)}
+dialog::backdrop{background:oklch(20% 0.01 260 / .45)}
+.dlg{padding:20px 22px 18px}
+.dlg h2{margin:0 0 12px;font-size:22px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--line)}
+.opt small{display:block;color:var(--muted);font-size:12.5px;line-height:1.35}
+.opt select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line-strong);background:var(--surface);color:var(--text)}
+.sw{appearance:none;width:42px;height:24px;border-radius:99px;background:var(--line-strong);position:relative;cursor:pointer;flex:none;margin:0;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--surface);transition:transform .2s var(--ease)}
+.sw:checked{background:var(--gc)} .sw:checked::after{transform:translateX(18px)}
+.sw:disabled{opacity:.4;cursor:default}
+.dlg .btns{justify-content:space-between;margin-top:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:560px){
+  .row{grid-template-columns:minmax(0,1fr) auto}.row .d{grid-column:1/2}
+  .sortbtn{min-width:0;flex:1;white-space:nowrap;padding:12px 10px}
+  .nav{gap:10px}
+  .face{padding:52px 18px 40px}
+  .keys{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+  .inner,.card,.progress i{transition:none!important}
+  .card.flipped .inner{transform:none}
+  .face,.face.back{transform:none;backface-visibility:visible;-webkit-backface-visibility:visible}
+  .card .face.back{visibility:hidden} .card.flipped .face.back{visibility:visible} .card.flipped .face.front{visibility:hidden}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.9l-5.3 2.7 1-5.8-4.2-4.1 5.9-.9z"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></symbol>
+</svg>
+<header><div class="wrap top">
+  <a class="back" id="back" href="#"><svg class="i" aria-hidden="true"><use href="#i-left"/></svg><span id="backname">Practice exam</span></a>
+  <p class="brand serif">MYA Study</p>
+  <button class="iconbtn" id="theme" aria-label="Toggle light or dark theme"></button>
+</div></header>
+<main class="wrap">
+  <h1 class="serif" id="title"></h1>
+  <p class="sub" id="subtitle"></p>
+  <p class="note" id="resumed" hidden><span id="resumedtxt"></span><button class="linkbtn" id="startover">Start over</button></p>
+
+  <section id="study" aria-label="Flashcards">
+    <div class="toolbar">
+      <div class="count" id="count" aria-live="off"></div>
+      <button class="iconbtn" id="shuffle" aria-pressed="false" aria-label="Shuffle" title="Shuffle"><svg class="i" aria-hidden="true"><use href="#i-shuffle"/></svg></button>
+      <button class="iconbtn" id="play" aria-pressed="false" aria-label="Start autoplay" title="Autoplay (P)"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></button>
+      <button class="iconbtn" id="opts" aria-label="Options" title="Options"><svg class="i" aria-hidden="true"><use href="#i-gear"/></svg></button>
+    </div>
+    <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+    <div class="tally" id="tally" hidden>
+      <span class="pill learn"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg>Still learning <b id="nlearn">0</b></span>
+      <span class="pill know">Know <b id="nknow">0</b><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span>
+    </div>
+    <div class="stage" id="stage">
+      <button class="card" id="card" aria-describedby="cardhelp">
+        <span class="inner">
+          <span class="face front" id="ffront"><span class="side" id="sfront"></span><span class="txt" id="tfront"></span></span>
+          <span class="face back" id="fback"><span class="side" id="sback"></span><span class="txt" id="tback"></span></span>
+        </span>
+        <span class="hint" id="hint">Click the card to flip</span>
+      </button>
+      <div class="cardacts">
+        <button class="iconbtn" id="speak" aria-label="Read aloud" title="Read aloud"><svg class="i" aria-hidden="true"><use href="#i-sound"/></svg></button>
+        <button class="iconbtn" id="star" aria-pressed="false" aria-label="Star this card" title="Star (S)"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg></button>
+      </div>
+    </div>
+    <span class="sr" id="cardhelp">Press Space to flip.</span>
+    <p class="sr" id="live" aria-live="polite"></p>
+    <div class="nav" id="navplain">
+      <button class="navbtn" id="prev" aria-label="Previous card"><svg class="i" aria-hidden="true"><use href="#i-left"/></svg></button>
+      <button class="navbtn" id="next" aria-label="Next card"><svg class="i" aria-hidden="true"><use href="#i-right"/></svg></button>
+    </div>
+    <div class="nav" id="navsort" hidden>
+      <button class="sortbtn learn" id="mlearn"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg>Still learning</button>
+      <button class="navbtn" id="undo" aria-label="Undo last card" title="Undo (Z)"><svg class="i" aria-hidden="true"><use href="#i-undo"/></svg></button>
+      <button class="sortbtn know" id="mknow"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Know</button>
+    </div>
+    <p class="keys" id="keys"></p>
+  </section>
+
+  <section class="empty" id="empty" hidden>
+    <p id="emptytxt"></p>
+    <button class="btn" id="studyall">Study all cards</button>
+  </section>
+
+  <section class="done" id="done" hidden aria-labelledby="donetitle">
+    <h2 class="serif" id="donetitle"></h2>
+    <p class="sub" id="donesub"></p>
+    <div class="stats" id="stats"></div>
+    <div class="btns" id="donebtns"></div>
+  </section>
+
+  <section class="list" aria-labelledby="listtitle">
+    <div class="lhead">
+      <h2 class="serif" id="listtitle"></h2>
+      <div class="seg" role="group" aria-label="Show terms">
+        <button data-list="all" aria-pressed="true">All</button><button data-list="star" aria-pressed="false">Starred</button><button data-list="learn" aria-pressed="false">Still learning</button>
+      </div>
+    </div>
+    <div id="rows"></div>
+  </section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgtitle">
+  <form class="dlg" method="dialog">
+    <h2 class="serif" id="dlgtitle">Options</h2>
+    <label class="opt"><span>Front of card</span>
+      <select id="o-front"><option value="term">Term</option><option value="def">Definition</option></select></label>
+    <label class="opt"><span>Study<small>Which cards are in the deck</small></span>
+      <select id="o-filter"><option value="all">All cards</option><option value="star">Starred only</option><option value="learn">Still learning only</option></select></label>
+    <label class="opt"><span>Track progress<small>Sort each card into Know or Still learning</small></span><input class="sw" type="checkbox" id="o-sort"></label>
+    <label class="opt"><span>Shuffle</span><input class="sw" type="checkbox" id="o-shuffle"></label>
+    <label class="opt"><span>Read aloud<small id="o-audio-note">Show the speaker button</small></span><input class="sw" type="checkbox" id="o-audio"></label>
+    <label class="opt"><span>Read each side automatically</span><input class="sw" type="checkbox" id="o-autoaudio"></label>
+    <label class="opt"><span>Autoplay speed<small>Seconds per side</small></span>
+      <select id="o-interval"><option value="2">2 s</option><option value="3">3 s</option><option value="5">5 s</option><option value="8">8 s</option><option value="12">12 s</option></select></label>
+    <div class="btns">
+      <button class="btn" type="button" id="o-restart"><svg class="i" aria-hidden="true"><use href="#i-reset"/></svg>Restart flashcards</button>
+      <button class="btn primary" value="close">Done</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+const DECK = {"id": "psych-full-errors", "title": "Errors in Thinking", "setName": "Full Review", "back": "../index.html#set=23", "color": ["var(--g5)", "var(--g5-soft)"], "cards": [{"id": "system-1", "t": "System 1", "d": "Fast, automatic, intuitive, effortless thinking that is always on"}, {"id": "system-2", "t": "System 2", "d": "Slow, deliberate, logical, effortful thinking that tires easily"}, {"id": "algorithm", "t": "Algorithm", "d": "A step-by-step procedure that guarantees a solution, but can be slow and effortful"}, {"id": "heuristic", "t": "Heuristic", "d": "A mental shortcut or rule of thumb; fast and usually works, but can lead to errors"}, {"id": "bias", "t": "Bias", "d": "A systematic, predictable error that happens when a shortcut is used where it gives the wrong answer"}, {"id": "stroop-effect", "t": "Stroop effect", "d": "Slower and less accurate naming of an ink color when the word names a different color"}, {"id": "plassmann-et-al-2008", "t": "Plassmann et al. (2008)", "d": "Same wine labeled $10 or $90; \"$90\" rated tastier and pleasure-linked brain activity was higher"}, {"id": "greene-et-al-2001-2008", "t": "Greene et al. (2001, 2008)", "d": "Trolley vs. footbridge; saying \"push\" took longer; cognitive load slowed cost-benefit judgments, not emotional ones"}, {"id": "stroop-1935", "t": "Stroop (1935)", "d": "100 mismatched words took about 110 s vs. about 63 s for colored squares (about 74% longer)"}, {"id": "mcleod-dienes-1996", "t": "McLeod & Dienes (1996)", "d": "Fielders run so the ball appears to rise at a steady rate; move back if it speeds up, forward if it slows"}, {"id": "availability-heuristic", "t": "Availability heuristic", "d": "Judging how likely or common something is by how easily examples come to mind"}, {"id": "easily-recalled-memories", "t": "Easily recalled memories", "d": "Vivid, recent, emotional, or in the news"}, {"id": "famous-names-study-tversky-kahneman-1973", "t": "Famous names study (Tversky & Kahneman, 1973)", "d": "The famous sex on a name list was judged more numerous, even when smaller"}, {"id": "ross-sicoly-1979", "t": "Ross & Sicoly (1979)", "d": "Spouses' estimates of their own share of chores added to more than 100%"}, {"id": "schwarz-et-al-1991", "t": "Schwarz et al. (1991)", "d": "Listing 12 assertive acts (hard) made people rate themselves less assertive than listing 6; ease of retrieval matters"}, {"id": "lichtenstein-et-al-1978", "t": "Lichtenstein et al. (1978)", "d": "Overestimated deaths from tornadoes, floods, murder; underestimated stroke, diabetes, asthma"}, {"id": "gigerenzer-2006", "t": "Gigerenzer (2006)", "d": "After 9/11, driving instead of flying caused about 1,600 extra U.S. road deaths"}, {"id": "representativeness-heuristic", "t": "Representativeness heuristic", "d": "Judging how likely something is by how much it resembles our mental image of a typical group member"}, {"id": "base-rate", "t": "Base rate", "d": "How common each group or event is overall in the population"}, {"id": "base-rate-neglect", "t": "Base-rate neglect", "d": "Ignoring how common a group is because a description \"fits\" our image of that group"}, {"id": "steve-problem", "t": "Steve problem", "d": "Shy, tidy Steve seems a librarian, but there are about 20 male farmers for every male librarian"}, {"id": "engineers-and-lawyers-study-kahneman-tversky-1973", "t": "Engineers and lawyers study (Kahneman & Tversky, 1973)", "d": "70/30 vs. 30/70 base rates gave nearly the same answers; neutral descriptions got 50%"}, {"id": "stereotype-vs-representativeness", "t": "Stereotype vs. representativeness", "d": "Stereotype is the mental image of a group; representativeness is judging likelihood by match to it"}, {"id": "conjunction-fallacy", "t": "Conjunction fallacy", "d": "Judging \"A and B\" as more likely than \"A\" alone; caused by representativeness"}, {"id": "linda-problem-tversky-kahneman-1983", "t": "Linda problem (Tversky & Kahneman, 1983)", "d": "About 85% chose \"feminist bank teller\" over \"bank teller,\" even statistics-trained grad students"}, {"id": "flood-vs-earthquake", "t": "Flood vs. earthquake", "d": "Forecasters rated a California earthquake flood likelier than any North American flood; the cause made it easy to picture"}, {"id": "flight-insurance-study-johnson-et-al-1993", "t": "Flight insurance study (Johnson et al., 1993)", "d": "People paid more for terrorism-only coverage than any-cause coverage"}, {"id": "anchoring", "t": "Anchoring", "d": "Relying too heavily on the first number we see, even when it is obviously wrong"}, {"id": "gandhi-study-strack-mussweiler-1997", "t": "Gandhi study (Strack & Mussweiler, 1997)", "d": "Anchor 9 gave guesses about 50; anchor 140 gave about 67; actual 78"}, {"id": "wheel-of-fortune-study", "t": "Wheel of fortune study", "d": "Rigged at 10 or 65; estimates of African UN countries about 25% vs. 45%"}, {"id": "why-anchoring-happens", "t": "Why anchoring happens", "d": "We adjust away from the first number but stop too soon; the anchor also brings fitting information to mind"}, {"id": "northcraft-neale-1987", "t": "Northcraft & Neale (1987)", "d": "Real estate agents shown a higher asking price valued the same house thousands higher; most did not mention it"}, {"id": "framing", "t": "Framing", "d": "The way information is worded changes judgments and decisions, even when the facts are the same"}, {"id": "gain-frame", "t": "Gain frame", "d": "Wording a choice in terms of what is kept or gained (lives saved, percent lean)"}, {"id": "loss-frame", "t": "Loss frame", "d": "Wording the same choice in terms of what is lost (lives lost, percent fat)"}, {"id": "levin-gaeth-1988", "t": "Levin & Gaeth (1988)", "d": "\"75% lean\" beef rated better than \"25% fat\"; effect smaller after tasting but did not go away"}, {"id": "mcneil-et-al-1982", "t": "McNeil et al. (1982)", "d": "More chose surgery for \"90% survive\" than \"10% die\"; doctors as affected as patients"}, {"id": "lost-theater-ticket-tversky-kahneman-1981", "t": "Lost theater ticket (Tversky & Kahneman, 1981)", "d": "46% rebuy after losing a ticket vs. 88% buy after losing a $10 bill"}, {"id": "mental-accounts", "t": "Mental accounts", "d": "Lost ticket counts toward the play (now $20); lost $10 bill is separate bad luck"}, {"id": "disease-problem", "t": "Disease problem", "d": "600 people: 72% chose sure plan when \"saved,\" 78% chose risky plan when \"die\"; cautious with gains, risk seeking with losses"}, {"id": "loss-aversion", "t": "Loss aversion", "d": "Losses feel about twice as powerful as equal gains, so we take risks to avoid a sure loss"}, {"id": "homonoff-2018", "t": "Homonoff (2018)", "d": "5 cent bag tax cut disposable bag use from about 82% to 40%; 5 cent bonus barely mattered"}, {"id": "coffee-mug-study-kahneman-knetsch-thaler-1990", "t": "Coffee mug study (Kahneman, Knetsch, & Thaler, 1990)", "d": "Owners would not sell for less than about $7; non-owners would pay about $3"}, {"id": "sunk-cost", "t": "Sunk cost", "d": "Money, time, or effort already spent that cannot be recovered"}, {"id": "sunk-cost-fallacy", "t": "Sunk cost fallacy", "d": "Continuing to invest because of what we have already put in, not what we will get out"}, {"id": "ski-trip-study-arkes-blumer-1985", "t": "Ski trip study (Arkes & Blumer, 1985)", "d": "Most chose the $100 Michigan trip over the more enjoyable $50 Wisconsin trip"}, {"id": "theater-season-tickets", "t": "Theater season tickets", "d": "Full-price buyers attended more plays in the first half of the season than discount buyers"}, {"id": "loss-aversion-vs-sunk-cost", "t": "Loss aversion vs. sunk cost", "d": "Loss aversion is the general feeling; sunk cost fallacy is a specific error it helps cause"}, {"id": "sunk-cost-remedy", "t": "Sunk cost remedy", "d": "Ask, \"If I had not already invested anything, would I still choose this now?\""}, {"id": "confirmation-bias", "t": "Confirmation bias", "d": "Looking for, noticing, and believing information that supports what we already think; ignoring what contradicts it"}, {"id": "snyder-swann-1978", "t": "Snyder & Swann (1978)", "d": "Testing \"outgoing\" or \"shy,\" interviewers picked questions that confirmed their guess; listeners agreed"}, {"id": "darley-gross-1983", "t": "Darley & Gross (1983)", "d": "Hannah rated above grade level by the \"wealthy\" group, below by the \"poor\" group, after the same test"}, {"id": "belief-perseverance", "t": "Belief perseverance", "d": "Clinging to our beliefs even when the evidence is mixed or has been discredited"}, {"id": "lord-ross-lepper-1979", "t": "Lord, Ross, & Lepper (1979)", "d": "Death penalty supporters and opponents read mixed studies and both became more sure"}, {"id": "consider-the-opposite", "t": "Consider the opposite", "d": "Asking whether you would judge evidence the same way if it had found the opposite result"}, {"id": "lord-lepper-preston-1984", "t": "Lord, Lepper, & Preston (1984)", "d": "\"Consider the opposite\" reduced bias; \"be fair and unbiased\" did not"}, {"id": "anderson-lepper-ross-1980", "t": "Anderson, Lepper, & Ross (1980)", "d": "Firefighter beliefs survived learning the cases were fake; strongest in those who wrote explanations"}, {"id": "confirmation-bias-vs-belief-perseverance", "t": "Confirmation bias vs. belief perseverance", "d": "Gathering and reading evidence vs. a belief surviving after evidence turns against it"}, {"id": "overconfidence", "t": "Overconfidence", "d": "Being more confident than correct"}, {"id": "planning-fallacy", "t": "Planning fallacy", "d": "Underestimating how long tasks will take, even when past tasks ran late"}, {"id": "buehler-et-al-1994", "t": "Buehler et al. (1994)", "d": "Thesis predicted 34 days, worst case 49, actual 56; only about 3 in 10 finished on time"}, {"id": "positive-illusions-taylor-brown-1988", "t": "Positive illusions (Taylor & Brown, 1988)", "d": "Mildly positive illusions can support motivation and well-being"}, {"id": "dunning-kruger-effect", "t": "Dunning-Kruger effect", "d": "The least skilled overestimate themselves most, because the skills to do well are the skills to spot mistakes"}, {"id": "kruger-dunning-1999", "t": "Kruger & Dunning (1999)", "d": "Bottom scorers (beat about 12 of 100) estimated beating about 62; logic training improved self-assessment"}, {"id": "lemon-juice-robber", "t": "Lemon juice robber", "d": "1995 Pittsburgh bank robber who thought lemon juice made him invisible; inspired Dunning-Kruger research"}, {"id": "overconfidence-vs-dunning-kruger", "t": "Overconfidence vs. Dunning-Kruger", "d": "Overconfidence is general; Dunning-Kruger is overconfidence largest among the least skilled"}, {"id": "fixation", "t": "Fixation", "d": "The inability to see a problem from a fresh perspective, which blocks problem solving"}, {"id": "mental-set", "t": "Mental set", "d": "Approaching a problem with a strategy that worked before, even when a better one is available"}, {"id": "einstellung-effect", "t": "Einstellung effect", "d": "Another name for mental set"}, {"id": "functional-fixedness", "t": "Functional fixedness", "d": "Seeing objects only in terms of their usual function"}, {"id": "candle-problem-duncker-1945", "t": "Candle problem (Duncker, 1945)", "d": "Tack the emptied box to the wall as a shelf; easier when tacks were given beside the empty box"}, {"id": "water-jar-problems-luchins-1942", "t": "Water jar problems (Luchins, 1942)", "d": "People who practiced a long method kept using it and missed simpler ones"}, {"id": "chess-experts-study-bilali-et-al-2008", "t": "Chess experts study (Bilalić et al., 2008)", "d": "Experts' eyes kept returning to the familiar five-move smothered mate; found the three-move win once it was blocked"}, {"id": "snake-in-the-grass-hman-et-al-2001", "t": "Snake in the grass (Öhman et al., 2001)", "d": "Snakes and spiders found faster among flowers than the reverse; fast threat detection is System 1's job"}, {"id": "recognition-heuristic-goldstein-gigerenzer-2002", "t": "Recognition heuristic (Goldstein & Gigerenzer, 2002)", "d": "Americans did better on German city pairs by picking the one city they recognized"}, {"id": "concrete-restatement", "t": "Concrete restatement", "d": "Imagining 100 women like Linda and counting groups greatly reduced the conjunction fallacy"}, {"id": "generic-parts-technique-mccaffrey-2012", "t": "Generic parts technique (McCaffrey, 2012)", "d": "Describe objects by parts and materials, not use; trained group solved 67% more candle-type problems"}, {"id": "debiasing-training-morewedge-et-al-2015", "t": "Debiasing training (Morewedge et al., 2015)", "d": "One video or game session reduced biases right away and at retest 8 to 12 weeks later; the game worked better"}, {"id": "when-to-trust-your-gut", "t": "When to trust your gut", "d": "In familiar situations where fast pattern matching has been reliable"}]};
+const $ = id => document.getElementById(id);
+const icon = id => `<svg class="i" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+const KEY = 'mya-fc:' + DECK.id;
+const BY_ID = new Map(DECK.cards.map(c => [c.id, c]));
+const IDS = DECK.cards.map(c => c.id);
+document.documentElement.style.setProperty('--gc', DECK.color[0]);
+document.documentElement.style.setProperty('--gc-soft', DECK.color[1]);
+
+// ---------- Storage ----------
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+const DEFAULTS = {front:'term', filter:'all', sort:true, shuffle:false, audio:true, autoAudio:false, interval:5};
+const saved = store.get(KEY, {});
+const S = {
+  settings: {...DEFAULTS, ...(saved.settings || {})},
+  stars: saved.stars || {},          // cardId -> true
+  marks: saved.marks || {},          // cardId -> 'know' | 'learn' (latest sorting, persists across sessions)
+  session: saved.session || null
+};
+const persist = () => store.set(KEY, {settings:S.settings, stars:S.stars, marks:S.marks, session:S.session});
+
+// ---------- Session engine ----------
+// Unbiased Fisher–Yates on a copy; the deck's own order is never mutated.
+function shuffled(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function eligible(filter){
+  if(filter === 'star') return IDS.filter(id => S.stars[id]);
+  if(filter === 'learn') return IDS.filter(id => S.marks[id] === 'learn');
+  return IDS.slice();
+}
+function newSession(ids){
+  const base = ids || eligible(S.settings.filter);
+  return {queue: S.settings.shuffle ? shuffled(base) : base, pos:0, flipped:false, round:{}, history:[],
+          seen:base.length ? 1 : 0, elapsed:0, last:Date.now(), started:Date.now(), status:'active'};
+}
+// Drop cards that no longer exist in the deck (e.g. the deck was edited since the session was saved).
+function validSession(s){
+  if(!s || !Array.isArray(s.queue)) return null;
+  s.queue = s.queue.filter(id => BY_ID.has(id));
+  if(!s.queue.length) return null;
+  s.pos = Math.min(Math.max(0, s.pos | 0), s.queue.length - 1);
+  s.round = Object.fromEntries(Object.entries(s.round || {}).filter(([id]) => BY_ID.has(id)));
+  s.history = (s.history || []).filter(h => BY_ID.has(h.id));
+  s.seen = Math.min(Math.max(s.seen | 0, s.pos + 1), s.queue.length);
+  return s;
+}
+// Active study time: gaps over 2 minutes (tab left open, away from desk) are not counted.
+function tick(){
+  const s = S.session, now = Date.now();
+  if(!s) return;
+  s.elapsed += Math.min(Math.max(now - (s.last || now), 0), 120000); s.last = now;
+}
+const cur = () => S.session && BY_ID.get(S.session.queue[S.session.pos]);
+const roundCounts = () => {
+  const v = Object.values(S.session.round);
+  return {know: v.filter(x => x === 'know').length, learn: v.filter(x => x === 'learn').length};
+};
+
+// Actions. Every user action goes through act(), which records time, persists and re-renders.
+function act(fn, {anim} = {}){
+  tick(); fn(); persist(); render(anim);
+}
+function go(delta){
+  const s = S.session;
+  if(s.status !== 'active') return;
+  if(delta > 0 && s.pos === s.queue.length - 1){ act(() => { s.status = 'done'; s.flipped = false; }); return; }
+  const p = s.pos + delta;
+  if(p < 0 || p >= s.queue.length) return;
+  act(() => { s.pos = p; s.flipped = false; s.seen = Math.max(s.seen, p + 1); }, {anim: delta > 0 ? 'go-left' : 'go-right'});
+}
+function flip(){ if(S.session.status === 'active') act(() => { S.session.flipped = !S.session.flipped; }); }
+function mark(kind){
+  const s = S.session, c = cur();
+  if(!c || s.status !== 'active' || !S.settings.sort) return;
+  act(() => {
+    s.history.push({id:c.id, prevMark:S.marks[c.id] ?? null, prevRound:s.round[c.id] ?? null, pos:s.pos});
+    s.round[c.id] = kind; S.marks[c.id] = kind; s.flipped = false;
+    if(s.pos === s.queue.length - 1) s.status = 'done';
+    else { s.pos++; s.seen = Math.max(s.seen, s.pos + 1); }
+  }, {anim: kind === 'know' ? 'go-right' : 'go-left'});
+}
+function undo(){
+  const s = S.session, h = s.history.pop();
+  if(!h) return;
+  act(() => {
+    if(h.prevMark) S.marks[h.id] = h.prevMark; else delete S.marks[h.id];
+    if(h.prevRound) s.round[h.id] = h.prevRound; else delete s.round[h.id];
+    s.pos = h.pos; s.flipped = false; s.status = 'active';
+  }, {anim:'go-right'});
+}
+function toggleStar(id){
+  act(() => { if(S.stars[id]) delete S.stars[id]; else S.stars[id] = true; });
+}
+function restart(ids){
+  stopAuto(); stopSpeech();
+  act(() => { S.session = newSession(ids); });
+  $('resumed').hidden = true;
+}
+
+// ---------- Rendering ----------
+const card = $('card');
+function setFace(el, sideEl, txtEl, which, c){
+  const isTerm = which === 'term', text = isTerm ? c.t : c.d;
+  sideEl.textContent = isTerm ? 'Term' : 'Definition';
+  txtEl.textContent = text;
+  el.classList.toggle('long', isTerm ? text.length > 90 : text.length > 240);
+}
+function render(anim){
+  const s = S.session, st = S.settings, n = s.queue.length;
+  const showEmpty = n === 0, showDone = !showEmpty && s.status === 'done';
+  $('study').hidden = showEmpty || showDone; $('empty').hidden = !showEmpty; $('done').hidden = !showDone;
+  $('shuffle').setAttribute('aria-pressed', st.shuffle);
+  if(showEmpty) renderEmpty();
+  else if(showDone) renderDone();
+  else {
+    const c = cur(), frontSide = st.front === 'term' ? 'term' : 'def', backSide = frontSide === 'term' ? 'def' : 'term';
+    setFace($('ffront'), $('sfront'), $('tfront'), frontSide, c);
+    setFace($('fback'), $('sback'), $('tback'), backSide, c);
+    card.classList.toggle('flipped', s.flipped);
+    card.setAttribute('aria-label', `Card ${s.pos + 1} of ${n}, ${s.flipped ? 'back' : 'front'} side. ${s.flipped ? $('tback').textContent : $('tfront').textContent}`);
+    $('hint').textContent = s.flipped ? '' : (matchMedia('(hover: none)').matches ? 'Tap' : 'Click') + ' the card to flip';
+    $('count').innerHTML = `${s.pos + 1} <span>/ ${n}</span>`;
+    $('bar').style.width = `${(st.sort ? Object.keys(s.round).length : s.pos + 1) / n * 100}%`;
+    $('star').setAttribute('aria-pressed', !!S.stars[c.id]);
+    $('star').setAttribute('aria-label', S.stars[c.id] ? 'Unstar this card' : 'Star this card');
+    $('speak').hidden = !st.audio || !TTS;
+    $('prev').disabled = s.pos === 0;
+    $('navplain').hidden = st.sort; $('navsort').hidden = !st.sort; $('tally').hidden = !st.sort;
+    $('undo').disabled = !s.history.length;
+    if(st.sort){ const r = roundCounts(); $('nlearn').textContent = r.learn; $('nknow').textContent = r.know; }
+    $('keys').innerHTML = st.sort
+      ? '<kbd>Space</kbd> flip · <kbd>←</kbd> still learning · <kbd>→</kbd> know · <kbd>Z</kbd> undo · <kbd>S</kbd> star'
+      : '<kbd>Space</kbd> flip · <kbd>←</kbd> <kbd>→</kbd> previous / next · <kbd>S</kbd> star · <kbd>P</kbd> autoplay';
+    if(anim) slide(anim);
+  }
+  renderList();
+}
+function slide(cls){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  card.classList.add('drag', cls);
+  requestAnimationFrame(() => { card.classList.remove('drag'); requestAnimationFrame(() => card.classList.remove(cls)); });
+}
+function renderEmpty(){
+  const f = S.settings.filter;
+  $('emptytxt').textContent = f === 'star' ? 'No starred cards yet. Star cards with ☆ on a card or in the list below.'
+    : f === 'learn' ? 'No cards marked "Still learning". Turn on Track progress and sort some cards first.'
+    : 'This set has no cards.';
+  $('studyall').hidden = f === 'all';
+}
+const fmt = ms => { const m = Math.floor(ms / 60000), s = Math.round(ms % 60000 / 1000); return m ? `${m} min ${s} s` : `${s} s`; };
+function renderDone(){
+  const s = S.session, n = s.queue.length, sort = S.settings.sort, r = roundCounts();
+  const un = n - r.know - r.learn;
+  $('donetitle').textContent = sort && r.learn === 0 && un === 0 ? 'You know every card in this round!' : 'Nice work! You reviewed every card.';
+  $('donesub').textContent = sort ? (r.learn ? `Keep going: ${r.learn} card${r.learn === 1 ? '' : 's'} still to learn.` : '') : '';
+  const stat = (v, l, cls = '') => `<div class="stat ${cls}"><b>${v}</b><span>${l}</span></div>`;
+  $('stats').innerHTML = stat(s.seen, 'Cards reviewed')
+    + (sort ? stat(r.know, 'Know', 'know') + stat(r.learn, 'Still learning', 'learn') + stat(un, 'Not sorted') : '')
+    + stat(fmt(s.elapsed), 'Time') + stat(Math.round((sort ? (r.know + r.learn) : s.seen) / n * 100) + '%', 'Complete');
+  const learnIds = s.queue.filter(id => s.round[id] === 'learn');
+  $('donebtns').innerHTML = (sort && learnIds.length ? `<button class="btn primary" id="d-learn">Review ${learnIds.length} still-learning card${learnIds.length === 1 ? '' : 's'}</button>` : '')
+    + `<button class="btn${sort && learnIds.length ? '' : ' primary'}" id="d-restart">${icon('reset')}Restart flashcards</button>`
+    + (s.history.length ? `<button class="btn" id="d-undo">${icon('undo')}Undo last card</button>` : '')
+    + `<a class="btn" href="${DECK.back}">Back to practice exam</a>`;
+  if($('d-learn')) $('d-learn').onclick = () => restart(learnIds);
+  $('d-restart').onclick = () => restart();
+  if($('d-undo')) $('d-undo').onclick = undo;
+  $('done').querySelector('.btn').focus({preventScroll:true});
+}
+let listMode = 'all';
+function renderList(){
+  const ids = IDS.filter(id => listMode === 'all' || (listMode === 'star' ? S.stars[id] : S.marks[id] === 'learn'));
+  $('listtitle').textContent = `Terms in this set (${DECK.cards.length})`;
+  document.querySelectorAll('[data-list]').forEach(b => b.setAttribute('aria-pressed', b.dataset.list === listMode));
+  const rows = $('rows'); rows.textContent = '';
+  if(!ids.length){ const p = document.createElement('p'); p.className = 'sub'; p.textContent = listMode === 'star' ? 'No starred cards.' : 'No cards marked "Still learning".'; rows.append(p); return; }
+  for(const id of ids){
+    const c = BY_ID.get(id), row = document.createElement('div'); row.className = 'row';
+    const t = document.createElement('div'); t.className = 't'; t.textContent = c.t;
+    const m = S.marks[id];
+    if(m){ const mk = document.createElement('span'); mk.className = 'mk ' + m; mk.textContent = m === 'know' ? '✓ Know' : '✗ Still learning'; t.append(document.createElement('br'), mk); }
+    const d = document.createElement('div'); d.className = 'd'; d.textContent = c.d;
+    const b = document.createElement('button'); b.className = 'iconbtn'; b.innerHTML = icon('star');
+    b.setAttribute('aria-pressed', !!S.stars[id]); b.setAttribute('aria-label', (S.stars[id] ? 'Unstar ' : 'Star ') + c.t);
+    b.onclick = () => toggleStar(id);
+    row.append(t, d, b); rows.append(row);
+  }
+}
+
+// ---------- Audio (browser text-to-speech) ----------
+const TTS = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+function stopSpeech(){ if(TTS) speechSynthesis.cancel(); }
+function speak(text){
+  if(!TTS || !S.settings.audio) return;
+  stopSpeech();
+  const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US';
+  speechSynthesis.speak(u);
+}
+const visibleText = () => S.session.flipped ? $('tback').textContent : $('tfront').textContent;
+function autoSpeak(){ if(S.settings.autoAudio && S.session.status === 'active' && S.session.queue.length) speak(visibleText()); }
+
+// ---------- Autoplay: front for one interval, back for one interval, then next card ----------
+let autoTimer = null;
+const autoOn = () => autoTimer !== null;
+function stepAuto(){
+  const s = S.session;
+  if(s.status !== 'active'){ stopAuto(); return; }
+  if(!s.flipped) flip();
+  else if(s.pos === s.queue.length - 1){ stopAuto(); go(1); return; }
+  else go(1);
+  autoSpeak();
+  autoTimer = setTimeout(stepAuto, S.settings.interval * 1000);
+}
+function startAuto(){
+  if(S.session.status !== 'active' || !S.session.queue.length) return;
+  stopAuto(); autoTimer = setTimeout(stepAuto, S.settings.interval * 1000); paintPlay(); autoSpeak();
+}
+function stopAuto(){ clearTimeout(autoTimer); autoTimer = null; paintPlay(); }
+function paintPlay(){
+  const b = $('play'); b.setAttribute('aria-pressed', autoOn());
+  b.setAttribute('aria-label', autoOn() ? 'Pause autoplay' : 'Start autoplay');
+  b.innerHTML = icon(autoOn() ? 'pause' : 'play');
+}
+// Any manual study input pauses autoplay, so it never fights the user.
+const manual = fn => (...a) => { stopAuto(); stopSpeech(); fn(...a); autoSpeak(); };
+
+// ---------- Input ----------
+const doFlip = manual(flip), doNext = manual(() => go(1)), doPrev = manual(() => go(-1));
+const doKnow = manual(() => mark('know')), doLearn = manual(() => mark('learn')), doUndo = manual(undo);
+$('next').onclick = doNext; $('prev').onclick = doPrev;
+$('mknow').onclick = doKnow; $('mlearn').onclick = doLearn; $('undo').onclick = doUndo;
+$('star').onclick = () => toggleStar(cur().id);
+$('speak').onclick = () => speak(visibleText());
+$('play').onclick = () => autoOn() ? stopAuto() : startAuto();
+$('shuffle').onclick = () => { S.settings.shuffle = !S.settings.shuffle; restart(); };
+$('studyall').onclick = () => { S.settings.filter = 'all'; restart(); };
+$('startover').onclick = () => restart();
+document.querySelectorAll('[data-list]').forEach(b => b.onclick = () => { listMode = b.dataset.list; renderList(); });
+
+// Pointer: a tap flips; a horizontal swipe goes next/previous (or Know/Still learning when tracking progress).
+let drag = null;
+card.addEventListener('pointerdown', e => { if(e.button === 0) drag = {x:e.clientX, y:e.clientY, id:e.pointerId, moved:false}; });
+card.addEventListener('pointermove', e => {
+  if(!drag || e.pointerId !== drag.id) return;
+  const dx = e.clientX - drag.x;
+  if(!drag.moved && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(e.clientY - drag.y)){ drag.moved = true; card.setPointerCapture(e.pointerId); card.classList.add('drag'); }
+  if(drag.moved) card.style.transform = `translateX(${dx}px) rotate(${dx / 40}deg)`;
+});
+function endDrag(e, cancelled){
+  if(!drag || e.pointerId !== drag.id) return;
+  const dx = e.clientX - drag.x, moved = drag.moved; drag = null;
+  card.classList.remove('drag'); card.style.transform = '';
+  if(!moved || cancelled) return;
+  suppressClick = true; setTimeout(() => suppressClick = false, 0);
+  if(Math.abs(dx) < 70) return;
+  if(S.settings.sort) (dx > 0 ? doKnow : doLearn)();
+  else (dx < 0 ? doNext : doPrev)();
+}
+let suppressClick = false;
+card.addEventListener('pointerup', e => endDrag(e, false));
+card.addEventListener('pointercancel', e => endDrag(e, true));
+card.addEventListener('click', e => { if(suppressClick){ e.preventDefault(); return; } doFlip(); });
+
+addEventListener('keydown', e => {
+  if($('dlg').open || e.ctrlKey && e.key !== 'z' || e.metaKey && e.key !== 'z' || e.altKey) return;
+  if(/input|select|textarea/i.test(e.target.tagName)) return;
+  const s = S.session, k = e.key;
+  if(s.status !== 'active' || !s.queue.length){
+    if((k === 'z' || k === 'Z') && s.history.length){ e.preventDefault(); doUndo(); }
+    return;
+  }
+  const onCtl = e.target.closest && e.target.closest('button:not(#card), a');
+  if(k === ' ' || k === 'ArrowUp' || k === 'ArrowDown'){ if(onCtl && k === ' ') return; e.preventDefault(); doFlip(); }
+  else if(k === 'ArrowRight'){ e.preventDefault(); (S.settings.sort ? doKnow : doNext)(); }
+  else if(k === 'ArrowLeft'){ e.preventDefault(); (S.settings.sort ? doLearn : doPrev)(); }
+  else if(k === '1' && S.settings.sort){ e.preventDefault(); doLearn(); }
+  else if(k === '2' && S.settings.sort){ e.preventDefault(); doKnow(); }
+  else if(k === 'z' || k === 'Z'){ e.preventDefault(); doUndo(); }
+  else if(k === 's' || k === 'S'){ e.preventDefault(); toggleStar(cur().id); }
+  else if(k === 'p' || k === 'P'){ e.preventDefault(); autoOn() ? stopAuto() : startAuto(); }
+});
+document.addEventListener('visibilitychange', () => { if(document.hidden){ stopAuto(); stopSpeech(); tick(); persist(); } else if(S.session) S.session.last = Date.now(); });
+addEventListener('pagehide', () => { tick(); persist(); });
+
+// ---------- Options dialog ----------
+const dlg = $('dlg');
+$('opts').onclick = () => {
+  stopAuto();
+  const st = S.settings;
+  $('o-front').value = st.front; $('o-filter').value = st.filter; $('o-sort').checked = st.sort;
+  $('o-shuffle').checked = st.shuffle; $('o-audio').checked = st.audio && TTS; $('o-autoaudio').checked = st.autoAudio && TTS;
+  $('o-audio').disabled = $('o-autoaudio').disabled = !TTS;
+  if(!TTS) $('o-audio-note').textContent = 'Not supported in this browser';
+  $('o-interval').value = String(st.interval);
+  dlg.showModal();
+};
+$('o-front').onchange = e => act(() => { S.settings.front = e.target.value; S.session.flipped = false; });
+$('o-audio').onchange = e => act(() => { S.settings.audio = e.target.checked; if(!e.target.checked) stopSpeech(); });
+$('o-autoaudio').onchange = e => act(() => { S.settings.autoAudio = e.target.checked; if(e.target.checked){ S.settings.audio = true; $('o-audio').checked = true; } });
+$('o-interval').onchange = e => act(() => { S.settings.interval = +e.target.value; });
+// These change which cards are in the deck or how they are ordered, so they start a fresh round.
+$('o-filter').onchange = e => { S.settings.filter = e.target.value; restart(); };
+$('o-sort').onchange = e => { S.settings.sort = e.target.checked; restart(); };
+$('o-shuffle').onchange = e => { S.settings.shuffle = e.target.checked; restart(); };
+$('o-restart').onclick = () => { restart(); dlg.close(); };
+dlg.addEventListener('close', () => card.focus({preventScroll:true}));
+
+// ---------- Theme (shared with the practice exam page) ----------
+const isDark = () => (document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
+function applyTheme(t){
+  if(t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme;
+  $('theme').innerHTML = icon(isDark() ? 'sun' : 'moon');
+}
+applyTheme(store.get('mya-chem-theme', null));
+$('theme').onclick = () => { const t = isDark() ? 'light' : 'dark'; applyTheme(t); store.set('mya-chem-theme', t); };
+
+// ---------- Start or resume ----------
+document.title = `${DECK.title} flashcards · MYA Study`;
+$('title').textContent = DECK.title;
+$('subtitle').textContent = `${DECK.setName} flashcards · ${DECK.cards.length} cards`;
+$('back').href = DECK.back; $('backname').textContent = DECK.setName;
+const resumed = validSession(S.session);
+if(resumed && resumed.status === 'active' && (resumed.pos > 0 || Object.keys(resumed.round).length)){
+  $('resumedtxt').textContent = `Picked up where you left off: card ${resumed.pos + 1} of ${resumed.queue.length}.`;
+  $('resumed').hidden = false;
+}
+S.session = resumed || newSession();
+S.session.last = Date.now();
+paintPlay(); persist(); render();
+</script>
+</body>
+</html>
