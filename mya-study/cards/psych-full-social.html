@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flashcards · MYA Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:oklch(97.6% 0.006 85); --surface:oklch(99.4% 0.003 85); --sunken:oklch(94.6% 0.008 85);
+  --text:oklch(23% 0.012 260); --muted:oklch(48% 0.014 260); --line:oklch(89% 0.009 85); --line-strong:oklch(80% 0.012 85);
+  --good:oklch(50% 0.12 155); --good-soft:oklch(95% 0.035 155);
+  --bad:oklch(52% 0.16 25); --bad-soft:oklch(95.5% 0.03 25);
+  --g1:oklch(48% 0.11 250); --g1-soft:oklch(94.5% 0.025 250);
+  --g2:oklch(48% 0.12 305); --g2-soft:oklch(94.5% 0.03 305);
+  --g3:oklch(52% 0.12 55);  --g3-soft:oklch(95% 0.03 55);
+  --g4:oklch(50% 0.09 190); --g4-soft:oklch(95% 0.025 190);
+  --g5:oklch(52% 0.13 0);   --g5-soft:oklch(95.5% 0.025 0);
+  --g6:oklch(50% 0.11 145); --g6-soft:oklch(95% 0.03 145);
+  --on-accent:oklch(99% 0.003 85);
+  --shadow:0 1px 2px oklch(30% 0.02 260 / .06), 0 4px 14px oklch(30% 0.02 260 / .05);
+  --ease:cubic-bezier(.16,1,.3,1);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:oklch(18.5% 0.01 260); --surface:oklch(22% 0.011 260); --sunken:oklch(16% 0.01 260);
+    --text:oklch(93% 0.006 85); --muted:oklch(70% 0.012 260); --line:oklch(29% 0.012 260); --line-strong:oklch(38% 0.014 260);
+    --good:oklch(76% 0.13 155); --good-soft:oklch(29% 0.05 155);
+    --bad:oklch(74% 0.13 25); --bad-soft:oklch(30% 0.06 25);
+    --g1:oklch(76% 0.1 250); --g1-soft:oklch(29% 0.045 250);
+    --g2:oklch(76% 0.1 305); --g2-soft:oklch(29% 0.05 305);
+    --g3:oklch(79% 0.11 60);  --g3-soft:oklch(30% 0.045 60);
+  --g4:oklch(78% 0.09 190); --g4-soft:oklch(29% 0.04 190);
+  --g5:oklch(77% 0.11 0);   --g5-soft:oklch(30% 0.045 0);
+  --g6:oklch(78% 0.12 145); --g6-soft:oklch(29% 0.045 145);
+    --on-accent:oklch(18% 0.01 260);
+    --shadow:0 1px 2px oklch(0% 0 0 / .3), 0 6px 18px oklch(0% 0 0 / .25);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:oklch(18.5% 0.01 260); --surface:oklch(22% 0.011 260); --sunken:oklch(16% 0.01 260);
+  --text:oklch(93% 0.006 85); --muted:oklch(70% 0.012 260); --line:oklch(29% 0.012 260); --line-strong:oklch(38% 0.014 260);
+  --good:oklch(76% 0.13 155); --good-soft:oklch(29% 0.05 155);
+  --bad:oklch(74% 0.13 25); --bad-soft:oklch(30% 0.06 25);
+  --g1:oklch(76% 0.1 250); --g1-soft:oklch(29% 0.045 250);
+  --g2:oklch(76% 0.1 305); --g2-soft:oklch(29% 0.05 305);
+  --g3:oklch(79% 0.11 60);  --g3-soft:oklch(30% 0.045 60);
+  --g4:oklch(78% 0.09 190); --g4-soft:oklch(29% 0.04 190);
+  --g5:oklch(77% 0.11 0);   --g5-soft:oklch(30% 0.045 0);
+  --g6:oklch(78% 0.12 145); --g6-soft:oklch(29% 0.045 145);
+  --on-accent:oklch(18% 0.01 260);
+  --shadow:0 1px 2px oklch(0% 0 0 / .3), 0 6px 18px oklch(0% 0 0 / .25);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Instrument Sans",ui-sans-serif,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--gc);outline-offset:2px;border-radius:8px}
+.serif{font-family:Newsreader,Georgia,serif}
+svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:6;background:color-mix(in oklch,var(--bg) 92%,transparent);backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:12px;padding:10px 0 8px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);text-decoration:none;font-weight:600;font-size:15px;padding:6px 10px 6px 6px;border-radius:10px;border:1px solid var(--line);background:var(--surface)}
+.back:hover{color:var(--text);border-color:var(--line-strong)}
+.brand{font-size:19px;font-weight:600;margin:0}
+.iconbtn{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;font:inherit}
+.iconbtn:hover{color:var(--text);border-color:var(--line-strong)}
+.iconbtn[aria-pressed="true"]{color:var(--gc);border-color:var(--gc);background:var(--gc-soft)}
+#theme{margin-left:auto}
+main{padding:26px 0 96px}
+h1{font-size:clamp(30px,6vw,42px);line-height:1.1;letter-spacing:-.02em;margin:0 0 4px;font-weight:600}
+.sub{margin:0;color:var(--muted)}
+.note{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:18px 0 0;padding:9px 14px;border-radius:10px;background:var(--gc-soft);font-size:14.5px}
+.linkbtn{border:0;background:none;color:var(--gc);font:inherit;font-weight:600;cursor:pointer;padding:2px 4px;text-decoration:underline;text-underline-offset:3px}
+.toolbar{display:flex;align-items:center;gap:8px;margin:22px 0 10px}
+.count{font-weight:600;font-variant-numeric:tabular-nums;margin-right:auto}
+.count span{color:var(--muted);font-weight:500}
+.progress{height:6px;border-radius:99px;background:var(--sunken);overflow:hidden;margin-bottom:16px}
+.progress i{display:block;height:100%;width:0;background:var(--gc);transition:width .35s var(--ease)}
+.tally{display:flex;justify-content:space-between;gap:10px;margin:-4px 0 12px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 11px;border-radius:99px;border:1px solid}
+.pill.learn{color:var(--bad);border-color:color-mix(in oklch,var(--bad) 45%,transparent);background:var(--bad-soft)}
+.pill.know{color:var(--good);border-color:color-mix(in oklch,var(--good) 45%,transparent);background:var(--good-soft)}
+.pill svg.i{width:15px;height:15px}
+.stage{position:relative;perspective:1600px;touch-action:pan-y}
+.card{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;color:inherit;font:inherit;text-align:center;border-radius:18px;transition:transform .25s var(--ease),opacity .25s}
+.card.drag{transition:none}
+.inner{display:grid;min-height:min(56vh,380px);transform-style:preserve-3d;transition:transform .5s var(--ease)}
+.card.flipped .inner{transform:rotateY(180deg)}
+.face{grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:56px 28px 40px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--shadow);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow-wrap:anywhere}
+.face.back{transform:rotateY(180deg)}
+.side{position:absolute;top:16px;left:20px;font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.txt{white-space:pre-wrap;max-width:60ch}
+.front .txt{font-family:Newsreader,Georgia,serif;font-weight:600;font-size:clamp(26px,5vw,38px);line-height:1.2}
+.back .txt{font-size:clamp(18px,3vw,22px);line-height:1.5}
+.face.long .txt{font-size:clamp(16px,2.6vw,19px);font-family:inherit;font-weight:500}
+.card:focus-visible .face{outline:2px solid var(--gc);outline-offset:3px}
+.cardacts{position:absolute;top:10px;right:12px;display:flex;gap:4px;z-index:2}
+.cardacts .iconbtn{border-color:transparent;background:transparent}
+.cardacts .iconbtn:hover{background:var(--sunken)}
+#star[aria-pressed="true"]{color:var(--g3);background:transparent;border-color:transparent}
+#star[aria-pressed="true"] svg{fill:currentColor}
+.hint{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:12.5px;color:var(--muted);pointer-events:none}
+.card.go-left{transform:translateX(-40px);opacity:0}
+.card.go-right{transform:translateX(40px);opacity:0}
+.nav{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px 0 6px}
+.navbtn{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:99px;border:1px solid var(--line-strong);background:var(--surface);color:var(--text);cursor:pointer}
+.navbtn:hover:not(:disabled){border-color:var(--gc);color:var(--gc)}
+.navbtn:disabled{opacity:.4;cursor:default}
+.sortbtn{display:inline-flex;align-items:center;gap:8px;min-width:150px;justify-content:center;padding:12px 18px;border-radius:99px;border:1.5px solid;font:inherit;font-weight:600;cursor:pointer;background:var(--surface)}
+.sortbtn.learn{color:var(--bad);border-color:var(--bad)} .sortbtn.learn:hover{background:var(--bad-soft)}
+.sortbtn.know{color:var(--good);border-color:var(--good)} .sortbtn.know:hover{background:var(--good-soft)}
+.keys{text-align:center;color:var(--muted);font-size:13px;margin:6px 0 0}
+kbd{font:600 11.5px ui-monospace,monospace;border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--surface)}
+.done{margin:22px 0 0;padding:28px 24px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--shadow);text-align:center}
+.done h2{margin:0 0 6px;font-size:30px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:22px 0}
+.stat{padding:12px;border-radius:12px;background:var(--sunken)}
+.stat b{display:block;font-size:26px;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+.stat.know b{color:var(--good)} .stat.learn b{color:var(--bad)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface);color:var(--text);font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--gc)}
+.btn.primary{background:var(--gc);border-color:var(--gc);color:var(--on-accent)}
+.list{margin:48px 0 0}
+.list h2{font-size:22px;margin:0 0 12px}
+.lhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lhead .seg{margin-left:auto}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:3px}
+.seg button{border:0;background:none;font:inherit;font-size:14px;padding:5px 11px;border-radius:7px;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--gc-soft);color:var(--text);font-weight:600}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) auto;gap:16px;align-items:start;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);margin-top:8px}
+.row .t{font-weight:600}
+.row .d{color:var(--text)}
+.row .mk{display:inline-block;margin-top:4px;font-size:12px;font-weight:600}
+.row .mk.learn{color:var(--bad)} .row .mk.know{color:var(--good)}
+.row .iconbtn{border-color:transparent;background:transparent}
+.row .iconbtn[aria-pressed="true"]{color:var(--g3);background:transparent;border-color:transparent}
+.row .iconbtn[aria-pressed="true"] svg{fill:currentColor}
+.empty{margin:22px 0 0;padding:28px;text-align:center;border:1px dashed var(--line-strong);border-radius:18px;color:var(--muted)}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--text);padding:0;width:min(440px,calc(100vw - 24px));box-shadow:var(--shadow)}
+dialog::backdrop{background:oklch(20% 0.01 260 / .45)}
+.dlg{padding:20px 22px 18px}
+.dlg h2{margin:0 0 12px;font-size:22px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--line)}
+.opt small{display:block;color:var(--muted);font-size:12.5px;line-height:1.35}
+.opt select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line-strong);background:var(--surface);color:var(--text)}
+.sw{appearance:none;width:42px;height:24px;border-radius:99px;background:var(--line-strong);position:relative;cursor:pointer;flex:none;margin:0;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--surface);transition:transform .2s var(--ease)}
+.sw:checked{background:var(--gc)} .sw:checked::after{transform:translateX(18px)}
+.sw:disabled{opacity:.4;cursor:default}
+.dlg .btns{justify-content:space-between;margin-top:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:560px){
+  .row{grid-template-columns:minmax(0,1fr) auto}.row .d{grid-column:1/2}
+  .sortbtn{min-width:0;flex:1;white-space:nowrap;padding:12px 10px}
+  .nav{gap:10px}
+  .face{padding:52px 18px 40px}
+  .keys{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+  .inner,.card,.progress i{transition:none!important}
+  .card.flipped .inner{transform:none}
+  .face,.face.back{transform:none;backface-visibility:visible;-webkit-backface-visibility:visible}
+  .card .face.back{visibility:hidden} .card.flipped .face.back{visibility:visible} .card.flipped .face.front{visibility:hidden}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.9l-5.3 2.7 1-5.8-4.2-4.1 5.9-.9z"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></symbol>
+</svg>
+<header><div class="wrap top">
+  <a class="back" id="back" href="#"><svg class="i" aria-hidden="true"><use href="#i-left"/></svg><span id="backname">Practice exam</span></a>
+  <p class="brand serif">MYA Study</p>
+  <button class="iconbtn" id="theme" aria-label="Toggle light or dark theme"></button>
+</div></header>
+<main class="wrap">
+  <h1 class="serif" id="title"></h1>
+  <p class="sub" id="subtitle"></p>
+  <p class="note" id="resumed" hidden><span id="resumedtxt"></span><button class="linkbtn" id="startover">Start over</button></p>
+
+  <section id="study" aria-label="Flashcards">
+    <div class="toolbar">
+      <div class="count" id="count" aria-live="off"></div>
+      <button class="iconbtn" id="shuffle" aria-pressed="false" aria-label="Shuffle" title="Shuffle"><svg class="i" aria-hidden="true"><use href="#i-shuffle"/></svg></button>
+      <button class="iconbtn" id="play" aria-pressed="false" aria-label="Start autoplay" title="Autoplay (P)"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></button>
+      <button class="iconbtn" id="opts" aria-label="Options" title="Options"><svg class="i" aria-hidden="true"><use href="#i-gear"/></svg></button>
+    </div>
+    <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+    <div class="tally" id="tally" hidden>
+      <span class="pill learn"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg>Still learning <b id="nlearn">0</b></span>
+      <span class="pill know">Know <b id="nknow">0</b><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span>
+    </div>
+    <div class="stage" id="stage">
+      <button class="card" id="card" aria-describedby="cardhelp">
+        <span class="inner">
+          <span class="face front" id="ffront"><span class="side" id="sfront"></span><span class="txt" id="tfront"></span></span>
+          <span class="face back" id="fback"><span class="side" id="sback"></span><span class="txt" id="tback"></span></span>
+        </span>
+        <span class="hint" id="hint">Click the card to flip</span>
+      </button>
+      <div class="cardacts">
+        <button class="iconbtn" id="speak" aria-label="Read aloud" title="Read aloud"><svg class="i" aria-hidden="true"><use href="#i-sound"/></svg></button>
+        <button class="iconbtn" id="star" aria-pressed="false" aria-label="Star this card" title="Star (S)"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg></button>
+      </div>
+    </div>
+    <span class="sr" id="cardhelp">Press Space to flip.</span>
+    <p class="sr" id="live" aria-live="polite"></p>
+    <div class="nav" id="navplain">
+      <button class="navbtn" id="prev" aria-label="Previous card"><svg class="i" aria-hidden="true"><use href="#i-left"/></svg></button>
+      <button class="navbtn" id="next" aria-label="Next card"><svg class="i" aria-hidden="true"><use href="#i-right"/></svg></button>
+    </div>
+    <div class="nav" id="navsort" hidden>
+      <button class="sortbtn learn" id="mlearn"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg>Still learning</button>
+      <button class="navbtn" id="undo" aria-label="Undo last card" title="Undo (Z)"><svg class="i" aria-hidden="true"><use href="#i-undo"/></svg></button>
+      <button class="sortbtn know" id="mknow"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Know</button>
+    </div>
+    <p class="keys" id="keys"></p>
+  </section>
+
+  <section class="empty" id="empty" hidden>
+    <p id="emptytxt"></p>
+    <button class="btn" id="studyall">Study all cards</button>
+  </section>
+
+  <section class="done" id="done" hidden aria-labelledby="donetitle">
+    <h2 class="serif" id="donetitle"></h2>
+    <p class="sub" id="donesub"></p>
+    <div class="stats" id="stats"></div>
+    <div class="btns" id="donebtns"></div>
+  </section>
+
+  <section class="list" aria-labelledby="listtitle">
+    <div class="lhead">
+      <h2 class="serif" id="listtitle"></h2>
+      <div class="seg" role="group" aria-label="Show terms">
+        <button data-list="all" aria-pressed="true">All</button><button data-list="star" aria-pressed="false">Starred</button><button data-list="learn" aria-pressed="false">Still learning</button>
+      </div>
+    </div>
+    <div id="rows"></div>
+  </section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgtitle">
+  <form class="dlg" method="dialog">
+    <h2 class="serif" id="dlgtitle">Options</h2>
+    <label class="opt"><span>Front of card</span>
+      <select id="o-front"><option value="term">Term</option><option value="def">Definition</option></select></label>
+    <label class="opt"><span>Study<small>Which cards are in the deck</small></span>
+      <select id="o-filter"><option value="all">All cards</option><option value="star">Starred only</option><option value="learn">Still learning only</option></select></label>
+    <label class="opt"><span>Track progress<small>Sort each card into Know or Still learning</small></span><input class="sw" type="checkbox" id="o-sort"></label>
+    <label class="opt"><span>Shuffle</span><input class="sw" type="checkbox" id="o-shuffle"></label>
+    <label class="opt"><span>Read aloud<small id="o-audio-note">Show the speaker button</small></span><input class="sw" type="checkbox" id="o-audio"></label>
+    <label class="opt"><span>Read each side automatically</span><input class="sw" type="checkbox" id="o-autoaudio"></label>
+    <label class="opt"><span>Autoplay speed<small>Seconds per side</small></span>
+      <select id="o-interval"><option value="2">2 s</option><option value="3">3 s</option><option value="5">5 s</option><option value="8">8 s</option><option value="12">12 s</option></select></label>
+    <div class="btns">
+      <button class="btn" type="button" id="o-restart"><svg class="i" aria-hidden="true"><use href="#i-reset"/></svg>Restart flashcards</button>
+      <button class="btn primary" value="close">Done</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+const DECK = {"id": "psych-full-social", "title": "Social Psychology", "setName": "Full Review", "back": "../index.html#set=23", "color": ["var(--g5)", "var(--g5-soft)"], "cards": [{"id": "mencius", "t": "Mencius", "d": "Human nature is good; we are born with \"sprouts\" of goodness that grow if tended (child at the well)"}, {"id": "xunzi", "t": "Xunzi", "d": "Human nature is bad; goodness comes from deliberate effort, like crooked wood pressed straight on a frame"}, {"id": "shared-claim-of-mencius-and-xunzi", "t": "Shared claim of Mencius and Xunzi", "d": "What surrounds us can grow goodness or ruin it"}, {"id": "social-psychology", "t": "Social psychology", "d": "Studies how we think about, influence, and relate to one another"}, {"id": "attribution", "t": "Attribution", "d": "Explaining someone's behavior (Heider, 1958)"}, {"id": "dispositional-attribution", "t": "Dispositional attribution", "d": "Explaining behavior by the person's traits (\"she is rude\")"}, {"id": "situational-attribution", "t": "Situational attribution", "d": "Explaining behavior by the circumstances (\"she failed an exam\")"}, {"id": "kurt-lewin", "t": "Kurt Lewin", "d": "Behavior depends on the person and the situation together"}, {"id": "fundamental-attribution-error", "t": "Fundamental attribution error", "d": "When explaining others' behavior, underestimating the situation and overestimating the person (Ross, 1977)"}, {"id": "correspondence-bias", "t": "Correspondence bias", "d": "Another name for the fundamental attribution error"}, {"id": "jones-harris-1967", "t": "Jones & Harris (1967)", "d": "Readers judged Castro essay writers' views from essays even when told the side was assigned"}, {"id": "gilbert-malone-1995", "t": "Gilbert & Malone (1995)", "d": "Why we make the FAE: situation invisible, correcting takes effort, we underestimate situations"}, {"id": "quizmaster-study-ross-amabile-steinmetz-1977", "t": "Quizmaster study (Ross, Amabile, & Steinmetz, 1977)", "d": "Coin-flip questioners seemed smarter to contestants and observers, but not to themselves"}, {"id": "morris-peng-1994", "t": "Morris & Peng (1994)", "d": "NYT explained two killings by personality; Chinese-language World Journal by situation"}, {"id": "culture-and-the-fae", "t": "Culture and the FAE", "d": "Found everywhere but stronger in individualist cultures"}, {"id": "actor-observer-difference", "t": "Actor-observer difference", "d": "Explaining our own behavior by the situation and others' by their traits; real mainly for negative events"}, {"id": "nisbett-et-al-1973", "t": "Nisbett et al. (1973)", "d": "Students explained their own girlfriend and major choices by situation, their friend's by traits"}, {"id": "storms-1973", "t": "Storms (1973)", "d": "Watching a video of themselves from the other's seat, people explained their own behavior by traits"}, {"id": "malle-2006", "t": "Malle (2006)", "d": "173 studies: actor-observer difference near zero overall; mainly for negative events"}, {"id": "self-serving-bias", "t": "Self-serving bias", "d": "Crediting our successes to ourselves and blaming failures on circumstances; a readiness to see ourselves favorably"}, {"id": "attitude", "t": "Attitude", "d": "A feeling, often based on beliefs, that inclines us to respond in a certain way"}, {"id": "lapiere-1934", "t": "LaPiere (1934)", "d": "Chinese couple refused service once at 250+ places, yet most places wrote they would not serve Chinese guests"}, {"id": "when-attitudes-predict-behavior", "t": "When attitudes predict behavior", "d": "Outside pressure weak, attitude stable, specific to the behavior, and we are aware of it"}, {"id": "foot-in-the-door", "t": "Foot-in-the-door", "d": "After agreeing to a small request, people are more likely to agree to a larger one"}, {"id": "freedman-fraser-1966", "t": "Freedman & Fraser (1966)", "d": "Big \"Drive Carefully\" lawn sign: 17% agreed cold vs. 76% after a small window sign, from a different person"}, {"id": "self-perception", "t": "Self-perception", "d": "We infer our own attitudes from watching what we do (Bem)"}, {"id": "door-in-the-face", "t": "Door-in-the-face", "d": "Start with a large request that is refused, then retreat to the smaller one you wanted"}, {"id": "stanford-prison-study-zimbardo-1971", "t": "Stanford Prison Study (Zimbardo, 1971)", "d": "Students assigned guards or prisoners in a mock prison; stopped after six days"}, {"id": "le-texier-2019", "t": "Le Texier (2019)", "d": "Archives: a researcher pressed a guard to be \"tough\"; only about a third of guards were cruel"}, {"id": "bbc-prison-study-2002", "t": "BBC Prison Study (2002)", "d": "Guards got no instructions, did not become tyrants; prisoners challenged them"}, {"id": "carnahan-mcfarland-2007", "t": "Carnahan & McFarland (2007)", "d": "\"Prison life\" ad drew more aggressive, Machiavellian, narcissistic, dominant, less empathic volunteers; self-selection"}, {"id": "cognitive-dissonance", "t": "Cognitive dissonance", "d": "Discomfort when our actions clash with our beliefs; we often ease it by changing the belief (Festinger, 1957)"}, {"id": "festinger-carlsmith-1959", "t": "Festinger & Carlsmith (1959)", "d": "Paid $1 or $20 to call boring tasks fun; ratings control −0.45, $20 −0.05, $1 +1.35"}, {"id": "linder-cooper-jones-1967", "t": "Linder, Cooper, & Jones (1967)", "d": "The $1 dissonance effect appears only when people feel free to refuse"}, {"id": "insufficient-justification", "t": "Insufficient justification", "d": "Acting with too little outside reason, which pushes us to change our belief"}, {"id": "overjustification-effect", "t": "Overjustification effect", "d": "An expected reward for something we already enjoy can reduce our own interest in it"}, {"id": "lepper-greene-nisbett-1973", "t": "Lepper, Greene, & Nisbett (1973)", "d": "Expected award cut free drawing to about 8.6%, vs. 18.1% surprise award and 16.7% no award"}, {"id": "limits-of-overjustification", "t": "Limits of overjustification", "d": "Mainly expected, tangible rewards; praise and skill-signaling rewards often do not harm motivation"}, {"id": "farmer-from-song", "t": "Farmer from Song", "d": "Pulled on his sprouts to help them grow and they withered; an outside push can kill what is growing"}, {"id": "central-route-persuasion", "t": "Central route persuasion", "d": "Being persuaded by the arguments and evidence; lasting"}, {"id": "peripheral-route-persuasion", "t": "Peripheral route persuasion", "d": "Being persuaded by cues such as status or attractiveness; short-lived"}, {"id": "petty-cacioppo-goldman-1981", "t": "Petty, Cacioppo, & Goldman (1981)", "d": "Exam affecting listeners: argument quality mattered; not affecting them: Princeton speaker persuaded more"}, {"id": "deutsch-gerard-1955", "t": "Deutsch & Gerard (1955)", "d": "Described two kinds of social influence: normative and informational"}, {"id": "normative-social-influence", "t": "Normative social influence", "d": "Going along to be accepted or avoid rejection; weakens when answers are private"}, {"id": "informational-social-influence", "t": "Informational social influence", "d": "Going along because others' behavior is evidence about reality; strongest when things are unclear"}, {"id": "norm", "t": "Norm", "d": "An understood rule for accepted and expected behavior"}, {"id": "norm-of-reciprocity", "t": "Norm of reciprocity", "d": "Help those who helped you"}, {"id": "sherif-1935", "t": "Sherif (1935)", "d": "Estimates of a still light's movement converged in groups and were kept alone"}, {"id": "jacobs-campbell-1961", "t": "Jacobs & Campbell (1961)", "d": "A group norm could pass through \"generations\" of participants after the originals left"}, {"id": "gneezy-rustichini-2000", "t": "Gneezy & Rustichini (2000)", "d": "Fining day-care parents for late pickups increased lateness; the fine turned a duty into a price"}, {"id": "asch-conformity-study", "t": "Asch conformity study", "d": "Went along with a wrong group on about 37% of trials; 75% at least once; 25% never"}, {"id": "asch-independence", "t": "Asch independence", "d": "On about 63% of trials, people gave the right answer against a unanimous group"}, {"id": "reducing-conformity-in-asch", "t": "Reducing conformity in Asch", "d": "Private answers or one dissenter giving the right answer cut conformity sharply"}, {"id": "bond-smith-1996", "t": "Bond & Smith (1996)", "d": "133 studies in 17 countries: conformity higher in collectivist cultures"}, {"id": "descriptive-norm", "t": "Descriptive norm", "d": "What people actually do"}, {"id": "injunctive-norm", "t": "Injunctive norm", "d": "What people ought to do"}, {"id": "cialdini-reno-kallgren-1990", "t": "Cialdini, Reno, & Kallgren (1990)", "d": "Littering: clean 14%, littered 32%, littered plus litterbug 54%, clean plus litterbug 6%"}, {"id": "keizer-et-al-2008", "t": "Keizer et al. (2008)", "d": "Envelope with five euros taken by 13% at a clean mailbox vs. 27% at a graffiti-covered one"}, {"id": "obedience", "t": "Obedience", "d": "Following the orders of an authority"}, {"id": "milgram-1963", "t": "Milgram (1963)", "d": "65% of men went to 450 volts; psychiatrists predicted about 1 in 1,000"}, {"id": "milgram-ethics-legacy", "t": "Milgram ethics legacy", "d": "Informed consent, the right to quit, and debriefing; a full replication is not allowed today"}, {"id": "milgram-s-variations", "t": "Milgram's variations", "d": "Another presses switch 92.5%; protests through wall 62.5%; Bridgeport 47.5%; same room 40%; hand on plate 30%; phone 20.5%; ordinary man 20%; two teachers refuse 10%"}, {"id": "what-lowered-obedience", "t": "What lowered obedience", "d": "Closer victim, absent or less legitimate authority, others refusing; it rose when someone else did the harm"}, {"id": "burger-2009", "t": "Burger (2009)", "d": "Stopped at 150 volts; 70% ready to continue vs. 82.5% in Milgram's data"}, {"id": "burger-et-al-2011", "t": "Burger et al. (2011)", "d": "Every participant who heard \"You have no other choice, you must go on\" refused"}, {"id": "engaged-followership", "t": "Engaged followership", "d": "Continuing because one identifies with the authority's mission, not from blind obedience (Haslam, Reicher, & Birney, 2014)"}, {"id": "b-gue-et-al-2015", "t": "Bègue et al. (2015)", "d": "TV game show version: more agreeable and conscientious people gave stronger shocks; activists refused more"}, {"id": "social-facilitation", "t": "Social facilitation", "d": "Better performance on easy tasks and worse on hard tasks when others are present"}, {"id": "zajonc-1965", "t": "Zajonc (1965)", "d": "An audience raises arousal, which strengthens the easiest response"}, {"id": "pool-players-michaels-et-al-1982", "t": "Pool players (Michaels et al., 1982)", "d": "Good players 71% to 80% when watched; weak players 36% to 25%"}, {"id": "social-loafing", "t": "Social loafing", "d": "Less effort when contributions are pooled and cannot be seen"}, {"id": "latan-et-al-1979", "t": "Latané et al. (1979)", "d": "Blindfolded students shouted less when they believed others shouted with them"}, {"id": "karau-williams-1993", "t": "Karau & Williams (1993)", "d": "Review of 78 studies confirmed social loafing"}, {"id": "reducing-social-loafing", "t": "Reducing social loafing", "d": "Make effort identifiable, make the task matter, or have a close group"}, {"id": "deindividuation", "t": "Deindividuation", "d": "Loss of self-awareness and self-restraint in aroused, anonymous groups"}, {"id": "diener-et-al-1976", "t": "Diener et al. (1976)", "d": "Anonymous trick-or-treaters took extra candy more, and more still in groups"}, {"id": "johnson-downing-1979", "t": "Johnson & Downing (1979)", "d": "Women in nurse uniforms gave weaker shocks than in Klan-like robes; costume's message mattered more"}, {"id": "postmes-spears-1998", "t": "Postmes & Spears (1998)", "d": "60 studies: anonymous people follow the group's own norm more closely, good or bad"}, {"id": "group-polarization", "t": "Group polarization", "d": "Discussion among like-minded people strengthens the view they already held"}, {"id": "myers-bishop-1970", "t": "Myers & Bishop (1970)", "d": "After discussion, high-prejudice students grew more prejudiced and low-prejudice students less"}, {"id": "groupthink", "t": "Groupthink", "d": "The wish for harmony in a group overrides a realistic look at the options (Janis)"}, {"id": "bay-of-pigs-1961", "t": "Bay of Pigs (1961)", "d": "Janis's main groupthink example; advisers kept doubts private"}, {"id": "cuban-missile-crisis-1962", "t": "Cuban Missile Crisis (1962)", "d": "Handled better by inviting criticism, a devil's advocate, and consulting outsiders"}, {"id": "kitty-genovese", "t": "Kitty Genovese", "d": "1964 murder; report that 38 neighbors watched and did nothing was greatly exaggerated (Manning et al., 2007)"}, {"id": "bystander-effect", "t": "Bystander effect", "d": "Each person is less likely to help when others are present"}, {"id": "darley-latan-1968", "t": "Darley & Latané (1968)", "d": "Seizure over intercom: helped 85% alone, 62% with one other, 31% with four others"}, {"id": "three-bystander-decisions", "t": "Three bystander decisions", "d": "Notice the event, decide it is an emergency, take responsibility"}, {"id": "smoke-filled-room-latan-darley-1968", "t": "Smoke-filled room (Latané & Darley, 1968)", "d": "Students reported smoke less when two calm people kept working"}, {"id": "diffusion-of-responsibility", "t": "Diffusion of responsibility", "d": "The more bystanders, the less each one feels it is their job"}, {"id": "philpot-et-al-2020", "t": "Philpot et al. (2020)", "d": "CCTV of 219 real conflicts: someone stepped in 91% of the time (about 3.8 on average); more bystanders, more help"}, {"id": "fischer-et-al-2011", "t": "Fischer et al. (2011)", "d": "The bystander effect is weaker in clearly dangerous emergencies"}, {"id": "stereotype", "t": "Stereotype", "d": "A generalized belief about a group (belief)"}, {"id": "prejudice", "t": "Prejudice", "d": "An unjustifiable, usually negative attitude toward a group (feeling)"}, {"id": "discrimination", "t": "Discrimination", "d": "Unjustifiable negative behavior toward a group (action)"}, {"id": "explicit-prejudice", "t": "Explicit prejudice", "d": "What people consciously believe and say; U.S. approval of interracial marriage rose from 4% (1958) to 94% (2021)"}, {"id": "implicit-prejudice", "t": "Implicit prejudice", "d": "An automatic association a person may not agree with, measured by the IAT"}, {"id": "implicit-association-test-iat", "t": "Implicit Association Test (IAT)", "d": "Measures how quickly people link a group with good or bad (Greenwald et al., 1998)"}, {"id": "iat-limits", "t": "IAT limits", "d": "Scores change across sessions; weakly predict behavior (Oswald et al., 2013); can shift without behavior change (Forscher et al., 2019, 492 studies); for groups, not individuals"}, {"id": "payne-2001", "t": "Payne (2001)", "d": "After a Black face, guns recognized faster and tools mistaken for guns more under time pressure"}, {"id": "correll-et-al-2002", "t": "Correll et al. (2002)", "d": "Shooter game bias, shown by Black participants too; associations learned from culture"}, {"id": "ingroup-bias", "t": "Ingroup bias", "d": "Favoring our own group"}, {"id": "minimal-group-paradigm", "t": "Minimal group paradigm", "d": "Grouping people on a trivial or random basis; enough to produce ingroup favoritism"}, {"id": "tajfel-et-al-1971", "t": "Tajfel et al. (1971)", "d": "Klee vs. Kandinsky boys favored their group, even giving up money to beat the other group"}, {"id": "social-identity", "t": "Social identity", "d": "The part of who we are that comes from our groups (Tajfel & Turner, 1979)"}, {"id": "rubin-hewstone-1998", "t": "Rubin & Hewstone (1998)", "d": "Over 40 studies: no convincing evidence that ingroup favoritism raises self-esteem in simple form"}, {"id": "social-inequality", "t": "Social inequality", "d": "People with more power and money justify the gap; prejudice can help"}, {"id": "scapegoating", "t": "Scapegoating", "d": "Blaming a target group when things go wrong (attacks on Arab Americans after 9/11)"}, {"id": "outgroup-homogeneity", "t": "Outgroup homogeneity", "d": "Seeing \"them\" as all alike and \"us\" as varied"}, {"id": "outgroup-homogeneity-faces", "t": "Outgroup homogeneity (faces)", "d": "People are worse at telling apart faces of another race; appears in infancy, shrinks with experience"}, {"id": "just-world-phenomenon", "t": "Just-world phenomenon", "d": "Believing people get what they deserve, which leads to blaming victims"}, {"id": "lerner-simmons-1966", "t": "Lerner & Simmons (1966)", "d": "Women who could not stop a student's shocks rated her less likable"}, {"id": "aggression", "t": "Aggression", "d": "Any physical or verbal behavior meant to harm someone"}, {"id": "hostile-reactive-aggression", "t": "Hostile (reactive) aggression", "d": "Harm done in anger, on impulse, after provocation; informally \"hot\"; often follows frustration"}, {"id": "instrumental-proactive-aggression", "t": "Instrumental (proactive) aggression", "d": "Harm planned as a means to get something else; informally \"cold\""}, {"id": "woodworth-porter-2002", "t": "Woodworth & Porter (2002)", "d": "\"In Cold Blood\": 93.3% of high-psychopathy killings instrumental vs. 48.4% of others"}, {"id": "gas-pedal-and-brake", "t": "Gas pedal and brake", "d": "The tyrant's strong reward drive and weak fear response fit instrumental aggression"}, {"id": "bateson-et-al-2006", "t": "Bateson et al. (2006)", "d": "Eyes on a coffee-room price list: people paid nearly three times as much for milk"}, {"id": "northover-et-al-2017", "t": "Northover et al. (2017)", "d": "Eye images made no reliable difference to generosity"}, {"id": "dear-et-al-2019", "t": "Dear et al. (2019)", "d": "Eye images cut littering, theft, and dishonesty by about a third (35%)"}, {"id": "cohn-et-al-2019", "t": "Cohn et al. (2019)", "d": "17,303 lost wallets in 40 countries: returned 40% no money, 51% $13.45, 72% $94.15"}, {"id": "why-wallets-came-back", "t": "Why wallets came back", "d": "Concern for the owner (a key raised returns) and self-image (keeping money felt like stealing)"}, {"id": "identity-fusion", "t": "Identity fusion", "d": "A visceral sense of oneness with a group or person; the personal self stays strong and is poured into the cause"}, {"id": "swann-et-al-2009", "t": "Swann et al. (2009)", "d": "Source of the identity fusion definition"}, {"id": "varmann-et-al-2024", "t": "Varmann et al. (2024)", "d": "90 studies: fusion linked to extreme action and willingness to fight and die for the group"}, {"id": "kunst-et-al-2019", "t": "Kunst et al. (2019)", "d": "Supporters fused with Trump more willing to persecute outsiders; economic deprivation increased fusion"}, {"id": "reicher-haslam-smith-2012", "t": "Reicher, Haslam, & Smith (2012)", "d": "Milgram versions that drew identification with the experimenter's mission produced more obedience"}, {"id": "robbers-cave-sherif-1954", "t": "Robbers Cave (Sherif, 1954)", "d": "Eagles vs. Rattlers: competition bred hostility; superordinate goals restored peace"}, {"id": "superordinate-goals", "t": "Superordinate goals", "d": "Shared goals that need the cooperation of both groups"}, {"id": "perry-2018", "t": "Perry (2018)", "d": "Sherif's 1953 camp failed, and staff shaped events at Robbers Cave"}, {"id": "contact-hypothesis", "t": "Contact hypothesis", "d": "Contact between groups reduces prejudice, best with equal status, common goals, and support from authorities"}, {"id": "allport-1954", "t": "Allport (1954)", "d": "Proposed the conditions for contact: equal status, shared goals, support from authorities"}, {"id": "pettigrew-tropp-2006", "t": "Pettigrew & Tropp (2006)", "d": "515 studies, 250,000+ people, 38 countries: contact usually reduced prejudice"}, {"id": "grit", "t": "GRIT", "d": "Osgood: one side announces and carries out a small peaceful step and invites the other to return it"}, {"id": "course-hypothesis", "t": "Course hypothesis", "d": "Harm greatest when a dark-triad leader leads fused followers; not yet tested"}]};
+const $ = id => document.getElementById(id);
+const icon = id => `<svg class="i" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+const KEY = 'mya-fc:' + DECK.id;
+const BY_ID = new Map(DECK.cards.map(c => [c.id, c]));
+const IDS = DECK.cards.map(c => c.id);
+document.documentElement.style.setProperty('--gc', DECK.color[0]);
+document.documentElement.style.setProperty('--gc-soft', DECK.color[1]);
+
+// ---------- Storage ----------
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+const DEFAULTS = {front:'term', filter:'all', sort:true, shuffle:false, audio:true, autoAudio:false, interval:5};
+const saved = store.get(KEY, {});
+const S = {
+  settings: {...DEFAULTS, ...(saved.settings || {})},
+  stars: saved.stars || {},          // cardId -> true
+  marks: saved.marks || {},          // cardId -> 'know' | 'learn' (latest sorting, persists across sessions)
+  session: saved.session || null
+};
+const persist = () => store.set(KEY, {settings:S.settings, stars:S.stars, marks:S.marks, session:S.session});
+
+// ---------- Session engine ----------
+// Unbiased Fisher–Yates on a copy; the deck's own order is never mutated.
+function shuffled(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function eligible(filter){
+  if(filter === 'star') return IDS.filter(id => S.stars[id]);
+  if(filter === 'learn') return IDS.filter(id => S.marks[id] === 'learn');
+  return IDS.slice();
+}
+function newSession(ids){
+  const base = ids || eligible(S.settings.filter);
+  return {queue: S.settings.shuffle ? shuffled(base) : base, pos:0, flipped:false, round:{}, history:[],
+          seen:base.length ? 1 : 0, elapsed:0, last:Date.now(), started:Date.now(), status:'active'};
+}
+// Drop cards that no longer exist in the deck (e.g. the deck was edited since the session was saved).
+function validSession(s){
+  if(!s || !Array.isArray(s.queue)) return null;
+  s.queue = s.queue.filter(id => BY_ID.has(id));
+  if(!s.queue.length) return null;
+  s.pos = Math.min(Math.max(0, s.pos | 0), s.queue.length - 1);
+  s.round = Object.fromEntries(Object.entries(s.round || {}).filter(([id]) => BY_ID.has(id)));
+  s.history = (s.history || []).filter(h => BY_ID.has(h.id));
+  s.seen = Math.min(Math.max(s.seen | 0, s.pos + 1), s.queue.length);
+  return s;
+}
+// Active study time: gaps over 2 minutes (tab left open, away from desk) are not counted.
+function tick(){
+  const s = S.session, now = Date.now();
+  if(!s) return;
+  s.elapsed += Math.min(Math.max(now - (s.last || now), 0), 120000); s.last = now;
+}
+const cur = () => S.session && BY_ID.get(S.session.queue[S.session.pos]);
+const roundCounts = () => {
+  const v = Object.values(S.session.round);
+  return {know: v.filter(x => x === 'know').length, learn: v.filter(x => x === 'learn').length};
+};
+
+// Actions. Every user action goes through act(), which records time, persists and re-renders.
+function act(fn, {anim} = {}){
+  tick(); fn(); persist(); render(anim);
+}
+function go(delta){
+  const s = S.session;
+  if(s.status !== 'active') return;
+  if(delta > 0 && s.pos === s.queue.length - 1){ act(() => { s.status = 'done'; s.flipped = false; }); return; }
+  const p = s.pos + delta;
+  if(p < 0 || p >= s.queue.length) return;
+  act(() => { s.pos = p; s.flipped = false; s.seen = Math.max(s.seen, p + 1); }, {anim: delta > 0 ? 'go-left' : 'go-right'});
+}
+function flip(){ if(S.session.status === 'active') act(() => { S.session.flipped = !S.session.flipped; }); }
+function mark(kind){
+  const s = S.session, c = cur();
+  if(!c || s.status !== 'active' || !S.settings.sort) return;
+  act(() => {
+    s.history.push({id:c.id, prevMark:S.marks[c.id] ?? null, prevRound:s.round[c.id] ?? null, pos:s.pos});
+    s.round[c.id] = kind; S.marks[c.id] = kind; s.flipped = false;
+    if(s.pos === s.queue.length - 1) s.status = 'done';
+    else { s.pos++; s.seen = Math.max(s.seen, s.pos + 1); }
+  }, {anim: kind === 'know' ? 'go-right' : 'go-left'});
+}
+function undo(){
+  const s = S.session, h = s.history.pop();
+  if(!h) return;
+  act(() => {
+    if(h.prevMark) S.marks[h.id] = h.prevMark; else delete S.marks[h.id];
+    if(h.prevRound) s.round[h.id] = h.prevRound; else delete s.round[h.id];
+    s.pos = h.pos; s.flipped = false; s.status = 'active';
+  }, {anim:'go-right'});
+}
+function toggleStar(id){
+  act(() => { if(S.stars[id]) delete S.stars[id]; else S.stars[id] = true; });
+}
+function restart(ids){
+  stopAuto(); stopSpeech();
+  act(() => { S.session = newSession(ids); });
+  $('resumed').hidden = true;
+}
+
+// ---------- Rendering ----------
+const card = $('card');
+function setFace(el, sideEl, txtEl, which, c){
+  const isTerm = which === 'term', text = isTerm ? c.t : c.d;
+  sideEl.textContent = isTerm ? 'Term' : 'Definition';
+  txtEl.textContent = text;
+  el.classList.toggle('long', isTerm ? text.length > 90 : text.length > 240);
+}
+function render(anim){
+  const s = S.session, st = S.settings, n = s.queue.length;
+  const showEmpty = n === 0, showDone = !showEmpty && s.status === 'done';
+  $('study').hidden = showEmpty || showDone; $('empty').hidden = !showEmpty; $('done').hidden = !showDone;
+  $('shuffle').setAttribute('aria-pressed', st.shuffle);
+  if(showEmpty) renderEmpty();
+  else if(showDone) renderDone();
+  else {
+    const c = cur(), frontSide = st.front === 'term' ? 'term' : 'def', backSide = frontSide === 'term' ? 'def' : 'term';
+    setFace($('ffront'), $('sfront'), $('tfront'), frontSide, c);
+    setFace($('fback'), $('sback'), $('tback'), backSide, c);
+    card.classList.toggle('flipped', s.flipped);
+    card.setAttribute('aria-label', `Card ${s.pos + 1} of ${n}, ${s.flipped ? 'back' : 'front'} side. ${s.flipped ? $('tback').textContent : $('tfront').textContent}`);
+    $('hint').textContent = s.flipped ? '' : (matchMedia('(hover: none)').matches ? 'Tap' : 'Click') + ' the card to flip';
+    $('count').innerHTML = `${s.pos + 1} <span>/ ${n}</span>`;
+    $('bar').style.width = `${(st.sort ? Object.keys(s.round).length : s.pos + 1) / n * 100}%`;
+    $('star').setAttribute('aria-pressed', !!S.stars[c.id]);
+    $('star').setAttribute('aria-label', S.stars[c.id] ? 'Unstar this card' : 'Star this card');
+    $('speak').hidden = !st.audio || !TTS;
+    $('prev').disabled = s.pos === 0;
+    $('navplain').hidden = st.sort; $('navsort').hidden = !st.sort; $('tally').hidden = !st.sort;
+    $('undo').disabled = !s.history.length;
+    if(st.sort){ const r = roundCounts(); $('nlearn').textContent = r.learn; $('nknow').textContent = r.know; }
+    $('keys').innerHTML = st.sort
+      ? '<kbd>Space</kbd> flip · <kbd>←</kbd> still learning · <kbd>→</kbd> know · <kbd>Z</kbd> undo · <kbd>S</kbd> star'
+      : '<kbd>Space</kbd> flip · <kbd>←</kbd> <kbd>→</kbd> previous / next · <kbd>S</kbd> star · <kbd>P</kbd> autoplay';
+    if(anim) slide(anim);
+  }
+  renderList();
+}
+function slide(cls){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  card.classList.add('drag', cls);
+  requestAnimationFrame(() => { card.classList.remove('drag'); requestAnimationFrame(() => card.classList.remove(cls)); });
+}
+function renderEmpty(){
+  const f = S.settings.filter;
+  $('emptytxt').textContent = f === 'star' ? 'No starred cards yet. Star cards with ☆ on a card or in the list below.'
+    : f === 'learn' ? 'No cards marked "Still learning". Turn on Track progress and sort some cards first.'
+    : 'This set has no cards.';
+  $('studyall').hidden = f === 'all';
+}
+const fmt = ms => { const m = Math.floor(ms / 60000), s = Math.round(ms % 60000 / 1000); return m ? `${m} min ${s} s` : `${s} s`; };
+function renderDone(){
+  const s = S.session, n = s.queue.length, sort = S.settings.sort, r = roundCounts();
+  const un = n - r.know - r.learn;
+  $('donetitle').textContent = sort && r.learn === 0 && un === 0 ? 'You know every card in this round!' : 'Nice work! You reviewed every card.';
+  $('donesub').textContent = sort ? (r.learn ? `Keep going: ${r.learn} card${r.learn === 1 ? '' : 's'} still to learn.` : '') : '';
+  const stat = (v, l, cls = '') => `<div class="stat ${cls}"><b>${v}</b><span>${l}</span></div>`;
+  $('stats').innerHTML = stat(s.seen, 'Cards reviewed')
+    + (sort ? stat(r.know, 'Know', 'know') + stat(r.learn, 'Still learning', 'learn') + stat(un, 'Not sorted') : '')
+    + stat(fmt(s.elapsed), 'Time') + stat(Math.round((sort ? (r.know + r.learn) : s.seen) / n * 100) + '%', 'Complete');
+  const learnIds = s.queue.filter(id => s.round[id] === 'learn');
+  $('donebtns').innerHTML = (sort && learnIds.length ? `<button class="btn primary" id="d-learn">Review ${learnIds.length} still-learning card${learnIds.length === 1 ? '' : 's'}</button>` : '')
+    + `<button class="btn${sort && learnIds.length ? '' : ' primary'}" id="d-restart">${icon('reset')}Restart flashcards</button>`
+    + (s.history.length ? `<button class="btn" id="d-undo">${icon('undo')}Undo last card</button>` : '')
+    + `<a class="btn" href="${DECK.back}">Back to practice exam</a>`;
+  if($('d-learn')) $('d-learn').onclick = () => restart(learnIds);
+  $('d-restart').onclick = () => restart();
+  if($('d-undo')) $('d-undo').onclick = undo;
+  $('done').querySelector('.btn').focus({preventScroll:true});
+}
+let listMode = 'all';
+function renderList(){
+  const ids = IDS.filter(id => listMode === 'all' || (listMode === 'star' ? S.stars[id] : S.marks[id] === 'learn'));
+  $('listtitle').textContent = `Terms in this set (${DECK.cards.length})`;
+  document.querySelectorAll('[data-list]').forEach(b => b.setAttribute('aria-pressed', b.dataset.list === listMode));
+  const rows = $('rows'); rows.textContent = '';
+  if(!ids.length){ const p = document.createElement('p'); p.className = 'sub'; p.textContent = listMode === 'star' ? 'No starred cards.' : 'No cards marked "Still learning".'; rows.append(p); return; }
+  for(const id of ids){
+    const c = BY_ID.get(id), row = document.createElement('div'); row.className = 'row';
+    const t = document.createElement('div'); t.className = 't'; t.textContent = c.t;
+    const m = S.marks[id];
+    if(m){ const mk = document.createElement('span'); mk.className = 'mk ' + m; mk.textContent = m === 'know' ? '✓ Know' : '✗ Still learning'; t.append(document.createElement('br'), mk); }
+    const d = document.createElement('div'); d.className = 'd'; d.textContent = c.d;
+    const b = document.createElement('button'); b.className = 'iconbtn'; b.innerHTML = icon('star');
+    b.setAttribute('aria-pressed', !!S.stars[id]); b.setAttribute('aria-label', (S.stars[id] ? 'Unstar ' : 'Star ') + c.t);
+    b.onclick = () => toggleStar(id);
+    row.append(t, d, b); rows.append(row);
+  }
+}
+
+// ---------- Audio (browser text-to-speech) ----------
+const TTS = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+function stopSpeech(){ if(TTS) speechSynthesis.cancel(); }
+function speak(text){
+  if(!TTS || !S.settings.audio) return;
+  stopSpeech();
+  const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US';
+  speechSynthesis.speak(u);
+}
+const visibleText = () => S.session.flipped ? $('tback').textContent : $('tfront').textContent;
+function autoSpeak(){ if(S.settings.autoAudio && S.session.status === 'active' && S.session.queue.length) speak(visibleText()); }
+
+// ---------- Autoplay: front for one interval, back for one interval, then next card ----------
+let autoTimer = null;
+const autoOn = () => autoTimer !== null;
+function stepAuto(){
+  const s = S.session;
+  if(s.status !== 'active'){ stopAuto(); return; }
+  if(!s.flipped) flip();
+  else if(s.pos === s.queue.length - 1){ stopAuto(); go(1); return; }
+  else go(1);
+  autoSpeak();
+  autoTimer = setTimeout(stepAuto, S.settings.interval * 1000);
+}
+function startAuto(){
+  if(S.session.status !== 'active' || !S.session.queue.length) return;
+  stopAuto(); autoTimer = setTimeout(stepAuto, S.settings.interval * 1000); paintPlay(); autoSpeak();
+}
+function stopAuto(){ clearTimeout(autoTimer); autoTimer = null; paintPlay(); }
+function paintPlay(){
+  const b = $('play'); b.setAttribute('aria-pressed', autoOn());
+  b.setAttribute('aria-label', autoOn() ? 'Pause autoplay' : 'Start autoplay');
+  b.innerHTML = icon(autoOn() ? 'pause' : 'play');
+}
+// Any manual study input pauses autoplay, so it never fights the user.
+const manual = fn => (...a) => { stopAuto(); stopSpeech(); fn(...a); autoSpeak(); };
+
+// ---------- Input ----------
+const doFlip = manual(flip), doNext = manual(() => go(1)), doPrev = manual(() => go(-1));
+const doKnow = manual(() => mark('know')), doLearn = manual(() => mark('learn')), doUndo = manual(undo);
+$('next').onclick = doNext; $('prev').onclick = doPrev;
+$('mknow').onclick = doKnow; $('mlearn').onclick = doLearn; $('undo').onclick = doUndo;
+$('star').onclick = () => toggleStar(cur().id);
+$('speak').onclick = () => speak(visibleText());
+$('play').onclick = () => autoOn() ? stopAuto() : startAuto();
+$('shuffle').onclick = () => { S.settings.shuffle = !S.settings.shuffle; restart(); };
+$('studyall').onclick = () => { S.settings.filter = 'all'; restart(); };
+$('startover').onclick = () => restart();
+document.querySelectorAll('[data-list]').forEach(b => b.onclick = () => { listMode = b.dataset.list; renderList(); });
+
+// Pointer: a tap flips; a horizontal swipe goes next/previous (or Know/Still learning when tracking progress).
+let drag = null;
+card.addEventListener('pointerdown', e => { if(e.button === 0) drag = {x:e.clientX, y:e.clientY, id:e.pointerId, moved:false}; });
+card.addEventListener('pointermove', e => {
+  if(!drag || e.pointerId !== drag.id) return;
+  const dx = e.clientX - drag.x;
+  if(!drag.moved && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(e.clientY - drag.y)){ drag.moved = true; card.setPointerCapture(e.pointerId); card.classList.add('drag'); }
+  if(drag.moved) card.style.transform = `translateX(${dx}px) rotate(${dx / 40}deg)`;
+});
+function endDrag(e, cancelled){
+  if(!drag || e.pointerId !== drag.id) return;
+  const dx = e.clientX - drag.x, moved = drag.moved; drag = null;
+  card.classList.remove('drag'); card.style.transform = '';
+  if(!moved || cancelled) return;
+  suppressClick = true; setTimeout(() => suppressClick = false, 0);
+  if(Math.abs(dx) < 70) return;
+  if(S.settings.sort) (dx > 0 ? doKnow : doLearn)();
+  else (dx < 0 ? doNext : doPrev)();
+}
+let suppressClick = false;
+card.addEventListener('pointerup', e => endDrag(e, false));
+card.addEventListener('pointercancel', e => endDrag(e, true));
+card.addEventListener('click', e => { if(suppressClick){ e.preventDefault(); return; } doFlip(); });
+
+addEventListener('keydown', e => {
+  if($('dlg').open || e.ctrlKey && e.key !== 'z' || e.metaKey && e.key !== 'z' || e.altKey) return;
+  if(/input|select|textarea/i.test(e.target.tagName)) return;
+  const s = S.session, k = e.key;
+  if(s.status !== 'active' || !s.queue.length){
+    if((k === 'z' || k === 'Z') && s.history.length){ e.preventDefault(); doUndo(); }
+    return;
+  }
+  const onCtl = e.target.closest && e.target.closest('button:not(#card), a');
+  if(k === ' ' || k === 'ArrowUp' || k === 'ArrowDown'){ if(onCtl && k === ' ') return; e.preventDefault(); doFlip(); }
+  else if(k === 'ArrowRight'){ e.preventDefault(); (S.settings.sort ? doKnow : doNext)(); }
+  else if(k === 'ArrowLeft'){ e.preventDefault(); (S.settings.sort ? doLearn : doPrev)(); }
+  else if(k === '1' && S.settings.sort){ e.preventDefault(); doLearn(); }
+  else if(k === '2' && S.settings.sort){ e.preventDefault(); doKnow(); }
+  else if(k === 'z' || k === 'Z'){ e.preventDefault(); doUndo(); }
+  else if(k === 's' || k === 'S'){ e.preventDefault(); toggleStar(cur().id); }
+  else if(k === 'p' || k === 'P'){ e.preventDefault(); autoOn() ? stopAuto() : startAuto(); }
+});
+document.addEventListener('visibilitychange', () => { if(document.hidden){ stopAuto(); stopSpeech(); tick(); persist(); } else if(S.session) S.session.last = Date.now(); });
+addEventListener('pagehide', () => { tick(); persist(); });
+
+// ---------- Options dialog ----------
+const dlg = $('dlg');
+$('opts').onclick = () => {
+  stopAuto();
+  const st = S.settings;
+  $('o-front').value = st.front; $('o-filter').value = st.filter; $('o-sort').checked = st.sort;
+  $('o-shuffle').checked = st.shuffle; $('o-audio').checked = st.audio && TTS; $('o-autoaudio').checked = st.autoAudio && TTS;
+  $('o-audio').disabled = $('o-autoaudio').disabled = !TTS;
+  if(!TTS) $('o-audio-note').textContent = 'Not supported in this browser';
+  $('o-interval').value = String(st.interval);
+  dlg.showModal();
+};
+$('o-front').onchange = e => act(() => { S.settings.front = e.target.value; S.session.flipped = false; });
+$('o-audio').onchange = e => act(() => { S.settings.audio = e.target.checked; if(!e.target.checked) stopSpeech(); });
+$('o-autoaudio').onchange = e => act(() => { S.settings.autoAudio = e.target.checked; if(e.target.checked){ S.settings.audio = true; $('o-audio').checked = true; } });
+$('o-interval').onchange = e => act(() => { S.settings.interval = +e.target.value; });
+// These change which cards are in the deck or how they are ordered, so they start a fresh round.
+$('o-filter').onchange = e => { S.settings.filter = e.target.value; restart(); };
+$('o-sort').onchange = e => { S.settings.sort = e.target.checked; restart(); };
+$('o-shuffle').onchange = e => { S.settings.shuffle = e.target.checked; restart(); };
+$('o-restart').onclick = () => { restart(); dlg.close(); };
+dlg.addEventListener('close', () => card.focus({preventScroll:true}));
+
+// ---------- Theme (shared with the practice exam page) ----------
+const isDark = () => (document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
+function applyTheme(t){
+  if(t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme;
+  $('theme').innerHTML = icon(isDark() ? 'sun' : 'moon');
+}
+applyTheme(store.get('mya-chem-theme', null));
+$('theme').onclick = () => { const t = isDark() ? 'light' : 'dark'; applyTheme(t); store.set('mya-chem-theme', t); };
+
+// ---------- Start or resume ----------
+document.title = `${DECK.title} flashcards · MYA Study`;
+$('title').textContent = DECK.title;
+$('subtitle').textContent = `${DECK.setName} flashcards · ${DECK.cards.length} cards`;
+$('back').href = DECK.back; $('backname').textContent = DECK.setName;
+const resumed = validSession(S.session);
+if(resumed && resumed.status === 'active' && (resumed.pos > 0 || Object.keys(resumed.round).length)){
+  $('resumedtxt').textContent = `Picked up where you left off: card ${resumed.pos + 1} of ${resumed.queue.length}.`;
+  $('resumed').hidden = false;
+}
+S.session = resumed || newSession();
+S.session.last = Date.now();
+paintPlay(); persist(); render();
+</script>
+</body>
+</html>

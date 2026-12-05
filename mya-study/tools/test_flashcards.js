@@ -1,0 +1,196 @@
+// End-to-end check of the built flashcard pages (cards/*.html) and their buttons on the exam page.
+// Usage, from mya-study/:  python3 tools/build.py && node tools/test_flashcards.js
+// Needs Playwright with Chromium. Serves the folder on a local port; writes nothing outside a temp dir.
+const { chromium, devices } = require('playwright');
+const http = require('http'), fs = require('fs'), path = require('path');
+
+const ROOT = path.resolve(__dirname, '..');
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css' };
+const server = http.createServer((req, res) => {
+  const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname));
+  if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { 'Content-Type': TYPES[path.extname(p)] || 'application/octet-stream' });
+  fs.createReadStream(p).pipe(res);
+});
+
+let failures = 0, passes = 0;
+function check(cond, msg) { if (cond) { passes++; } else { failures++; console.log('FAIL', msg); } }
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+(async () => {
+  await new Promise(r => server.listen(0, '127.0.0.1', r));
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const browser = await chromium.launch();
+  const ctx = await browser.newContext({ viewport: { width: 1200, height: 900 } });
+  // External fonts/KaTeX are not needed for the test and may be unreachable.
+  await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => r.abort());
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+
+  // --- Exam page: three deck buttons on Full Review only ---
+  await page.goto(`${base}/index.html#set=23`);
+  const decks = await page.$$eval('.decks a', as => as.map(a => [a.textContent.trim(), a.getAttribute('href')]));
+  check(decks.length === 3, `3 deck buttons on Full Review, got ${decks.length}`);
+  check(decks[0][1] === 'cards/psych-full-personality.html' && /90$/.test(decks[0][0]), 'Personality button + count');
+  check(/303/.test(await page.textContent('.counts')), 'flashcard total shown');
+  await page.goto(`${base}/index.html#set=15`);
+  check((await page.$$('.decks a')).length === 0, 'no deck buttons on other sets');
+
+  // --- Open a deck from the exam page ---
+  await page.goto(`${base}/index.html#set=23`);
+  await page.click('.decks a:first-child');
+  await page.waitForURL(/cards\/psych-full-personality\.html$/);
+  check((await page.textContent('#title')) === 'Personality', 'deck title');
+  check((await page.textContent('#count')).replace(/\s+/g, ' ').trim() === '1 / 90', 'starts at 1 / 90');
+  check((await page.textContent('#tfront')) === 'Ring of Gyges', 'front shows first term');
+  check((await page.getAttribute('#back', 'href')) === '../index.html#set=23', 'back link to exam');
+
+  const flipped = () => page.$eval('#card', c => c.classList.contains('flipped'));
+  // --- Flip: click, Space, arrow up ---
+  await page.click('#card');
+  check(await flipped(), 'click flips');
+  await page.keyboard.press('Space');
+  check(!(await flipped()), 'Space flips back (no double flip)');
+  await page.keyboard.press('ArrowUp');
+  check(await flipped(), 'ArrowUp flips');
+
+  // --- Track progress (default on): → = Know, ← = Still learning, Z = undo ---
+  await page.keyboard.press('ArrowRight');
+  check((await page.textContent('#nknow')) === '1', 'Know tally 1');
+  check(!(await flipped()), 'flip resets on next card');
+  check((await page.textContent('#count')).includes('2'), 'advanced to card 2');
+  await page.keyboard.press('ArrowLeft');
+  check((await page.textContent('#nlearn')) === '1', 'Still learning tally 1');
+  await page.keyboard.press('z');
+  check((await page.textContent('#nlearn')) === '0' && (await page.textContent('#count')).trim().startsWith('2'), 'undo restores tally and position');
+  await page.click('#mlearn');
+  check((await page.textContent('#nlearn')) === '1', 'Still learning button');
+  check((await page.textContent('.row:nth-child(2) .mk')).includes('Still learning'), 'list shows mark');
+
+  // --- Star: key S on card 3, list button on another ---
+  const star3 = await page.textContent('#tfront');
+  await page.keyboard.press('s');
+  check((await page.getAttribute('#star', 'aria-pressed')) === 'true', 'S stars card');
+  await page.click('.row:nth-child(5) .iconbtn');
+  await page.click('[data-list="star"]');
+  const starredRows = await page.$$eval('.row .t', ts => ts.map(t => t.firstChild.textContent));
+  check(starredRows.length === 2 && starredRows.includes(star3), 'starred list shows 2 cards');
+  await page.click('[data-list="all"]');
+
+  // --- Swipe right = Know (mouse drag on the card) ---
+  const box = await page.locator('#card').boundingBox();
+  const before = +(await page.textContent('#nknow'));
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  for (let i = 1; i <= 10; i++) await page.mouse.move(box.x + box.width / 2 + i * 15, box.y + box.height / 2);
+  await page.mouse.up();
+  check(+(await page.textContent('#nknow')) === before + 1, 'swipe right marks Know');
+  check(!(await flipped()), 'swipe does not flip');
+
+  // --- Resume after reload ---
+  const pos = (await page.textContent('#count')).trim();
+  await page.reload();
+  check((await page.textContent('#count')).trim() === pos, 'position restored after reload');
+  check(await page.isVisible('#resumed'), 'resume notice shown');
+  check((await page.getAttribute('#star', 'aria-pressed')) !== null, 'star state element present');
+
+  // --- Options: turn off progress tracking -> arrows navigate ---
+  await page.click('#opts');
+  await page.uncheck('#o-sort');
+  await page.click('#dlg button[value="close"]');
+  check((await page.textContent('#count')).replace(/\s+/g, ' ').trim() === '1 / 90', 'changing mode restarts round');
+  check(await page.isDisabled('#prev'), 'prev disabled on first card');
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowLeft');
+  check((await page.textContent('#count')).trim().startsWith('2'), 'arrow navigation');
+  await page.click('#next');
+  check((await page.textContent('#count')).trim().startsWith('3'), 'next button');
+
+  // --- Front = definition ---
+  await page.click('#opts');
+  await page.selectOption('#o-front', 'def');
+  await page.click('#dlg button[value="close"]');
+  check((await page.textContent('#sfront')) === 'Definition', 'definition-first orientation');
+  await page.click('#opts'); await page.selectOption('#o-front', 'term'); await page.click('#dlg button[value="close"]');
+
+  // --- Shuffle: queue is a permutation, list (original order) unchanged ---
+  await page.click('#shuffle');
+  const q = await page.evaluate(() => S.session.queue);
+  check(q.length === 90 && new Set(q).size === 90, 'shuffled queue is a permutation');
+  check(q.join() !== (await page.evaluate(() => IDS.join())), 'shuffle changed order');
+  check((await page.textContent('.row:first-child .t')).startsWith('Ring of Gyges'), 'list keeps original order');
+  await page.click('#shuffle');
+  check((await page.evaluate(() => S.session.queue.join())) === (await page.evaluate(() => IDS.join())), 'unshuffle restores original order');
+
+  // --- Fisher–Yates uniformity on 3 items ---
+  const dist = await page.evaluate(() => { const c = {}; for (let i = 0; i < 60000; i++) { const k = shuffled([0, 1, 2]).join(''); c[k] = (c[k] || 0) + 1; } return c; });
+  check(Object.keys(dist).length === 6 && Object.values(dist).every(v => Math.abs(v - 10000) < 600), 'shuffle is uniform ' + JSON.stringify(dist));
+
+  // --- Starred-only deck, sort and finish a round ---
+  await page.click('#opts');
+  await page.selectOption('#o-filter', 'star');
+  await page.check('#o-sort');
+  await page.click('#dlg button[value="close"]');
+  check((await page.textContent('#count')).replace(/\s+/g, ' ').trim() === '1 / 2', 'starred only: 2 cards');
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowLeft');
+  check(await page.isVisible('#done'), 'completion screen');
+  const stats = await page.$$eval('.stat', s => Object.fromEntries(s.map(x => [x.querySelector('span').textContent, x.querySelector('b').textContent])));
+  check(stats['Know'] === '1' && stats['Still learning'] === '1' && stats['Not sorted'] === '0' && stats['Complete'] === '100%' && stats['Cards reviewed'] === '2', 'summary ' + JSON.stringify(stats));
+  await page.click('#d-learn');
+  check((await page.textContent('#count')).replace(/\s+/g, ' ').trim() === '1 / 1', 'review still-learning cards');
+  await page.click('#opts'); await page.click('#o-restart');
+  // Still learning only filter uses saved marks
+  await page.click('#opts'); await page.selectOption('#o-filter', 'learn'); await page.click('#dlg button[value="close"]');
+  const nLearn = await page.evaluate(() => Object.values(S.marks).filter(m => m === 'learn').length);
+  check((await page.textContent('#count')).includes(`/ ${nLearn}`), 'still-learning filter uses saved marks');
+
+  // --- Empty state ---
+  await page.evaluate(() => { S.stars = {}; });
+  await page.click('#opts'); await page.selectOption('#o-filter', 'star'); await page.click('#dlg button[value="close"]');
+  check(await page.isVisible('#empty'), 'empty state for no starred cards');
+  await page.click('#studyall');
+  check((await page.textContent('#count')).includes('/ 90'), 'study all from empty state');
+
+  // --- Autoplay: front then back then next ---
+  await page.click('#opts'); await page.uncheck('#o-sort'); await page.selectOption('#o-interval', '2'); await page.click('#dlg button[value="close"]');
+  await page.click('#play');
+  await sleep(2300);
+  check(await flipped(), 'autoplay flips after one interval');
+  await sleep(2100);
+  check((await page.textContent('#count')).trim().startsWith('2') && !(await flipped()), 'autoplay advances');
+  await page.keyboard.press('ArrowRight');
+  check((await page.getAttribute('#play', 'aria-pressed')) === 'false', 'manual input pauses autoplay');
+
+  // --- End of deck without sorting ---
+  await page.evaluate(() => { S.session.pos = S.session.queue.length - 1; render(); });
+  await page.click('#next');
+  check(await page.isVisible('#done') && !(await page.isVisible('#tally')), 'done after last card (no sort tally)');
+
+  // --- Per-deck isolation ---
+  await page.goto(`${base}/cards/psych-full-errors.html`);
+  check((await page.textContent('#count')).replace(/\s+/g, ' ').trim() === '1 / 79' && !(await page.isVisible('#resumed')), 'other deck has its own state');
+
+  // --- XSS-safe rendering: card text is never parsed as HTML ---
+  check((await page.evaluate(() => /<[a-z]/i.test(document.getElementById('tfront').innerHTML))) === false, 'card text rendered as text');
+
+  // --- Mobile layout: no horizontal overflow; swipe left = next when not sorting ---
+  const m = await browser.newContext({ ...devices['iPhone 13'] });
+  await m.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => r.abort());
+  const mp = await m.newPage();
+  mp.on('pageerror', e => errors.push(e.message));
+  await mp.goto(`${base}/cards/psych-full-social.html`);
+  check(await mp.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no horizontal overflow on phone');
+  await mp.tap('#card');
+  check(await mp.$eval('#card', c => c.classList.contains('flipped')), 'tap flips on phone');
+  await mp.screenshot({ path: path.join(require('os').tmpdir(), 'fc-mobile.png') });
+  await page.screenshot({ path: path.join(require('os').tmpdir(), 'fc-desktop.png') });
+
+  check(errors.length === 0, 'no page errors: ' + errors.join(' | '));
+  await browser.close(); server.close();
+  console.log(`${passes} passed, ${failures} failed`);
+  process.exit(failures ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });
+
