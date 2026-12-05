@@ -123,6 +123,8 @@ main{padding:28px 0 96px}
 .quizlet{display:inline-flex;align-items:center;gap:8px;background:var(--gc);color:var(--on-accent);text-decoration:none;font-weight:600;padding:10px 16px;border-radius:10px;transition:transform .2s var(--ease),filter .2s}
 .quizlet:hover{filter:brightness(1.08)}
 .quizlet:active{transform:translateY(1px)}
+.decks{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.deck .dn{font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;padding:0 7px;border-radius:99px;background:color-mix(in oklch,var(--on-accent) 22%,transparent)}
 .counts{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
 .counts b{color:var(--text);font-weight:600}
 
@@ -311,6 +313,7 @@ code{background:var(--sunken);padding:1px 5px;border-radius:5px;font-size:.92em}
   <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
   <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></symbol>
+  <symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="7" width="14" height="13" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v10"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M8 7h7"/></symbol>
 </svg>
 <header>
@@ -589,7 +592,8 @@ function render(){
       <div class="meta">
         ${g.quizlet ? `<a class="quizlet" href="${g.quizlet}" target="_blank" rel="noopener">${icon('book')}Study flashcards on Quizlet${icon('ext')}</a>` : ''}
         <button class="tool" id="copylink" title="Copy a link to this set">${icon('link')}<span>Copy link</span></button>
-        <span class="counts">${g.cards ? `<b>${g.cards}</b> flashcards · ` : ''}<b>${g.count}</b> ${open ? 'open-ended problems with worked solutions' : 'practice problems'}</span>
+        ${g.decks ? `<div class="decks" role="group" aria-label="Flashcards">${g.decks.map(d => `<a class="quizlet deck" href="${d.href}">${icon('cards')}${d.name} flashcards<span class="dn">${d.count}</span></a>`).join('')}</div>` : ''}
+        <span class="counts">${g.cards ? `<b>${g.cards}</b> flashcards · ` : g.decks ? `<b>${g.decks.reduce((n, d) => n + d.count, 0)}</b> flashcards · ` : ''}<b>${g.count}</b> ${open ? 'open-ended problems with worked solutions' : 'practice problems'}</span>
       </div>
       ${g.intro.trim() ? `<details class="ref"><summary>${g.subject === 'psych' ? 'Key frameworks' : open ? 'Strategy and formulas' : 'Formulas and constants'}${icon('chev','i chev')}</summary><div class="body">${g.intro}</div></details>` : ''}
     </section></aside>
