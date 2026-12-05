@@ -179,16 +179,16 @@
 **25.** Roberts and DelVecchio (2000) combined longitudinal studies that measured traits about 7 years apart. What happened to the test-retest correlation with age?
 
 - A. It fell from .74 in childhood to about .31 at ages 50 to 70, as people kept changing
-- B. It reached a perfect 1.0 by age 30, so personality stops changing after that point
-- C. It stayed near .54 at every age, from childhood to ages 50 to 70
-- D. It rose from .31 in childhood to about .74 at ages 50 to 70, then leveled off
+- B. It rose from .31 in childhood to about .74 at ages 50 to 70, then leveled off
+- C. It reached a perfect 1.0 by age 30, so personality stops changing after that point
+- D. It stayed near .54 at every age, from childhood to ages 50 to 70
 
 **26.** A trait is compared to a batting average. What point does this make?
 
 - A. Traits rise and fall unpredictably over time, the way a batting average changes from season to season
-- B. A trait cannot predict a single act well, but it predicts average behavior across many situations
-- C. Situations matter only for people with weak traits, while strong traits predict every act
-- D. A trait predicts a single act well, but not average behavior across many situations
+- B. Situations matter only for people with weak traits, while strong traits predict every act
+- C. A trait predicts a single act well, but not average behavior across many situations
+- D. A trait cannot predict a single act well, but it predicts average behavior across many situations
 
 **27.** Roberts and colleagues' (2006) meta-analysis of 92 longitudinal samples found that average trait levels changed with age. Which pattern did they find?
 
@@ -237,15 +237,15 @@
 **33.** In Gilovich, Medvec, and Savitsky (2000), Cornell students wore a Barry Manilow T-shirt into a room of other students. What did they find?
 
 - A. Wearers guessed about a quarter noticed; about half actually did
-- B. No one noticed the shirt, and wearers knew it
-- C. Wearers guessed about half the room noticed; only about a quarter did
+- B. Wearers guessed about half the room noticed; only about a quarter did
+- C. No one noticed the shirt, and wearers knew it
 - D. Wearers estimated accurately, but only when the shirt was embarrassing
 
 **34.** A student with a poor overall self-image wants to know what best predicts how well she will do in school. According to the study guide, the answer is
 
 - A. her type on the Myers-Briggs Type Indicator, used in career counseling
-- B. her academic self-efficacy, her sense of competence at schoolwork
-- C. how much she believes others notice and evaluate her in class
+- B. how much she believes others notice and evaluate her in class
+- C. her academic self-efficacy, her sense of competence at schoolwork
 - D. her general self-esteem, her overall feeling of self-worth
 
 **35.** High self-esteem correlates with less pressure to conform, persistence on hard tasks, and happiness. What is the main caution?
@@ -383,18 +383,18 @@
 **53.** Professional forecasters rated "an earthquake in California that causes a flood in which more than 1,000 people drown" as more likely than "a massive flood somewhere in North America in which more than 1,000 people drown." Why does the earthquake version feel more likely?
 
 - A. The earthquake version mentions a larger area
-- B. Forecasters anchored on the number 1,000
-- C. Earthquakes are more available in memory, because they get more news coverage than floods
-- D. The earthquake supplies a cause, making the flood easy to picture
+- B. The earthquake supplies a cause, making the flood easy to picture
+- C. Forecasters anchored on the number 1,000
+- D. Earthquakes are more available in memory, because they get more news coverage than floods
 
 ## Errors in Thinking · Anchoring
 
 **54.** People were asked whether Gandhi died before or after age 9, or before or after age 140, then guessed his real age at death. What happened?
 
 - A. Only the 140 group was affected by its anchor
-- B. The 9 group guessed about 50 and the 140 group about 67, though Gandhi died at 78
-- C. Both groups guessed close to 78, because everyone knew the anchors were obviously wrong
-- D. The 9 group guessed about 67 and the 140 group about 50
+- B. Both groups guessed close to 78, because everyone knew the anchors were obviously wrong
+- C. The 9 group guessed about 67 and the 140 group about 50
+- D. The 9 group guessed about 50 and the 140 group about 67, though Gandhi died at 78
 
 **55.** Northcraft and Neale (1987) gave real estate agents the same house tour and information, varying only the listed asking price. What did they find?
 
@@ -442,15 +442,15 @@
 
 **61.** People imagined paying $100 for a Michigan ski trip and $50 for a better Wisconsin trip, then learned both were the same weekend and nonrefundable. More than half chose Michigan. This shows
 
-- A. loss aversion: giving up the Wisconsin trip felt like a sure loss to avoid
-- B. the sunk cost fallacy: choosing by what was spent, not by what they would enjoy
+- A. the sunk cost fallacy: choosing by what was spent, not by what they would enjoy
+- B. loss aversion: giving up the Wisconsin trip felt like a sure loss to avoid
 - C. anchoring: the $100 price set a reference point for how much they would enjoy it
 - D. the planning fallacy: they underestimated how long the drive to Wisconsin would take
 
 **62.** How are loss aversion and the sunk cost fallacy related, and what remedy does the guide offer?
 
-- A. Loss aversion is the general feeling; sunk cost is an error it causes. Ask: "If I had invested nothing, would I choose this now?"
-- B. They are unrelated. Ask: "Would I rate this the same way if it found the opposite result?"
+- A. They are unrelated. Ask: "Would I rate this the same way if it found the opposite result?"
+- B. Loss aversion is the general feeling; sunk cost is an error it causes. Ask: "If I had invested nothing, would I choose this now?"
 - C. Sunk cost is the general feeling; loss aversion is the error it causes. Ask: "What would others do here?"
 - D. They are the same thing. Ask: "How much have I already paid, and how can I get my money's worth?"
 
@@ -588,16 +588,16 @@
 
 **81.** Morris and Peng (1994) coded news coverage of two 1991 mass shootings, one by a Chinese graduate student and one by an American postal worker. What did they find?
 
-- A. Both newspapers explained both killings by personality
-- B. Each newspaper blamed the situation for the killer of its own nationality
-- C. The New York Times explained both by personality; the World Journal explained both by the situation
+- A. The New York Times explained both by personality; the World Journal explained both by the situation
+- B. Both newspapers explained both killings by personality
+- C. Each newspaper blamed the situation for the killer of its own nationality
 - D. The World Journal explained both by personality; the New York Times explained both by the situation
 
 **82.** Nisbett and colleagues (1973) asked male students why they chose their girlfriend and major, and why their best friend chose his. Which answers fit the actor-observer difference?
 
-- A. "She's a relaxing person" for themselves; "He needs someone easy to be with" for the friend
-- B. Trait explanations for both themselves and the friend
-- C. "I need someone easy to be with" for themselves; "She's a relaxing person" for the friend's choice
+- A. Trait explanations for both themselves and the friend
+- B. "I need someone easy to be with" for themselves; "She's a relaxing person" for the friend's choice
+- C. "She's a relaxing person" for themselves; "He needs someone easy to be with" for the friend
 - D. Situational explanations for both themselves and the friend
 
 ## Social Psychology · Actions and Attitudes
@@ -737,16 +737,16 @@
 **101.** Latané and colleagues (1979) had blindfolded students in headphones shout as loudly as they could. Why was the key condition one in which students were really alone but believed others were shouting?
 
 - A. It tested whether students could actually hear the others shouting through their headphones
-- B. It showed the drop in noise came from their own reduced effort, not poor group coordination
-- C. It measured social facilitation, since shouting is an easy, well-practiced task
-- D. It showed students were louder when they believed others were shouting with them
+- B. It measured social facilitation, since shouting is an easy, well-practiced task
+- C. It showed students were louder when they believed others were shouting with them
+- D. It showed the drop in noise came from their own reduced effort, not poor group coordination
 
 **102.** Diener and colleagues (1976) watched over 1,300 trick-or-treaters told to take one candy. Who took extra most often?
 
 - A. Children alone whose names had not been asked by the adult
-- B. Children alone who had given their names
-- C. Children in groups who had given their names
-- D. Children in groups whose names had not been asked
+- B. Children in groups whose names had not been asked
+- C. Children alone who had given their names
+- D. Children in groups who had given their names
 
 **103.** Postmes and Spears (1998) combined 60 studies of deindividuation. What did they conclude?
 
@@ -764,8 +764,8 @@
 
 **105.** Janis's main example of groupthink was the failed 1961 Bay of Pigs invasion. What helped many of the same advisers handle the 1962 Cuban Missile Crisis better?
 
-- A. Keeping doubts private so the group could stay united, avoid conflict, and decide quickly
-- B. Inviting criticism, assigning a devil's advocate, and consulting outsiders
+- A. Inviting criticism, assigning a devil's advocate, and consulting outsiders
+- B. Keeping doubts private so the group could stay united, avoid conflict, and decide quickly
 - C. Letting the president decide alone, without any group discussion
 - D. Excluding outside experts to prevent leaks and keep agreement
 
@@ -773,8 +773,8 @@
 
 **106.** In Darley and Latané's (1968) intercom study, a "student" seemed to have a seizure. What percent went for help before the seizure ended when they thought they were alone, with one other listener, and with four others?
 
-- A. 85%, 62%, and 31%
-- B. 65%, 47.5%, and 20%
+- A. 65%, 47.5%, and 20%
+- B. 85%, 62%, and 31%
 - C. 91%, 75%, and 50%
 - D. 31%, 62%, and 85%
 
@@ -902,7 +902,7 @@
 
 **10. A.** Trait theorists describe rather than explain. Allport described personality in terms of traits: characteristic patterns of behavior and conscious motives that are stable and enduring. The guide's table lists trait theorists as Allport, the Eysencks, and Costa and McCrae; psychodynamic as Freud (later Adler, Horney, Jung); humanistic as Maslow and Rogers; social-cognitive as Bandura.
 
-**11. D.** Factor analysis finds clusters of items that tend to go together. Hans and Sybil Eysenck used this approach to reduce many differences to two traits. The Eysencks' two traits were extraversion versus introversion and emotional stability versus instability, both genetically influenced.
+**11. D.** Factor analysis finds clusters of items that tend to go together, which is how researchers find the basic traits. The Eysencks' two traits were extraversion versus introversion and emotional stability versus instability, both genetically influenced.
 
 **12. C.** Extraverts' normal arousal is relatively low, and their dopamine-related activity tends to be higher. Introversion is not the same as shyness; introverts may simply prefer less stimulation.
 
@@ -930,9 +930,9 @@
 
 **24. B.** Only 8% agreed somewhat and 2% strongly. Across the scale, 23% of men but only 6% of women endorsed 8 or more of the 16 primary items.
 
-**25. D.** Childhood .31, college .54, age 30 .64, ages 50 to 70 .74. A correlation of .74 is strong but not perfect, so personality can still change at any age.
+**25. B.** Childhood .31, college .54, age 30 .64, ages 50 to 70 .74. A correlation of .74 is strong but not perfect, so personality can still change at any age.
 
-**26. B.** Behavior in one situation predicts the next only weakly. This is why Glaucon's test, which rests on a single situation (the ring), cannot reveal someone's nature. This is the answer to the person-situation controversy: behavior comes from disposition and situation together.
+**26. D.** Behavior in one situation predicts the next only weakly. This is why Glaucon's test, which rests on a single situation (the ring), cannot reveal someone's nature. This is the answer to the person-situation controversy: behavior comes from disposition and situation together.
 
 **27. C.** The general direction of change is toward greater maturity, and these traits kept rising into old age.
 
@@ -946,9 +946,9 @@
 
 **32. B.** People read and react to the same event differently. Choosing environments means picking friends and work; creating situations means our actions help produce the situations we then react to.
 
-**33. C.** This is the spotlight effect: overestimating how much others notice and evaluate us. It also happened with shirts students liked and with comments in group discussions.
+**33. B.** This is the spotlight effect: overestimating how much others notice and evaluate us. It also happened with shirts students liked and with comments in group discussions.
 
-**34. B.** General self-image does not predict school achievement; academic self-efficacy does. Self-efficacy is our sense of competence on a particular task.
+**34. C.** General self-image does not predict school achievement; academic self-efficacy does. Self-efficacy is our sense of competence on a particular task.
 
 **35. A.** Correlation is not causation. Self-esteem also has costs: excessive optimism can breed complacency, and people are often most overconfident when least competent.
 
@@ -986,9 +986,9 @@
 
 **52. B.** Every feminist bank teller is also a bank teller, so the combined group can never be more likely. Linda's description fits a feminist, so the detailed story feels likelier.
 
-**53. D.** Every flood in the earthquake version is also a flood in North America, so it can never be more likely. This is the conjunction fallacy. The same error appears with money: people would pay more for flight insurance covering terrorism than covering death from any cause.
+**53. B.** Every flood in the earthquake version is also a flood in North America, so it can never be more likely. This is the conjunction fallacy. The same error appears with money: people would pay more for flight insurance covering terrorism than covering death from any cause.
 
-**54. B.** A number everyone knew was wrong still pulled guesses toward it (Strack & Mussweiler, 1997). We start from the anchor and adjust too little. Even a rigged wheel of fortune (10 or 65) moved estimates of African countries in the UN from about 25 to 45 percent.
+**54. D.** A number everyone knew was wrong still pulled guesses toward it (Strack & Mussweiler, 1997). We start from the anchor and adjust too little. Even a rigged wheel of fortune (10 or 65) moved estimates of African countries in the UN from about 25 to 45 percent.
 
 **55. A.** Experience does not protect us from anchoring, and we usually do not notice it. In negotiations, the first offer often becomes the anchor.
 
@@ -1002,9 +1002,9 @@
 
 **60. A.** The mug owners had paid nothing, so there was no sunk cost. Giving up something you own feels like a loss (Kahneman, Knetsch, & Thaler, 1990).
 
-**61. B.** Choosing the less enjoyable trip does not get any money back (Arkes & Blumer, 1985). Similarly, theater season ticket buyers who paid full price attended more plays in the first half of the season than those given discounts.
+**61. A.** Choosing the less enjoyable trip does not get any money back (Arkes & Blumer, 1985). Similarly, theater season ticket buyers who paid full price attended more plays in the first half of the season than those given discounts.
 
-**62. A.** Quitting feels like admitting the money is lost, so we keep going. "Would I rate this the same way..." is the consider-the-opposite remedy for belief perseverance.
+**62. B.** Quitting feels like admitting the money is lost, so we keep going. "Would I rate this the same way..." is the consider-the-opposite remedy for belief perseverance.
 
 **63. C.** Confirmation bias shapes which questions we ask, and the questions can produce the evidence we expected.
 
@@ -1032,7 +1032,7 @@
 
 **75. C.** Picturing actual groups made it clear that feminist bank tellers are the smaller group. Restating a problem in concrete terms helps System 2.
 
-**76. B.** Deliberately looking past an object's usual use breaks functional fixedness (McCaffrey, 2012). Practice helps too: a single training session (a video or, better, an interactive game) reduced biases such as anchoring and confirmation bias for 8 to 12 weeks (Morewedge et al., 2015).
+**76. B.** Deliberately looking past an object's usual use breaks functional fixedness (McCaffrey, 2012). Practice helps too: a single training session (a video or, better, an interactive game) reduced biases such as anchoring and confirmation bias right away and again at retest 8 to 12 weeks later (Morewedge et al., 2015).
 
 **77. D.** Mencius said we are born with sprouts of goodness; Xunzi said goodness comes from effort, like crooked wood pressed straight. Both agreed that surroundings matter.
 
@@ -1042,9 +1042,9 @@
 
 **80. A.** Questioners knew they had picked questions from their own expertise. The advantage belonged to the role, but people saw it as a trait.
 
-**81. C.** The pattern depended on the culture of the writer, not the nationality of the killer. The fundamental attribution error is stronger in individualist cultures.
+**81. A.** The pattern depended on the culture of the writer, not the nationality of the killer. The fundamental attribution error is stronger in individualist cultures.
 
-**82. A.** Actors look out at the situation; observers see the person. When Storms (1973) showed people videos of themselves from the other person's seat, they began explaining their own behavior by their traits. Caution: Malle's (2006) review of 173 studies found the difference close to zero overall; it appears mainly for negative events.
+**82. C.** Actors look out at the situation; observers see the person. When Storms (1973) showed people videos of themselves from the other person's seat, they began explaining their own behavior by their traits. Caution: Malle's (2006) review of 173 studies found the difference close to zero overall; it appears mainly for negative events.
 
 **83. B.** Attitudes predict behavior best when outside pressure is weak, the attitude is stable, it is specific to the behavior, and we are aware of it.
 
@@ -1076,23 +1076,23 @@
 
 **97. C.** The difference between 70% and 82.5% was too small to be reliable. Nearly fifty years later, obedience looked much the same.
 
-**98. A.** The prods became more forceful but less effective. People who spoke of feeling personally responsible were more likely to stop (Haslam, Reicher, & Birney, 2014). Likewise, Milgram versions that drew people to identify with the experimenter's scientific mission produced more obedience (Reicher, Haslam, & Smith, 2012).
+**98. A.** Engaged followership is the term from Haslam, Reicher, and Birney (2014). The prods became more forceful but less effective, and people who spoke of feeling personally responsible were more likely to stop. Likewise, Milgram versions that drew people to identify with the experimenter's scientific mission produced more obedience (Reicher, Haslam, & Smith, 2012).
 
 **99. B.** Activists were more likely to refuse. Under a harmful authority, virtues like following rules can make people better instruments. Personality was measured eight months after the show.
 
 **100. D.** On easy or well-practiced tasks the easiest response is usually right, so performance improves; on hard tasks it worsens. This is social facilitation.
 
-**101. B.** This is social loafing. It shrinks when each person's effort can be identified, the task matters, or the group is close. A review of 78 studies confirmed it (Karau & Williams, 1993).
+**101. D.** This is social loafing. It shrinks when each person's effort can be identified, the task matters, or the group is close. A review of 78 studies confirmed it (Karau & Williams, 1993).
 
-**102. D.** Anonymity increased taking extra candy, and being in a group increased it further: deindividuation.
+**102. B.** Anonymity increased taking extra candy, and being in a group increased it further: deindividuation.
 
 **103. C.** When personal identity fades, group identity takes over. This explains why trolling thrives in some forums while anonymous support forums can be kind. Similarly, Johnson and Downing (1979) found women in nurse uniforms chose weaker shocks than women in Klan-like robes: the costume's message mattered more than anonymity.
 
 **104. A.** Group polarization: like-minded discussion strengthens the view the group already held. Most arguments heard support the shared view, and people want to hold the group's valued position.
 
-**105. B.** Groupthink is when the wish for harmony overrides a realistic look at the options. Kennedy's advisers had kept doubts to themselves and taken silence for agreement.
+**105. A.** Groupthink is when the wish for harmony overrides a realistic look at the options. Kennedy's advisers had kept doubts to themselves and taken silence for agreement.
 
-**106. A.** Those who stayed were not uncaring; many were visibly anxious. The study was inspired by the Kitty Genovese report, which was greatly exaggerated (Manning, Levine, & Collins, 2007). To help, a bystander must notice, decide it is an emergency, and take responsibility; in the smoke-filled room study, calm others kept people from reporting.
+**106. B.** Those who stayed were not uncaring; many were visibly anxious. The study was inspired by the Kitty Genovese report, which was greatly exaggerated (Manning, Levine, & Collins, 2007). To help, a bystander must notice, decide it is an emergency, and take responsibility; in the smoke-filled room study, calm others kept people from reporting.
 
 **107. D.** About 3.8 bystanders intervened on average. Darley and Latané asked whether each individual helps; Philpot asked whether the victim gets help from anyone. The bystander effect is also weaker in clearly dangerous emergencies (Fischer et al., 2011).
 
