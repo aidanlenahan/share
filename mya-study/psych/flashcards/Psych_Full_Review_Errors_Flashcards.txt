@@ -1,0 +1,79 @@
+System 1 - Fast, automatic, intuitive, effortless thinking that is always on
+System 2 - Slow, deliberate, logical, effortful thinking that tires easily
+Algorithm - A step-by-step procedure that guarantees a solution, but can be slow and effortful
+Heuristic - A mental shortcut or rule of thumb; fast and usually works, but can lead to errors
+Bias - A systematic, predictable error that happens when a shortcut is used where it gives the wrong answer
+Stroop effect - Slower and less accurate naming of an ink color when the word names a different color
+Plassmann et al. (2008) - Same wine labeled $10 or $90; "$90" rated tastier and pleasure-linked brain activity was higher
+Greene et al. (2001, 2008) - Trolley vs. footbridge; saying "push" took longer; cognitive load slowed cost-benefit judgments, not emotional ones
+Stroop (1935) - 100 mismatched words took about 110 s vs. about 63 s for colored squares (about 74% longer)
+McLeod & Dienes (1996) - Fielders run so the ball appears to rise at a steady rate; move back if it speeds up, forward if it slows
+Availability heuristic - Judging how likely or common something is by how easily examples come to mind
+Easily recalled memories - Vivid, recent, emotional, or in the news
+Famous names study (Tversky & Kahneman, 1973) - The famous sex on a name list was judged more numerous, even when smaller
+Ross & Sicoly (1979) - Spouses' estimates of their own share of chores added to more than 100%
+Schwarz et al. (1991) - Listing 12 assertive acts (hard) made people rate themselves less assertive than listing 6; ease of retrieval matters
+Lichtenstein et al. (1978) - Overestimated deaths from tornadoes, floods, murder; underestimated stroke, diabetes, asthma
+Gigerenzer (2006) - After 9/11, driving instead of flying caused about 1,600 extra U.S. road deaths
+Representativeness heuristic - Judging how likely something is by how much it resembles our mental image of a typical group member
+Base rate - How common each group or event is overall in the population
+Base-rate neglect - Ignoring how common a group is because a description "fits" our image of that group
+Steve problem - Shy, tidy Steve seems a librarian, but there are about 20 male farmers for every male librarian
+Engineers and lawyers study (Kahneman & Tversky, 1973) - 70/30 vs. 30/70 base rates gave nearly the same answers; neutral descriptions got 50%
+Stereotype vs. representativeness - Stereotype is the mental image of a group; representativeness is judging likelihood by match to it
+Conjunction fallacy - Judging "A and B" as more likely than "A" alone; caused by representativeness
+Linda problem (Tversky & Kahneman, 1983) - About 85% chose "feminist bank teller" over "bank teller," even statistics-trained grad students
+Flood vs. earthquake - Forecasters rated a California earthquake flood likelier than any North American flood; the cause made it easy to picture
+Flight insurance study (Johnson et al., 1993) - People paid more for terrorism-only coverage than any-cause coverage
+Anchoring - Relying too heavily on the first number we see, even when it is obviously wrong
+Gandhi study (Strack & Mussweiler, 1997) - Anchor 9 gave guesses about 50; anchor 140 gave about 67; actual 78
+Wheel of fortune study - Rigged at 10 or 65; estimates of African UN countries about 25% vs. 45%
+Why anchoring happens - We adjust away from the first number but stop too soon; the anchor also brings fitting information to mind
+Northcraft & Neale (1987) - Real estate agents shown a higher asking price valued the same house thousands higher; most did not mention it
+Framing - The way information is worded changes judgments and decisions, even when the facts are the same
+Gain frame - Wording a choice in terms of what is kept or gained (lives saved, percent lean)
+Loss frame - Wording the same choice in terms of what is lost (lives lost, percent fat)
+Levin & Gaeth (1988) - "75% lean" beef rated better than "25% fat"; effect smaller after tasting but did not go away
+McNeil et al. (1982) - More chose surgery for "90% survive" than "10% die"; doctors as affected as patients
+Lost theater ticket (Tversky & Kahneman, 1981) - 46% rebuy after losing a ticket vs. 88% buy after losing a $10 bill
+Mental accounts - Lost ticket counts toward the play (now $20); lost $10 bill is separate bad luck
+Disease problem - 600 people: 72% chose sure plan when "saved," 78% chose risky plan when "die"; cautious with gains, risk seeking with losses
+Loss aversion - Losses feel about twice as powerful as equal gains, so we take risks to avoid a sure loss
+Homonoff (2018) - 5 cent bag tax cut disposable bag use from about 82% to 40%; 5 cent bonus barely mattered
+Coffee mug study (Kahneman, Knetsch, & Thaler, 1990) - Owners would not sell for less than about $7; non-owners would pay about $3
+Sunk cost - Money, time, or effort already spent that cannot be recovered
+Sunk cost fallacy - Continuing to invest because of what we have already put in, not what we will get out
+Ski trip study (Arkes & Blumer, 1985) - Most chose the $100 Michigan trip over the more enjoyable $50 Wisconsin trip
+Theater season tickets - Full-price buyers attended more plays in the first half of the season than discount buyers
+Loss aversion vs. sunk cost - Loss aversion is the general feeling; sunk cost fallacy is a specific error it helps cause
+Sunk cost remedy - Ask, "If I had not already invested anything, would I still choose this now?"
+Confirmation bias - Looking for, noticing, and believing information that supports what we already think; ignoring what contradicts it
+Snyder & Swann (1978) - Testing "outgoing" or "shy," interviewers picked questions that confirmed their guess; listeners agreed
+Darley & Gross (1983) - Hannah rated above grade level by the "wealthy" group, below by the "poor" group, after the same test
+Belief perseverance - Clinging to our beliefs even when the evidence is mixed or has been discredited
+Lord, Ross, & Lepper (1979) - Death penalty supporters and opponents read mixed studies and both became more sure
+Consider the opposite - Asking whether you would judge evidence the same way if it had found the opposite result
+Lord, Lepper, & Preston (1984) - "Consider the opposite" reduced bias; "be fair and unbiased" did not
+Anderson, Lepper, & Ross (1980) - Firefighter beliefs survived learning the cases were fake; strongest in those who wrote explanations
+Confirmation bias vs. belief perseverance - Gathering and reading evidence vs. a belief surviving after evidence turns against it
+Overconfidence - Being more confident than correct
+Planning fallacy - Underestimating how long tasks will take, even when past tasks ran late
+Buehler et al. (1994) - Thesis predicted 34 days, worst case 49, actual 56; only about 3 in 10 finished on time
+Positive illusions (Taylor & Brown, 1988) - Mildly positive illusions can support motivation and well-being
+Dunning-Kruger effect - The least skilled overestimate themselves most, because the skills to do well are the skills to spot mistakes
+Kruger & Dunning (1999) - Bottom scorers (beat about 12 of 100) estimated beating about 62; logic training improved self-assessment
+Lemon juice robber - 1995 Pittsburgh bank robber who thought lemon juice made him invisible; inspired Dunning-Kruger research
+Overconfidence vs. Dunning-Kruger - Overconfidence is general; Dunning-Kruger is overconfidence largest among the least skilled
+Fixation - The inability to see a problem from a fresh perspective, which blocks problem solving
+Mental set - Approaching a problem with a strategy that worked before, even when a better one is available
+Einstellung effect - Another name for mental set
+Functional fixedness - Seeing objects only in terms of their usual function
+Candle problem (Duncker, 1945) - Tack the emptied box to the wall as a shelf; easier when tacks were given beside the empty box
+Water jar problems (Luchins, 1942) - People who practiced a long method kept using it and missed simpler ones
+Chess experts study (Bilalić et al., 2008) - Experts' eyes kept returning to the familiar five-move smothered mate; found the three-move win once it was blocked
+Snake in the grass (Öhman et al., 2001) - Snakes and spiders found faster among flowers than the reverse; fast threat detection is System 1's job
+Recognition heuristic (Goldstein & Gigerenzer, 2002) - Americans did better on German city pairs by picking the one city they recognized
+Concrete restatement - Imagining 100 women like Linda and counting groups greatly reduced the conjunction fallacy
+Generic parts technique (McCaffrey, 2012) - Describe objects by parts and materials, not use; trained group solved 67% more candle-type problems
+Debiasing training (Morewedge et al., 2015) - One video or game session reduced biases for 8 to 12 weeks; the game worked better
+When to trust your gut - In familiar situations where fast pattern matching has been reliable

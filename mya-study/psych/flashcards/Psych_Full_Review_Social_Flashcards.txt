@@ -1,0 +1,129 @@
+Mencius - Human nature is good; we are born with "sprouts" of goodness that grow if tended (child at the well)
+Xunzi - Human nature is bad; goodness comes from deliberate effort, like crooked wood pressed straight on a frame
+Shared claim of Mencius and Xunzi - What surrounds us can grow goodness or ruin it
+Social psychology - Studies how we think about, influence, and relate to one another
+Attribution - Explaining someone's behavior (Heider, 1958)
+Dispositional attribution - Explaining behavior by the person's traits ("she is rude")
+Situational attribution - Explaining behavior by the circumstances ("she failed an exam")
+Kurt Lewin - Behavior depends on the person and the situation together
+Fundamental attribution error - When explaining others' behavior, underestimating the situation and overestimating the person (Ross, 1977)
+Correspondence bias - Another name for the fundamental attribution error
+Jones & Harris (1967) - Readers judged Castro essay writers' views from essays even when told the side was assigned
+Gilbert & Malone (1995) - Why we make the FAE: situation invisible, correcting takes effort, we underestimate situations
+Quizmaster study (Ross, Amabile, & Steinmetz, 1977) - Coin-flip questioners seemed smarter to contestants and observers, but not to themselves
+Morris & Peng (1994) - NYT explained two killings by personality; Chinese-language World Journal by situation
+Culture and the FAE - Found everywhere but stronger in individualist cultures
+Actor-observer difference - Explaining our own behavior by the situation and others' by their traits; real mainly for negative events
+Nisbett et al. (1973) - Students explained their own girlfriend and major choices by situation, their friend's by traits
+Storms (1973) - Watching a video of themselves from the other's seat, people explained their own behavior by traits
+Malle (2006) - 173 studies: actor-observer difference near zero overall; mainly for negative events
+Self-serving bias - Crediting our successes to ourselves and blaming failures on circumstances; a readiness to see ourselves favorably
+Attitude - A feeling, often based on beliefs, that inclines us to respond in a certain way
+LaPiere (1934) - Chinese couple refused service once at 250+ places, yet most places wrote they would not serve Chinese guests
+When attitudes predict behavior - Outside pressure weak, attitude stable, specific to the behavior, and we are aware of it
+Foot-in-the-door - After agreeing to a small request, people are more likely to agree to a larger one
+Freedman & Fraser (1966) - Big "Drive Carefully" lawn sign: 17% agreed cold vs. 76% after a small window sign, from a different person
+Self-perception - We infer our own attitudes from watching what we do (Bem)
+Door-in-the-face - Start with a large request that is refused, then retreat to the smaller one you wanted
+Stanford Prison Study (Zimbardo, 1971) - Students assigned guards or prisoners in a mock prison; stopped after six days
+Le Texier (2019) - Archives: a researcher pressed a guard to be "tough"; only about a third of guards were cruel
+BBC Prison Study (2002) - Guards got no instructions, did not become tyrants; prisoners challenged them
+Carnahan & McFarland (2007) - "Prison life" ad drew more aggressive, Machiavellian, narcissistic, dominant, less empathic volunteers; self-selection
+Cognitive dissonance - Discomfort when our actions clash with our beliefs; we often ease it by changing the belief (Festinger, 1957)
+Festinger & Carlsmith (1959) - Paid $1 or $20 to call boring tasks fun; ratings control −0.45, $20 −0.05, $1 +1.35
+Insufficient justification - Acting with too little outside reason, which pushes us to change our belief
+Overjustification effect - An expected reward for something we already enjoy can reduce our own interest in it
+Lepper, Greene, & Nisbett (1973) - Expected award cut free drawing to about 8.6%, vs. 18.1% surprise award and 16.7% no award
+Limits of overjustification - Mainly expected, tangible rewards; praise and skill-signaling rewards often do not harm motivation
+Farmer from Song - Pulled on his sprouts to help them grow and they withered; an outside push can kill what is growing
+Central route persuasion - Being persuaded by the arguments and evidence; lasting
+Peripheral route persuasion - Being persuaded by cues such as status or attractiveness; short-lived
+Petty, Cacioppo, & Goldman (1981) - Exam affecting listeners: argument quality mattered; not affecting them: Princeton speaker persuaded more
+Normative social influence - Going along to be accepted or avoid rejection; weakens when answers are private
+Informational social influence - Going along because others' behavior is evidence about reality; strongest when things are unclear
+Norm - An understood rule for accepted and expected behavior
+Norm of reciprocity - Help those who helped you
+Sherif (1935) - Estimates of a still light's movement converged in groups and were kept alone; norms passed through "generations"
+Gneezy & Rustichini (2000) - Fining day-care parents for late pickups increased lateness; the fine turned a duty into a price
+Asch conformity study - Went along with a wrong group on about 37% of trials; 75% at least once; 25% never
+Asch independence - On about 63% of trials, people gave the right answer against a unanimous group
+Reducing conformity in Asch - Private answers or one dissenter giving the right answer cut conformity sharply
+Bond & Smith (1996) - 133 studies in 17 countries: conformity higher in collectivist cultures
+Descriptive norm - What people actually do
+Injunctive norm - What people ought to do
+Cialdini, Reno, & Kallgren (1990) - Littering: clean 14%, littered 32%, littered plus litterbug 54%, clean plus litterbug 6%
+Keizer et al. (2008) - Envelope with five euros taken by 13% at a clean mailbox vs. 27% at a graffiti-covered one
+Obedience - Following the orders of an authority
+Milgram (1963) - 65% of men went to 450 volts; psychiatrists predicted about 1 in 1,000
+Milgram ethics legacy - Informed consent, the right to quit, and debriefing; a full replication is not allowed today
+Milgram's variations - Another presses switch 92.5%; protests through wall 62.5%; Bridgeport 47.5%; same room 40%; hand on plate 30%; phone 20.5%; ordinary man 20%; two teachers refuse 10%
+What lowered obedience - Closer victim, absent or less legitimate authority, others refusing; it rose when someone else did the harm
+Burger (2009) - Stopped at 150 volts; 70% ready to continue vs. 82.5% in Milgram's data
+Burger et al. (2011) - Every participant who heard "You have no other choice, you must go on" refused
+Engaged followership - Continuing because one identifies with the authority's mission, not from blind obedience
+Bègue et al. (2015) - TV game show version: more agreeable and conscientious people gave stronger shocks; activists refused more
+Social facilitation - Better performance on easy tasks and worse on hard tasks when others are present
+Zajonc (1965) - An audience raises arousal, which strengthens the easiest response
+Pool players (Michaels et al., 1982) - Good players 71% to 80% when watched; weak players 36% to 25%
+Social loafing - Less effort when contributions are pooled and cannot be seen
+Latané et al. (1979) - Blindfolded students shouted less when they believed others shouted with them
+Reducing social loafing - Make effort identifiable, make the task matter, or have a close group
+Deindividuation - Loss of self-awareness and self-restraint in aroused, anonymous groups
+Diener et al. (1976) - Anonymous trick-or-treaters took extra candy more, and more still in groups
+Johnson & Downing (1979) - Women in nurse uniforms gave weaker shocks than in Klan-like robes; costume's message mattered more
+Postmes & Spears (1998) - 60 studies: anonymous people follow the group's own norm more closely, good or bad
+Group polarization - Discussion among like-minded people strengthens the view they already held
+Myers & Bishop (1970) - After discussion, high-prejudice students grew more prejudiced and low-prejudice students less
+Groupthink - The wish for harmony in a group overrides a realistic look at the options (Janis)
+Bay of Pigs (1961) - Janis's main groupthink example; advisers kept doubts private
+Cuban Missile Crisis (1962) - Handled better by inviting criticism, a devil's advocate, and consulting outsiders
+Kitty Genovese - 1964 murder; "38 silent witnesses" report was greatly exaggerated (Manning et al., 2007)
+Bystander effect - Each person is less likely to help when others are present
+Darley & Latané (1968) - Seizure over intercom: helped 85% alone, 62% with one other, 31% with four others
+Three bystander decisions - Notice the event, decide it is an emergency, take responsibility
+Smoke-filled room (Latané & Darley, 1968) - Students reported smoke less when two calm people kept working
+Diffusion of responsibility - The more bystanders, the less each one feels it is their job
+Philpot et al. (2020) - CCTV of 219 real conflicts: someone stepped in 91% of the time (about 3.8 on average); more bystanders, more help
+Fischer et al. (2011) - The bystander effect is weaker in clearly dangerous emergencies
+Stereotype - A generalized belief about a group (belief)
+Prejudice - An unjustifiable, usually negative attitude toward a group (feeling)
+Discrimination - Unjustifiable negative behavior toward a group (action)
+Explicit prejudice - What people consciously believe and say; U.S. approval of interracial marriage rose from 4% (1958) to 94% (2021)
+Implicit prejudice - An automatic association a person may not agree with, measured by the IAT
+Implicit Association Test (IAT) - Measures how quickly people link a group with good or bad (Greenwald et al., 1998)
+IAT limits - Scores change across sessions; weakly predict behavior; can shift without behavior change; for groups, not individuals
+Payne (2001) - After a Black face, guns recognized faster and tools mistaken for guns more under time pressure
+Correll et al. (2002) - Shooter game bias, shown by Black participants too; associations learned from culture
+Ingroup bias - Favoring our own group
+Minimal group paradigm - Grouping people on a trivial or random basis; enough to produce ingroup favoritism
+Tajfel et al. (1971) - Klee vs. Kandinsky boys favored their group, even giving up money to beat the other group
+Social identity - The part of who we are that comes from our groups (Tajfel & Turner, 1979)
+Rubin & Hewstone (1998) - Over 40 studies: no convincing evidence that ingroup favoritism raises self-esteem in simple form
+Social inequality - People with more power and money justify the gap; prejudice can help
+Scapegoating - Blaming a target group when things go wrong (attacks on Arab Americans after 9/11)
+Outgroup homogeneity - Seeing "them" as all alike and "us" as varied
+Other-race effect - Worse at telling apart faces of another race; appears in infancy, shrinks with experience
+Just-world phenomenon - Believing people get what they deserve, which leads to blaming victims
+Lerner & Simmons (1966) - Women who could not stop a student's shocks rated her less likable
+Aggression - Any physical or verbal behavior meant to harm someone
+Hostile (reactive) aggression - Harm done in anger, on impulse, after provocation; informally "hot"; often follows frustration
+Instrumental (proactive) aggression - Harm planned as a means to get something else; informally "cold"
+Woodworth & Porter (2002) - "In Cold Blood": 93.3% of high-psychopathy killings instrumental vs. 48.4% of others
+Gas pedal and brake - The tyrant's strong reward drive and weak fear response fit instrumental aggression
+Bateson et al. (2006) - Eyes on a coffee-room price list: people paid nearly three times as much for milk
+Northover et al. (2017) - Eye images made no reliable difference to generosity
+Dear et al. (2019) - Eye images cut littering, theft, and dishonesty by about a third (35%)
+Cohn et al. (2019) - 17,303 lost wallets in 40 countries: returned 40% no money, 51% $13.45, 72% $94.15
+Why wallets came back - Concern for the owner (a key raised returns) and self-image (keeping money felt like stealing)
+Identity fusion - A visceral sense of oneness with a group or person; the personal self stays strong and is poured into the cause
+Swann et al. (2009) - Introduced identity fusion
+Varmann et al. (2024) - 90 studies: fusion linked to extreme action and willingness to fight and die for the group
+Kunst et al. (2019) - Supporters fused with Trump more willing to persecute outsiders; economic deprivation increased fusion
+Reicher, Haslam, & Smith (2012) - Milgram versions that drew identification with the experimenter's mission produced more obedience
+Robbers Cave (Sherif, 1954) - Eagles vs. Rattlers: competition bred hostility; superordinate goals restored peace
+Superordinate goals - Shared goals that need the cooperation of both groups
+Perry (2018) - Sherif's 1953 camp failed, and staff shaped events at Robbers Cave
+Contact hypothesis - Contact between groups reduces prejudice, best with equal status, common goals, and support from authorities
+Pettigrew & Tropp (2006) - 515 studies, 250,000+ people, 38 countries: contact usually reduced prejudice
+GRIT - Osgood: one side announces and carries out a small peaceful step and invites the other to return it
+Course hypothesis - Harm greatest when a dark-triad leader leads fused followers; not yet tested
