@@ -310,6 +310,7 @@ code{background:var(--sunken);padding:1px 5px;border-radius:5px;font-size:.92em}
   <symbol id="i-filter"viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></symbol>
   <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M8 7h7"/></symbol>
 </svg>
 <header>
@@ -439,34 +440,61 @@ pkq.oninput = () => {
 };
 const pkIsOpen = () => !pk.hidden;
 let pkReturn = null;
-function openPicker(){
+// Links: every set has a permanent numeric id; #set=ID opens it. No #set= in the address = the launcher (home page).
+const setHash = g => '#set=' + g.id;
+const fromHash = () => { const m = location.hash.match(/^#set=(\d+)$/); return m ? ALL.find(g => g.id === +m[1]) || null : null; };
+const setTitle = () => { document.title = pk.classList.contains('on') || (!pk.hidden && pkPending) ? 'Study sets · MYA Study' : `${DATA[state.tab].name} · MYA Study`; };
+let pkPending = false; // launcher is opening (class 'on' is added on the next frame)
+let pkPushed = false; // true when opening the launcher added a history entry (so closing it = Back)
+function openPicker(fromRoute){
   if(pkIsOpen()) return;
+  if(fromRoute !== true && location.hash){ history.pushState(null, '', location.pathname + location.search); pkPushed = true; }
   pkReturn = document.activeElement;
   pkBuild(); pkq.value = ''; pk.hidden = false;
   document.documentElement.classList.add('pk-lock'); picker.setAttribute('aria-expanded', 'true');
+  pkPending = true;
   requestAnimationFrame(() => {
-    pk.classList.add('on');
+    if(!pkPending) return; // closed again before the first frame
+    pkPending = false; pk.classList.add('on');
     const c = pkBody.querySelector('.pk-grp:not(.pk-cont) .is-cur'); if(c) c.scrollIntoView({block:'center'});
     if(!matchMedia('(hover: none)').matches) pkq.focus({preventScroll:true}); else document.getElementById('pkx').focus({preventScroll:true});
   });
+  setTitle();
 }
+// Close without choosing a set (X, Escape, Ctrl K): go back to the set it was opened from.
 function closePicker(){
   if(!pkIsOpen()) return;
+  if(pkPushed){ pkPushed = false; history.back(); }
+  else if(!fromHash()) history.replaceState(null, '', setHash(DATA[state.tab]));
+  hidePicker();
+}
+function hidePicker(){
+  if(!pkIsOpen()) return;
+  pkPending = false;
   pk.classList.remove('on'); document.documentElement.classList.remove('pk-lock');
   picker.setAttribute('aria-expanded', 'false'); pkSetAct(null);
   setTimeout(() => { if(!pk.classList.contains('on')) pk.hidden = true; }, 260);
   if(pkReturn && document.contains(pkReturn)) pkReturn.focus({preventScroll:true});
+  setTitle();
 }
-function goToSet(slug){
+function goToSet(slug, fromRoute){
   const g = ALL.find(x => x.slug === slug);
-  pkReturn = null; closePicker();
-  if(!g || g === DATA[state.tab]) return;
+  pkReturn = null; pkPushed = false; hidePicker();
+  if(g && fromRoute !== true && location.hash !== setHash(g)) history.pushState(null, '', setHash(g));
+  if(!g || g === DATA[state.tab]){ setTitle(); return; }
   state.scroll[DATA[state.tab].slug] = Math.round(scrollY);
   if(state.subject !== g.subject) setSubject(g.subject);
   state.tab = DATA.indexOf(g); state.tabBy[state.subject] = state.tab;
-  save(); fresh = null; render();
+  save(); fresh = null; render(); setTitle();
   scrollTo(0, state.scroll[g.slug] || 0);
 }
+// Back/Forward and pasted links: a #set=ID shows that set; anything else shows the launcher.
+function route(){
+  const g = fromHash();
+  if(g) goToSet(g.slug, true);
+  else { if(location.hash) history.replaceState(null, '', location.pathname + location.search); openPicker(true); }
+}
+addEventListener('popstate', route);
 picker.onclick = openPicker;
 document.getElementById('pkx').onclick = closePicker;
 pkBody.onclick = e => { const b = e.target.closest('.pk-item'); if(b) goToSet(b.dataset.slug); };
@@ -560,6 +588,7 @@ function render(){
       <p>${subtitle(g)}</p>
       <div class="meta">
         ${g.quizlet ? `<a class="quizlet" href="${g.quizlet}" target="_blank" rel="noopener">${icon('book')}Study flashcards on Quizlet${icon('ext')}</a>` : ''}
+        <button class="tool" id="copylink" title="Copy a link to this set">${icon('link')}<span>Copy link</span></button>
         <span class="counts">${g.cards ? `<b>${g.cards}</b> flashcards · ` : ''}<b>${g.count}</b> ${open ? 'open-ended problems with worked solutions' : 'practice problems'}</span>
       </div>
       ${g.intro.trim() ? `<details class="ref"><summary>${g.subject === 'psych' ? 'Key frameworks' : open ? 'Strategy and formulas' : 'Formulas and constants'}${icon('chev','i chev')}</summary><div class="body">${g.intro}</div></details>` : ''}
@@ -610,6 +639,11 @@ function render(){
   const mwrap = main.querySelector('.mwrap'), more = main.querySelector('#morebtn');
   more.onclick = () => more.setAttribute('aria-expanded', mwrap.classList.toggle('open'));
   main.querySelector('#ctx').onclick = openPicker;
+  main.querySelector('#copylink').onclick = e => {
+    const b = e.currentTarget, url = location.origin + location.pathname + setHash(g);
+    const done = ok => { b.querySelector('span').textContent = ok ? 'Copied' : 'Copy failed'; setTimeout(() => { if(b.isConnected) b.querySelector('span').textContent = 'Copy link'; }, 1600); };
+    navigator.clipboard ? navigator.clipboard.writeText(url).then(() => done(true), () => done(false)) : done(false);
+  };
 
   main.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => {
     if(state.mode === b.dataset.mode) return;
@@ -769,6 +803,7 @@ function qHTML(gs, q){
 }
 
 render();
+route();
 
 // Keyboard: A-E / 1-5 answer the question in view, F flags it, N jumps to the next unanswered one.
 const topEdge = () => (hdrHidden ? 0 : header.offsetHeight) + document.querySelector('.bar').offsetHeight;

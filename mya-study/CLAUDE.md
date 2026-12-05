@@ -2,7 +2,7 @@
 
 Static study site: `index.html` is a single page of interactive practice exams, grouped by subject (Chemistry, Psychology, Chem Archive, Calc). It is **generated**. Never hand-edit `index.html`.
 
-Navigation is a full-screen launcher ("Study sets"): the header button, the collapsed-header pill, Ctrl K or `/` open it; sets show as cards grouped by subject, with search and a "Continue" row. It is built from `GROUPS`, so a registered set appears there automatically. Each card shows the date its practice file was first committed (`added_date()` in `build.py`, via `git log`; today if uncommitted), and the launcher sorts each subject by course order, newest, or oldest. Rebuild after committing a new set so its date is the real commit date.
+The page opens on the launcher; `#set=ID` in the address opens that set directly (each set page has a Copy link button), and Back returns to the launcher. Navigation is a full-screen launcher ("Study sets"): the header button, the collapsed-header pill, Ctrl K or `/` open it; sets show as cards grouped by subject, with search and a "Continue" row. It is built from `GROUPS`, so a registered set appears there automatically. Each card shows the date its practice file was first committed (`added_date()` in `build.py`, via `git log`; today if uncommitted), and the launcher sorts each subject by course order, newest, or oldest. Rebuild after committing a new set so its date is the real commit date.
 
 ## Core rules
 
@@ -144,11 +144,12 @@ When flashcards are made, the exam's page must get a Quizlet button with a place
 `tools/build.py`, `GROUPS` list. Tuple order:
 
 ```python
-(subject_id, slug, tab_name, practice_file, flashcard_file_or_None, quizlet_url_or_None)
-("psych", "psych-errors", "Errors in Thinking", "psych/Psych_Errors_in_Thinking_Practice_Exam.md",
+(id, subject_id, slug, tab_name, practice_file, flashcard_file_or_None, quizlet_url_or_None)
+(15, "psych", "psych-errors", "Errors in Thinking", "psych/Psych_Errors_in_Thinking_Practice_Exam.md",
  "psych/flashcards/Psych_Errors_in_Thinking_Flashcards.txt", "#quizlet-pending"),
 ```
 
+- `id` is a permanent integer and the set's public link: `index.html#set=ID`. A new set gets the next unused number (highest + 1). **Never renumber or reuse an id**; shared links depend on it. The build asserts ids are unique.
 - `subject_id` must exist in `SUBJECTS` (`chem`, `psych`, `chem2` = Chem Archive, `calc`). Tab order on the page follows `GROUPS` order within a subject.
 - `slug` is unique, short, and is the localStorage key for progress. **Never rename an existing slug**; that wipes the user's saved answers.
 - `tab_name` is the short label (`Lectures 16–17`, `Chapter 12`, `Social Psych`). Use an en dash `–` in ranges.
