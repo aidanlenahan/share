@@ -1,0 +1,90 @@
+Ring of Gyges - Plato's Republic, Book II: Glaucon says anyone who could act unseen would act unjustly; people are just only for fear of being caught
+Glaucon - Argues people are just only out of necessity, for fear of being caught
+Socrates - Holds that justice is good in itself, whether or not anyone is watching
+Personality - An individual's characteristic pattern of thinking, feeling, and acting
+Personality psychology - Studies how people differ in stable ways
+Glauconian tyrant - Someone high in psychopathic traits, cold and unemotional, who acts good mainly when he is seen
+Unconscious - In Freud's view, a reservoir of mostly unacceptable thoughts, wishes, feelings, and memories (pictured as an iceberg)
+Id - Unconscious energy that strives to satisfy basic sexual and aggressive drives; runs on the pleasure principle
+Pleasure principle - The id's demand for immediate gratification
+Ego - The partly conscious executive; runs on the reality principle
+Reality principle - Satisfying the id in ways that realistically bring pleasure rather than pain
+Superego - Internalized ideals and standards for judgment: the conscience; grows as children identify with parents
+Defense mechanisms - Unconscious ways the ego reduces anxiety when drives and conscience clash, such as repression
+Freud's place in the debate - Selfish drives, restraint installed from outside by parents and society; closer to Glaucon
+How Freud has held up - Most specific ideas unsupported; development is lifelong; repression appears rare
+Modern view of the unconscious - Information processing that happens without awareness
+Freud's most serious weakness - Explains behavior after the fact but fails to predict it, so it cannot be tested
+Hierarchy of needs - Maslow: once basic physical and psychological needs are met, people strive for higher goals
+Self-actualization - Maslow: the motivation to fulfill one's potential
+Self-transcendence - Maslow: the search for meaning and purpose beyond the self
+Person-centered perspective - Rogers: people are basically good and grow when their environment offers genuineness, acceptance, and empathy
+Unconditional positive regard - Rogers: a caring, accepting, nonjudgmental attitude; the form acceptance takes
+Humanists' influence - Shaped counseling, education, child raising, and management; groundwork for positive psychology
+Humanists' criticisms - Vague and subjective concepts, individualistic and self-centered values, naively optimistic assumptions
+Traits - Allport: characteristic patterns of behavior and conscious motives that are stable and enduring
+Trait theories - Allport, the Eysencks, Costa and McCrae: describe personality (stable, partly heritable traits such as the Big Five) rather than explain hidden causes
+Factor analysis - Statistical procedure that finds clusters of test items that tend to go together
+Self-selection - People choose their situations, so a study's volunteers may already differ from everyone else (prison-life ad)
+Hans and Sybil Eysenck - Reduced differences to two genetically influenced traits: extraversion vs. introversion and emotional stability vs. instability
+Biology of extraversion - Extraverts' normal brain arousal is relatively low and dopamine-related activity tends to be higher
+Introversion - Not the same as shyness; introverts may simply prefer less stimulation
+Myers-Briggs Type Indicator - Sorts people into types; popular in business but limited proven scientific worth; does not validly predict job performance
+Big Five - Five broad traits, OCEAN; "the common currency of personality psychology" (Myers)
+Openness - Low: practical, prefers routine, conforming. High: imaginative, prefers variety, independent
+Conscientiousness - Low: disorganized, careless, impulsive. High: organized, careful, disciplined
+Extraversion - Low: retiring, sober, reserved. High: sociable, fun-loving, affectionate
+Agreeableness - Low: ruthless, suspicious, uncooperative. High: soft-hearted, trusting, helpful
+Neuroticism (emotional stability vs. instability) - Low: calm, secure, self-satisfied. High: anxious, insecure, self-pitying
+Big Five research findings - Stable (more so with age); heritable (many genes, small effects); found in 56 nations and 29 languages; predict mortality, divorce, occupational attainment
+Personality inventories - Questionnaires asking people to rate how well many short statements describe them
+MMPI (Minnesota Multiphasic Personality Inventory) - Best known clinical inventory; empirically derived
+Empirically derived - Authors kept only the items that actually distinguished between groups
+International Personality Item Pool - Public item collection (Goldberg et al., 2006); rate "Generally or typically, I..." from 1 to 5
+Agreeableness items - Sympathize with others' feelings; feel others' emotions; love to help others; believe others have good intentions
+Conscientiousness items - Keep my promises; try to follow the rules; do more than what's expected; make plans and stick to them
+Gosling et al. (2002) - Strangers rated Big Five from offices and 83 bedrooms; somewhat accurate; highest for openness, lowest for agreeableness
+Primary psychopathy - The calculated, emotionally detached type; low in anxiety; matches the cold Glauconian tyrant
+Secondary psychopathy - The impulsive and anxious type
+Dark triad - Narcissism, Machiavellianism, and psychopathy; relate mainly to low agreeableness (Muris et al., 2017)
+Decuyper et al. (2009) - 26 samples: psychopathy's low conscientiousness comes from low deliberation and low dutifulness; also low straightforwardness, compliance, modesty
+Dutifulness - Following through on obligations
+Skeem et al. (2007) - 367 violent inmates; 123 high PCL scorers sorted into clusters; secondary type had more anxiety, fewer psychopathic traits, comparable antisocial behavior
+Uncinate fasciculus - White matter tract connecting amygdala (fear) to orbitofrontal cortex (decision making); reduced integrity in psychopathic offenders (Craig et al., 2009)
+Wolf et al. (2015) - 147 offenders; uncinate reduction linked to the interpersonal traits, the cold core
+Corpus callosum finding - Psychopathic offenders take longer to send information between hemispheres (Hiatt & Newman, 2007)
+Psychopathy Checklist, Revised (PCL-R) - Robert Hare's standard measure; trained rater scores 20 items from interview plus files, not self-report
+PCL-R scoring - Each item 0, 1, or 2; total 0 to 40; psychopathic about 30 or above
+Factor 1: interpersonal and affective - The cold core: glib charm, grandiosity, pathological lying, conning, no remorse, shallow affect, callousness
+Factor 2: lifestyle and antisocial - Impulsive, antisocial living: boredom proneness, parasitic lifestyle, poor controls, no long-term goals, delinquency
+Levenson, Kiehl, & Fitzpatrick (1995) - Self-report psychopathy scale, 487 students; about 90% disagreed with "what's right is whatever I can get away with"; 23% of men vs. 6% of women endorsed 8+ of the 16 primary items
+Person-situation controversy - Which matters more for behavior, disposition or situation; answer: the two together
+Test-retest correlation - How strongly people's scores at one time match their own scores at a later time
+Rank-order stability - Whether people keep their relative position on a trait over time
+Mean-level change - Whether the average score of a group goes up or down with age
+Roberts & DelVecchio (2000) - Test-retest about 7 years apart: childhood .31, college .54, age 30 .64, ages 50 to 70 .74
+Batting average analogy - A trait cannot predict a single act but predicts average behavior across situations
+Roberts et al. (2006) - 92 samples: conscientiousness and emotional stability rise (esp. 20 to 40); agreeableness changes only in old age
+Harpur & Hare (1994) - 889 male inmates aged 16 to 69: Factor 2 lower in older groups, Factor 1 similar
+Maurer et al. (2022) - 501 incarcerated women: younger women scored higher on impulsive and antisocial behavior; cold core similar across ages
+Cross-sectional - Compares different people at different ages; shows age differences, not change within a person
+Social-cognitive perspective - Bandura: behavior results from the interaction of traits (including thinking) and social context
+Reciprocal determinism - Bandura: behavior, internal personal factors, and the environment all influence one another
+Three ways people and environments interact - People choose environments; personality shapes interpretation; personality creates situations
+Best predictor of behavior (social-cognitive) - Past behavior in similar situations; critics say it underplays inner traits
+Self - The organizer of our thoughts, feelings, and actions; the center of personality
+Spotlight effect - Overestimating how much others notice and evaluate our appearance and behavior
+Gilovich, Medvec, & Savitsky (2000) - Barry Manilow T-shirt: wearers guessed half noticed, only a quarter did
+Self-esteem - Our feelings of high or low self-worth
+Self-efficacy - Our sense of competence on a particular task
+Academic self-efficacy - Predicts school achievement; general self-image does not
+Defensive self-esteem - Fragile, threatened by failure and criticism; perceived threats feed anger
+Secure self-esteem - Less fragile, less dependent on others' approval; linked to better quality of life
+Self-esteem correlations - Linked to less conformity, persistence, happiness; direction of cause unclear
+Costs of self-esteem - Excessive optimism breeds complacency; people are most overconfident when least competent
+Better-than-average effect - Rating ourselves above the average person on desirable traits
+Sedikides et al. (2014) - 79 prisoners rated themselves above community members on all traits except law-abiding (average)
+Motivated self-enhancement - We want to see ourselves as good; explains the better-than-average effect
+Gross et al. (2018) - Dice study: honest people did not lie but stayed with a lying partner and shared profits
+Psychodynamic theory - Freud (later Adler, Horney, Jung): selfish unconscious drives restrained from outside
+Humanistic theory - Maslow, Rogers: people basically good, striving toward self-actualization
