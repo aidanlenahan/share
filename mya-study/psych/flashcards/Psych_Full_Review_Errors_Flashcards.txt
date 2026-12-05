@@ -75,5 +75,5 @@ Snake in the grass (Öhman et al., 2001) - Snakes and spiders found faster among
 Recognition heuristic (Goldstein & Gigerenzer, 2002) - Americans did better on German city pairs by picking the one city they recognized
 Concrete restatement - Imagining 100 women like Linda and counting groups greatly reduced the conjunction fallacy
 Generic parts technique (McCaffrey, 2012) - Describe objects by parts and materials, not use; trained group solved 67% more candle-type problems
-Debiasing training (Morewedge et al., 2015) - One video or game session reduced biases for 8 to 12 weeks; the game worked better
+Debiasing training (Morewedge et al., 2015) - One video or game session reduced biases right away and at retest 8 to 12 weeks later; the game worked better
 When to trust your gut - In familiar situations where fast pattern matching has been reliable
