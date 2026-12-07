@@ -16,6 +16,9 @@ const server = http.createServer((req, res) => {
 let failures = 0, passes = 0;
 function check(cond, msg) { if (cond) { passes++; } else { failures++; console.log('FAIL', msg); } }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+// Deck sizes come from the card files, so adding cards does not break the test.
+const deckSize = name => fs.readFileSync(path.join(ROOT, `psych/flashcards/Psych_Full_Review_${name}_Flashcards.txt`), 'utf8').split('\n').filter(l => l.includes(' - ')).length;
+const NP = deckSize('Personality'), NE = deckSize('Errors'), NS = deckSize('Social');
 
 (async () => {
   await new Promise(r => server.listen(0, '127.0.0.1', r));
@@ -32,8 +35,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await page.goto(`${base}/index.html#set=23`);
   const decks = await page.$$eval('.decks a', as => as.map(a => [a.textContent.trim(), a.getAttribute('href')]));
   check(decks.length === 3, `3 deck buttons on Full Review, got ${decks.length}`);
-  check(decks[0][1] === 'cards/psych-full-personality.html' && /90$/.test(decks[0][0]), 'Personality button + count');
-  check(/303/.test(await page.textContent('.counts')), 'flashcard total shown');
+  check(decks[0][1] === 'cards/psych-full-personality.html' && new RegExp(NP + '$').test(decks[0][0]), 'Personality button + count');
+  check((await page.textContent('.counts')).includes(String(NP + NE + NS)), 'flashcard total shown');
   await page.goto(`${base}/index.html#set=15`);
   check((await page.$$('.decks a')).length === 0, 'no deck buttons on other sets');
 
@@ -42,7 +45,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await page.click('.decks a:first-child');
   await page.waitForURL(/cards\/psych-full-personality\.html$/);
   check((await page.textContent('#title')) === 'Personality', 'deck title');
-  check((await page.textContent('#count')).replace(/\s+/g, ' ').trim() === '1 / 90', 'starts at 1 / 90');
+  check((await page.textContent('#count')).replace(/\s+/g, ' ').trim() === `1 / ${NP}`, 'starts at 1 / N');
   check((await page.textContent('#tfront')) === 'Ring of Gyges', 'front shows first term');
   check((await page.getAttribute('#back', 'href')) === '../index.html#set=23', 'back link to exam');
 
@@ -99,7 +102,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await page.click('#opts');
   await page.uncheck('#o-sort');
   await page.click('#dlg button[value="close"]');
-  check((await page.textContent('#count')).replace(/\s+/g, ' ').trim() === '1 / 90', 'changing mode restarts round');
+  check((await page.textContent('#count')).replace(/\s+/g, ' ').trim() === `1 / ${NP}`, 'changing mode restarts round');
   check(await page.isDisabled('#prev'), 'prev disabled on first card');
   await page.keyboard.press('ArrowRight');
   await page.keyboard.press('ArrowRight');
@@ -118,7 +121,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   // --- Shuffle: queue is a permutation, list (original order) unchanged ---
   await page.click('#shuffle');
   const q = await page.evaluate(() => S.session.queue);
-  check(q.length === 90 && new Set(q).size === 90, 'shuffled queue is a permutation');
+  check(q.length === NP && new Set(q).size === NP, 'shuffled queue is a permutation');
   check(q.join() !== (await page.evaluate(() => IDS.join())), 'shuffle changed order');
   check((await page.textContent('.row:first-child .t')).startsWith('Ring of Gyges'), 'list keeps original order');
   await page.click('#shuffle');
@@ -152,7 +155,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await page.click('#opts'); await page.selectOption('#o-filter', 'star'); await page.click('#dlg button[value="close"]');
   check(await page.isVisible('#empty'), 'empty state for no starred cards');
   await page.click('#studyall');
-  check((await page.textContent('#count')).includes('/ 90'), 'study all from empty state');
+  check((await page.textContent('#count')).includes(`/ ${NP}`), 'study all from empty state');
 
   // --- Autoplay: front then back then next ---
   await page.click('#opts'); await page.uncheck('#o-sort'); await page.selectOption('#o-interval', '2'); await page.click('#dlg button[value="close"]');
@@ -171,7 +174,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
   // --- Per-deck isolation ---
   await page.goto(`${base}/cards/psych-full-errors.html`);
-  check((await page.textContent('#count')).replace(/\s+/g, ' ').trim() === '1 / 79' && !(await page.isVisible('#resumed')), 'other deck has its own state');
+  check((await page.textContent('#count')).replace(/\s+/g, ' ').trim() === `1 / ${NE}` && !(await page.isVisible('#resumed')), 'other deck has its own state');
 
   // --- XSS-safe rendering: card text is never parsed as HTML ---
   check((await page.evaluate(() => /<[a-z]/i.test(document.getElementById('tfront').innerHTML))) === false, 'card text rendered as text');
