@@ -88,3 +88,108 @@ Motivated self-enhancement - We want to see ourselves as good; explains the bett
 Gross et al. (2018) - Dice study: honest people did not lie but stayed with a lying partner and shared profits. People privately rolled dice and reported results for money; they kept their honest self-image while still benefiting from dishonesty
 Psychodynamic theory - Freud (later Adler, Horney, Jung): selfish unconscious drives restrained from outside. Hugely influential, but hard to test; explains after the fact
 Humanistic theory - Maslow, Rogers: people basically good, striving toward self-actualization. Influential in counseling and education; concepts vague, assumptions optimistic
+Psychological disorder - A syndrome (a collection of symptoms) marked by a clinically significant disturbance in a person's thinking, emotion regulation, or behavior. The test is interference: washing hands before dinner is ordinary; washing so often the skin cracks and you are late to every class is a disturbance
+Distress or impairment - The DSM definition needs distress or impairment in social, work, or other important activities, not both. Someone untroubled while repeatedly lying to, stealing from, or harming others can still meet it (American Psychiatric Association, 2022)
+Homosexuality removed (1973) - The American Psychiatric Association removed it from its list of disorders because same-sex attraction does not by itself cause distress or impairment; shows that definitions change
+Medical model - Treats a disorder as an illness with causes that can be diagnosed and cured. It gained ground around 1900, when syphilis was found to cause a severe mental illness, general paresis
+General paresis - A severe mental illness caused by syphilis; the bacterium was found in patients' brains in 1913, which supported the medical model
+Biopsychosocial approach - Biological, psychological, and social factors work together to produce a disorder
+Vulnerability-stress model - A disorder appears when an individual disposition meets an environmental stressor. Example: the Genain quadruplets, with identical genes but different experiences and outcomes
+Epigenetics - How experience switches genes on or off; supports the vulnerability-stress model
+DSM-5-TR - The American Psychiatric Association's manual for diagnosing disorders. It is categorical: a person either meets the criteria or does not, like a light switch. It includes the World Health Organization's codes, so diagnoses can be compared worldwide
+Dimensional approaches - Treat problems as varying in degree, like a dimmer switch. Worry, sadness, and fear exist in everyone in some amount, and clinical symptoms are often extreme versions of everyday traits. The DSM adds degree (mild, moderate, severe) only after a diagnosis is made
+Benefits of diagnostic labels - Help professionals communicate and plan treatment, and can bring relief. Example: a student who has worried uncontrollably for years is comforted that the experience has a name and many others share it
+Kessler et al. (2005) - National Comorbidity Survey Replication: trained interviewers visited 9,282 randomly sampled U.S. adults (2001 to 2003) and asked about lifetime symptoms. About 46% met the criteria for a disorder at some point; half of cases began by about age 14, three-quarters by about 24
+Lifetime prevalence - The share of people who meet the criteria for a disorder at some point in life; about 46% of U.S. adults (Kessler et al., 2005)
+Median age of onset - The age by which half of all cases have begun. Antisocial personality disorder 8 (earliest), specific phobia 10, schizophrenia, bipolar disorder, and OCD about 20, major depressive disorder 25
+Teplin et al. (2005) - 936 patients with psychosis or major mood disorders from 16 randomly chosen Chicago agencies took the same crime questionnaire the U.S. government uses to survey about 32,000 Americans each year. More than 1 in 4 had been victims of violent crime in the past year, over 11 times the general rate; 15 times more likely to be assaulted, 23 times more likely to be raped
+Steadman et al. (1998) - MacArthur Violence Risk Assessment Study: 951 patients followed for a year after leaving psychiatric hospitals in Pittsburgh, Kansas City, and Worcester; reports checked against records, family, and neighbors. Those who did not abuse alcohol or drugs were no more violent than their neighbors
+Predictors of violence - Alcohol or drug use, previous violence, access to a gun, brain injury, and being a young male. These predict violence far better than a diagnosis does
+Coid & Yang (2011) - Interviewers screened 638 randomly chosen adults (16 to 74) in England, Wales, and Scotland with a screening version of Hare's Psychopathy Checklist. About 2% scored high, yet they caused 18.7% of violent incidents (nearly 1 in 5). Mental illness predicts being a victim; psychopathic traits predict committing violence
+Suicide facts - About 46,000 Americans and 703,000 people worldwide die by suicide each year. About 3 in 10 who think about suicide attempt it, and fewer than 1 in 20 die by suicide
+Suicide risk factors - Depression or anxiety, feeling disconnected or like a burden to others, and a gun in the home
+Seiden (1978) - Traced 515 people stopped from jumping off the Golden Gate Bridge (1937 to 1971); more than 90% were still alive years later or died of other causes. A suicidal crisis is often temporary; most did not "find another way"
+Nonsuicidal self-injury (NSSI) - Deliberately hurting oneself without intending to die; usually not a suicide attempt. It brings brief relief from intense distress, and that relief reinforces it
+Anxiety disorders - Excessive fear and anxiety and the maladaptive behaviors they produce. Fear is a useful alarm; here it rings too loudly, too often, or at the wrong time
+Generalized anxiety disorder - Continual tension and uncontrollable worry for 6 months or more. Example: worrying about money, then health, then grades, without being able to switch it off
+Panic disorder - Sudden episodes of intense dread, followed by fear of the next attack. Example: avoiding the crowded train where an attack happened
+Specific phobia - Persistent, irrational fear and avoidance of an object or situation. Example: climbing twenty flights of stairs to avoid one elevator
+Social anxiety disorder - Intense fear and avoidance of social situations. Example: dreading a class presentation, with blushing and trembling
+Obsessive-compulsive disorder (OCD) - Unwanted repetitive thoughts (obsessions), actions (compulsions), or both. Example: returning home ten times to check the stove
+Posttraumatic stress disorder (PTSD) - Intrusive memories, nightmares, and hypervigilance for 4 weeks or more after trauma; develops in 5 to 10% of trauma survivors. Example: a veteran startling at every loud noise
+Reinforcement of avoidance - Escaping a feared situation brings instant relief, and the relief strengthens avoidance, so the person never stays long enough to learn the situation is safe
+Watson & Rayner (1920) - Little Albert: a steel bar was struck behind the 11-month-old each time he reached for a white rat. Soon he cried at the rat alone, and the fear generalized to a rabbit, a dog, and a fur coat (classical conditioning)
+Mineka et al. (1984) - Lab-raised rhesus monkeys showed no fear of snakes until they watched wild-born monkeys react to a snake with terror (observational learning)
+Hypervigilance - Constantly scanning for threats; keeps fear active
+Biological preparedness - Makes ancestral threats, such as snakes and heights, easy to fear and hard to unlearn. Gene variations also affect anxiety, and trauma can make the brain's danger detection overactive
+Major depressive disorder - At least 5 of 9 symptoms for 2 weeks or more, one of which must be depressed mood or loss of interest or pleasure; others include changes in sleep and appetite, fatigue, worthlessness, poor concentration, thoughts of death. About 5% have an episode in a given year, more among teens
+Depression vs. ordinary sadness - Depression differs in duration and breadth: two weeks or more of several symptoms that disrupt daily life
+Mania - An overexcited state with little need for sleep and dangerously poor judgment. Not simply feeling happy: it brings reckless decisions and days with little sleep
+Bipolar disorder - Alternation between depression and mania. Less common than major depression but often more disabling
+Heritability - The share of differences among people explained by differences in their genes. For major depression it is about 40%
+Sullivan et al. (2000) - Pooled twin studies: when one identical twin is depressed, the other is more likely to be depressed than a fraternal twin would be (identical twins share all genes, fraternal about half). Heritability of major depression about 40%
+Rumination - Repeatedly dwelling on problems and their causes; feeds depression
+Nolen-Hoeksema & Morrow (1991) - Happened to measure how 137 students responded to bad moods two weeks before the 1989 Loma Prieta earthquake. Ruminators were more depressed afterward; since rumination was measured first, the habit predicted depression rather than resulting from it
+Learned helplessness (Seligman & Maier, 1967) - Dogs first given shocks they could not escape later failed to escape shocks they could have avoided by jumping a low barrier. People who repeatedly face events they cannot control may likewise stop trying
+Schizophrenia - A psychotic disorder: the person loses contact with reality
+Positive symptoms - Behaviors that are added: hallucinations, delusions, disorganized speech. Positive and negative work like plus and minus signs, not good and bad
+Hallucinations - False perceptions, most often hearing voices; a positive symptom of schizophrenia
+Delusions - False beliefs, such as persecution or grandeur; a positive symptom of schizophrenia
+Negative symptoms - Behaviors that are missing: flat affect, withdrawal, and lack of motivation
+Flat affect - A monotone voice and expressionless face; a negative symptom of schizophrenia
+Ventricles - Fluid-filled spaces in the brain; they are enlarged in schizophrenia
+Schizophrenia brain findings - Excess dopamine receptors and dopamine overactivity (may produce hallucinations and paranoia), low frontal lobe activity, and enlarged ventricles
+Schizophrenia risk - Lifetime odds about 1 in 270, rising to about 1 in 10 with an affected relative
+Genain quadruplets - Four genetically identical sisters born in 1930, all diagnosed with schizophrenia, studied at NIMH by David Rosenthal; named Nora, Iris, Myra, Hester (NIMH) for privacy, with the surname Genain from the Greek for "dire birth." Odds about 1 in 1.5 billion, yet outcomes differed (Myra worked and married; Hester never finished high school): the vulnerability-stress model
+Personality disorders - Lasting, inflexible patterns of thinking and behaving that cause distress or impairment. Unlike episodic disorders such as major depression, they begin by adolescence or early adulthood and remain stable
+Cluster A (odd or eccentric) - Distrust, detachment, distorted perception: paranoid, schizoid, schizotypal personality disorders
+Cluster B (dramatic or impulsive) - Unstable emotion, grandiosity, attention seeking, violating others' rights: borderline, narcissistic, histrionic, antisocial personality disorders
+Cluster C (anxious or fearful) - Social inhibition, neediness, rigid need for control: avoidant, dependent, obsessive-compulsive personality disorders
+Antisocial personality disorder (ASPD) - A lack of conscience for wrongdoing, even toward friends and family. Diagnosed only at age 18 or older, and only if signs of conduct disorder appeared before age 15; the diagnosis closest to the Glauconian tyrant
+Conduct disorder - Childhood pattern of lying, stealing, and fighting. Example: a 13-year-old with these behaviors gets this diagnosis, not ASPD
+Raine et al. (1990) - Measured 101 English schoolboys at 15; those with a criminal record by 24 had shown lower heart rate, skin conductance, and brain-wave arousal as teens (low arousal in response to threat)
+Antisocial brain - People with antisocial tendencies tend to have a smaller amygdala (threat detection) and less active frontal lobes (impulse control)
+ASPD vs. psychopathy - ASPD centers on antisocial behavior. Psychopathy adds a cold core: lower anxiety and less honesty, cooperation, and modesty (Decuyper et al., 2009). Many people with ASPD are not psychopathic
+Lykken (1957) - Primary psychopaths, other prisoners, and college students did a "mental maze" where some wrong turns brought a shock. Primary psychopaths were slowest to learn to avoid shock and reported less anxiety and sweated less to a tone paired with shock. Lack of remorse or guilt is an item on Hare's Psychopathy Checklist
+Psychotherapy - Treatment in which a trained therapist uses psychological techniques to help a person overcome difficulties or achieve personal growth. About 1 in 5 Americans receives therapy each year
+Biomedical therapy - Prescribed medications or procedures that act directly on the brain's chemistry and circuits; often combined with psychotherapy
+Eclectic (integrative) approach - Blending techniques from several therapies to fit each client
+Foulkes et al. (2014) - 505 adults (18 to 79) took a psychopathy questionnaire and the Social Reward Questionnaire ("I enjoy treating others fairly," "I enjoy embarrassing others"). Higher psychopathic traits went with enjoying cruelty (r = .70) and less enjoyment of kindness (r = −.45); correlational
+Inverted social reward - Being cruel is enjoyable and being kind is not; the pattern Foulkes et al. (2014) found with higher psychopathic traits
+Behavior therapies - Apply learning principles to the problem behavior itself rather than searching for hidden causes
+Counterconditioning - Pairing a trigger with a new response that is incompatible with fear
+Jones (1924) - Mary Cover Jones brought a caged rabbit closer to a boy named Peter while he ate food he liked, until he held the rabbit on his lap (counterconditioning)
+Exposure therapy - Facing feared objects or situations, in imagination, real life, or virtual reality, until anxiety fades
+Systematic desensitization - Pairing a relaxed state with gradually stronger fear cues
+Aversive conditioning - Pairing an unwanted behavior with an unpleasant sensation. Example: the drug Antabuse causes nausea after drinking alcohol
+Token economy - Desired behaviors earn tokens later exchanged for privileges or treats
+Ayllon & Azrin (1965) - At Anna State Hospital, long-term psychiatric patients earned tokens for ward jobs; when the tokens stopped, the work largely stopped
+Birbaumer et al. (2005) - In a brain scanner, one neutral face was repeatedly followed by painful pressure. Healthy volunteers sweated more and showed amygdala activity to it; criminal psychopaths showed neither, though they could say which face predicted pain: they knew the danger but did not feel it
+Newman & Kosson (1986) - Psychopathic inmates kept responding to money-losing numbers more than other inmates, but only while also chasing a reward; when avoiding loss was the only goal, they did as well as everyone else
+Fear learning and psychopathy - Exposure and aversive conditioning both depend on fear learning, which is weak in psychopathy, so these therapies have little to work with
+Cognitive therapies - Teach new, more adaptive ways of thinking; assume interpretations of events, not the events themselves, drive emotions. Example: an unanswered text brings calm ("she is busy") or despair ("nobody likes me")
+Aaron Beck's cognitive therapy - Uses gentle questioning to reveal catastrophic thinking. Example: a student gets a B and concludes "I will never get into graduate school"
+Cognitive-behavioral therapy (CBT) - Changes self-defeating thinking and behavior together
+Schwartz et al. (1996) - Scanned people with OCD before and after 10 weeks of facing their triggers without performing rituals. Those who improved showed reduced activity in the caudate nucleus, part of a circuit overactive in OCD: changing behavior changed the brain
+Matching therapy to problem - Cognitive therapy and CBT: depression, anxiety, panic, PTSD, insomnia. Behavioral conditioning: specific phobias, compulsions, bed-wetting. Psychodynamic: depression and anxiety. Person-centered (Rogers: acceptance, genuineness, empathy): mild to moderate depression
+Outcome research - Compares people who receive a treatment with people who do not. Testimonials cannot settle whether therapy works, because people who improve on their own may credit the treatment
+Meta-analysis - A statistical method that pools the results of many studies
+Smith, Glass, & Miller (1980) - Meta-analysis of 475 outcome studies: the average therapy client was better off than about 80% of untreated people (not "80% of clients improve"). Clients improve faster and relapse less
+Shared benefits of psychotherapy - Myers: hope, a new perspective, and a caring relationship called the therapeutic alliance
+Scared Straight - Program made famous by a 1978 Oscar-winning documentary: inmates serving life at Rahway State Prison in New Jersey shouted at visiting teens and described prison violence. It looked like a powerful deterrent but backfired
+Petrosino et al. (2013) - Review of 9 randomized studies with 946 teens: Scared Straight programs raised the odds of offending 1.6 to 1.7 times compared with no program
+Callous-unemotional traits - Little guilt or empathy; children high in them respond less to punishment, such as time-out, than other children with conduct problems
+Antidepressants (SSRIs) - Used for depression, anxiety, OCD, PTSD; increase serotonin availability in the synapse
+Antipsychotics - Used for schizophrenia; block dopamine receptors; side effects can include tremors
+Chlorpromazine - The first antipsychotic, introduced in France in 1952 and in the U.S. as Thorazine in 1954; helped many patients leave psychiatric hospitals
+Antianxiety drugs - Used for anxiety, PTSD, OCD; depress central nervous system activity; can be addictive
+Lithium - Used for bipolar disorder; levels highs and lows; linked to a much lower suicide risk. John Cade reported its calming effect on 10 manic patients in 1949
+Electroconvulsive therapy (ECT) - A brief electric current through the brain of an anesthetized patient; for severe depression that has not responded to drugs. Often brings relief, but relapse is common without continued treatment
+rTMS - Repeated magnetic pulses through the skull for some symptoms of depression and schizophrenia; fewer side effects, modest effects
+Double-blind procedure - Neither patients nor researchers know who receives the drug and who receives a placebo; used to test drug effects
+Sackeim et al. (2001) - Among patients who recovered with ECT, about 84% given a placebo relapsed within six months vs. about 39% given nortriptyline and lithium
+Hawes & Dadds (2005) - Boys aged 4 to 8 with conduct problems; parents learned to praise and reward good behavior and use time-out. Boys high in callous-unemotional traits responded less to time-out but did respond to rewards
+Caldwell et al. (2006) - 141 young male offenders high in psychopathy: 56 got intensive treatment at the Mendota Juvenile Treatment Center (Wisconsin), 85 usual treatment. Over two years after release, usual-treatment youths were more than twice as likely to reoffend violently; general reoffending did not differ. Not randomly assigned
+Harris & Rice (2006) - Reviewed treatment of adult psychopaths: no clear evidence that treatment reduces offending
+D'Silva et al. (2004) - Reviewed whether treatment makes psychopaths worse: that evidence is also weak
+Treating psychopathy by age - Positive findings come from rewards in childhood and intensive treatment in adolescence; for adults the evidence is weak in both directions
