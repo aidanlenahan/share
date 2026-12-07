@@ -880,6 +880,435 @@
 - C. Competition, separate goals, and no involvement from authorities
 - D. Equal status, shared goals, and support from authorities
 
+## Disorders and Therapy · Defining a Disorder
+
+**121.** A student washes her hands so often that the skin cracks, and she is late to every class because of it. Her classmate washes his hands before dinner. According to the guide, what makes the student's behavior a sign of a psychological disorder?
+
+- A. It is a clinically significant disturbance that interferes with her life
+- B. It is a behavior that most people in her culture would consider odd or unusual
+- C. It has a known biological cause that a doctor could diagnose
+- D. It is something she does more often than the average person her age does
+
+**122.** A man has lied to, stolen from, and harmed others for years and says he feels completely untroubled. Under the DSM definition, can he still meet the definition of a disorder?
+
+- A. Yes, but only after a full year of untroubled antisocial behavior
+- B. Yes, because the definition requires distress or impairment, not both
+- C. No, because a disorder requires that the person feel personal distress
+- D. No, because only the medical model allows a diagnosis without distress
+
+**123.** Why did the American Psychiatric Association remove homosexuality from its list of disorders in 1973?
+
+- A. Twin studies showed that same-sex attraction was not heritable
+- B. The DSM became dimensional, so no single trait could be a disorder
+- C. Same-sex attraction does not by itself cause distress or impairment
+- D. Surveys showed that same-sex attraction was too common to be a disorder
+
+**124.** The medical model gained ground around 1900 mainly because of which discovery?
+
+- A. Twin studies showed that depression was about 40 percent heritable
+- B. Chlorpromazine was found to help patients leave psychiatric hospitals
+- C. Dopamine overactivity was found in the brains of people with schizophrenia
+- D. Syphilis was found to cause general paresis, a severe mental illness
+
+**125.** The Genain quadruplets share identical genes and all developed schizophrenia, yet one married and worked for most of her life while another never finished high school. Which idea best explains this pattern?
+
+- A. The dimensional approach: schizophrenia varies in degree in everyone
+- B. The vulnerability-stress model: a shared disposition met different stressors
+- C. The medical model: one disease with one cause should produce one outcome
+- D. Learned helplessness: the sisters who were treated harshly simply stopped trying to cope
+
+**126.** Which finding most directly supports the vulnerability-stress model?
+
+- A. Epigenetics: experience can switch genes on or off
+- B. Outcome research: the average client is better off than most untreated people
+- C. Lifetime prevalence: about 46 percent of U.S. adults meet the criteria for a disorder
+- D. Median age of onset: half of all cases begin by about age 14
+
+**127.** A clinician says, "A disorder like depression comes from biological, psychological, and social factors working together." Which approach is she using?
+
+- A. The medical model
+- B. The dimensional approach
+- C. The biopsychosocial approach
+- D. The categorical approach of the DSM-5-TR
+
+**128.** The DSM-5-TR is described as categorical, "like a light switch." What does this mean?
+
+- A. Every symptom is scored from 0 to 2 and the scores are added up
+- B. Each disorder is rated mild, moderate, or severe before diagnosis
+- C. Disorders are grouped into clusters A, B, and C by their theme
+- D. A person either meets the criteria for a diagnosis or does not
+
+## Disorders and Therapy · How Common, How Dangerous
+
+**129.** Kessler and colleagues (2005) interviewed 9,282 randomly sampled U.S. adults about symptoms across their entire lives. What did they find?
+
+- A. About 46 percent met the criteria for a disorder, and half of cases had begun by about age 14
+- B. About 20 percent met the criteria, and half of cases had begun by about age 14
+- C. About 46 percent met the criteria, and half of all cases had begun by about age 24
+- D. About 20 percent met the criteria, and most cases began after age 25
+
+**130.** Of the disorders in the guide's median-age-of-onset table, which begins earliest?
+
+- A. Schizophrenia, with a median onset of about 14
+- B. Major depressive disorder, with a median onset of about 10 years old
+- C. Specific phobia, with a median onset of 8
+- D. Antisocial personality disorder, with a median onset of 8
+
+**131.** Teplin and colleagues (2005) gave 936 patients with psychosis or major mood disorders the government's national crime questionnaire. What did they find?
+
+- A. They were 11 times more likely than other Americans to commit assault
+- B. They were victimized at about the same rate as other Americans
+- C. More than 1 in 4 had been victims of a violent crime in the past year
+- D. About 1 in 4 had committed a violent crime in the past year
+
+**132.** In the MacArthur study (Steadman et al., 1998), 951 patients were followed for a year after leaving psychiatric hospitals. Which patients were no more violent than their neighbors?
+
+- A. Patients diagnosed with major depression rather than schizophrenia
+- B. Patients who did not abuse alcohol or drugs
+- C. Patients whose families reported no recent symptoms
+- D. Patients who had been in the hospital for less than a month
+
+**133.** Coid and Yang (2011) screened 638 randomly chosen British adults for psychopathic traits. What did they find?
+
+- A. Psychopathic traits predicted violence only in people with severe mental illness
+- B. About 18.7 percent scored high, and they accounted for most violent incidents
+- C. About 2 percent scored high, yet they accounted for 18.7 percent of violent incidents
+- D. People high in psychopathic traits were mostly the victims of violence rather than its attackers
+
+**134.** Seiden (1978) traced 515 people stopped from jumping off the Golden Gate Bridge. What belief does the study answer?
+
+- A. That most suicides are planned months in advance
+- B. That people who talk about suicide never actually attempt it
+- C. That suicide risk is unrelated to depression or anxiety
+- D. That a person determined to die will simply find another way
+
+**135.** Which statement about suicide is supported by the guide?
+
+- A. About 3 in 10 people who think about suicide attempt it, and fewer than 1 in 20 die by suicide
+- B. Most people who think about suicide attempt it, and about half of those attempts end in death
+- C. Feeling like a burden to others lowers suicide risk because people withdraw
+- D. About 46,000 people worldwide die by suicide each year
+
+**136.** A teenager deliberately cuts herself when overwhelmed but has no wish to die. She says it brings brief relief. Which statement fits the guide?
+
+- A. This is a compulsion, because she repeats it to prevent a feared event
+- B. This is nonsuicidal self-injury, and the relief reinforces it
+- C. This is a suicide attempt, because any deliberate self-harm counts
+- D. This is learned helplessness, because she has stopped trying to cope
+
+## Disorders and Therapy · Anxiety and Related Disorders
+
+**137.** For the past year, Jordan has worried about money, then his health, then his grades, and he cannot switch the worry off. Which disorder fits best?
+
+- A. Panic disorder
+- B. Generalized anxiety disorder
+- C. Social anxiety disorder
+- D. Obsessive-compulsive disorder
+
+**138.** After a sudden episode of intense dread on a crowded train, Mia now avoids that train because she fears having another attack. Which disorder fits best?
+
+- A. Posttraumatic stress disorder
+- B. Generalized anxiety disorder
+- C. Specific phobia
+- D. Panic disorder
+
+**139.** Which pairing of disorder and example matches the guide?
+
+- A. Specific phobia: climbing twenty flights of stairs to avoid one elevator
+- B. Obsessive-compulsive disorder: dreading a class presentation, with blushing
+- C. Posttraumatic stress disorder: worrying about money, then health, then grades
+- D. Social anxiety disorder: returning home ten times to check the stove
+
+**140.** Which description of posttraumatic stress disorder matches the guide?
+
+- A. Unwanted repetitive thoughts and actions that begin after a trauma; about 5 to 10 percent of all survivors
+- B. Uncontrollable worry for 6 months or more after a trauma; about half of survivors
+- C. Intrusive memories, nightmares, and hypervigilance for 4 weeks or more; 5 to 10 percent of trauma survivors
+- D. Intrusive memories and nightmares for 2 weeks or more; most trauma survivors
+
+**141.** Watson and Rayner (1920) struck a steel bar behind Little Albert each time he reached for a white rat. Soon he also cried at a rabbit, a dog, and a fur coat. What does the spread to those objects show?
+
+- A. Relief from escaping the rat reinforced his avoidance
+- B. Albert was biologically prepared to fear furry animals
+- C. Albert learned the fear by watching adults react to the rat
+- D. The conditioned fear generalized to similar objects
+
+**142.** Laboratory-raised rhesus monkeys showed no fear of snakes until they watched wild-born monkeys react to a snake with terror (Mineka et al., 1984). Which route to fear does this show?
+
+- A. Classical conditioning
+- B. Observational learning
+- C. Hypervigilance
+- D. Reinforcement of avoidance
+
+**143.** People fear snakes and heights far more easily than cars or electrical outlets, and those fears are hard to unlearn. Which explanation does the guide give?
+
+- A. Cars and outlets are rarely paired with pain, so no fear forms
+- B. Observational learning only works for threats seen in childhood
+- C. Biological preparedness makes ancestral threats easy to fear
+- D. Hypervigilance makes every danger equally easy to fear
+
+## Disorders and Therapy · Mood Disorders
+
+**144.** What does a diagnosis of major depressive disorder require?
+
+- A. At least 5 of 9 symptoms for 2 weeks or more, including depressed mood or loss of interest or pleasure
+- B. At least 3 of 9 symptoms for 2 weeks or more, including changes in sleep
+- C. At least 5 of 9 symptoms for 6 months or more, one of which must be recurring thoughts of death
+- D. Depressed mood every day for 4 weeks or more after a stressful event
+
+**145.** Which statement about bipolar disorder is accurate?
+
+- A. Mania is simply an extremely happy mood that lasts at least two weeks
+- B. It alternates depression with mania, and it is less common but often more disabling than major depression
+- C. It alternates depression with mania, and it is more common and usually milder than major depression
+- D. It is diagnosed when a depressed person has periods of feeling normal
+
+**146.** Pooled twin studies put the heritability of major depression at about 40 percent (Sullivan et al., 2000). What does that figure mean?
+
+- A. About 40 percent of the differences among people in depression are explained by differences in their genes
+- B. A person whose parent is depressed has about a 40 percent chance of becoming depressed
+- C. When one identical twin is depressed, the other is depressed 40 percent of the time
+- D. About 40 percent of each depressed person's illness is caused by their genes rather than by their experiences
+
+**147.** Nolen-Hoeksema and Morrow (1991) had measured students' responses to bad moods two weeks before the 1989 Loma Prieta earthquake. Why is the timing important?
+
+- A. It showed that depression causes people to ruminate more about stressful events like the earthquake
+- B. Measuring after the earthquake would have made every student equally depressed
+- C. Rumination was measured before the stressor, so it came before the later depression
+- D. The earthquake was randomly assigned, so the study was a true experiment
+
+**148.** Dogs first given shocks they could not escape later failed to escape shocks they could have avoided by jumping a low barrier (Seligman & Maier, 1967). This is called
+
+- A. low arousal in response to threat
+- B. rumination
+- C. aversive conditioning
+- D. learned helplessness
+
+## Disorders and Therapy · Schizophrenia
+
+**149.** A patient hears voices no one else hears, believes he is being followed by spies, and speaks in a monotone with an expressionless face. Which classification is correct?
+
+- A. All are negative symptoms, because each one makes the patient worse off
+- B. The voices and the spy belief are positive symptoms; the monotone and blank face are negative symptoms
+- C. The voices are positive symptoms; the spy belief, the monotone, and the blank face are all negative symptoms
+- D. All are positive symptoms, because each one is a serious sign of schizophrenia
+
+**150.** Which set of brain findings is linked to schizophrenia in the guide?
+
+- A. Low dopamine, high frontal lobe activity, and shrunken ventricles
+- B. Low serotonin, a smaller amygdala, and enlarged ventricles
+- C. Dopamine overactivity, an overactive amygdala, and a smaller corpus callosum
+- D. Dopamine overactivity, low frontal lobe activity, and enlarged ventricles
+
+**151.** The lifetime odds of schizophrenia are about 1 in 270. What are the odds for someone with an affected relative?
+
+- A. About 1 in 100
+- B. Still about 1 in 270
+- C. About 1 in 10
+- D. About 1 in 2
+
+## Disorders and Therapy · Personality Disorders
+
+**152.** Personality disorders differ from disorders such as major depression mainly because they
+
+- A. begin by adolescence or early adulthood and remain stable, rather than coming in episodes
+- B. cause impairment but never cause distress to the person
+- C. are diagnosed only after about age 25, once personality has become fully formed and is no longer changing
+- D. always involve a loss of contact with reality
+
+**153.** Which disorders belong to Cluster B, the dramatic or impulsive cluster?
+
+- A. Avoidant, dependent, and obsessive-compulsive
+- B. Borderline, narcissistic, histrionic, and antisocial
+- C. Paranoid, schizoid, and schizotypal
+- D. Borderline, avoidant, paranoid, schizotypal, and antisocial
+
+**154.** A 13-year-old has repeatedly lied, stolen, and fought. Under the DSM rules in the guide, which diagnosis fits?
+
+- A. Antisocial personality disorder, because the signs of conduct disorder began before age 15
+- B. No diagnosis, because lying and stealing are common at that age
+- C. Conduct disorder, because antisocial personality disorder requires age 18 or older
+- D. Antisocial personality disorder, because he shows a lack of conscience
+
+**155.** Raine and colleagues (1990) measured 101 English schoolboys at age 15. Those with a criminal record by age 24 had shown what as teenagers?
+
+- A. A larger amygdala and more active frontal lobes than the boys without a criminal record
+- B. More anxiety and more frequent nightmares than other boys
+- C. Higher heart rate and skin conductance when threatened
+- D. Lower heart rate, skin conductance, and brain-wave arousal
+
+**156.** How does the guide distinguish antisocial personality disorder (ASPD) from psychopathy?
+
+- A. ASPD centers on antisocial behavior; psychopathy adds a cold core of low anxiety and less honesty, cooperation, and modesty
+- B. Psychopathy centers on antisocial behavior; ASPD adds high anxiety and guilt
+- C. ASPD is the cold, unemotional core; psychopathy is the impulsive, antisocial behavior
+- D. They are two names for the same diagnosis, so every person diagnosed with ASPD is also psychopathic by definition
+
+**157.** In Lykken's (1957) "mental maze," some wrong turns brought an electric shock. How did prisoners classified as primary psychopaths differ from other prisoners and college students?
+
+- A. They learned to avoid the shocked choices fastest because they were the most impulsive
+- B. They avoided the shocked choices about as well as the others did, but they reported more anxiety and sweated more afterward
+- C. They refused to take part once they learned that shocks were involved
+- D. They were slowest to learn to avoid the shocked choices and showed less anxiety and sweating
+
+## Disorders and Therapy · Therapy
+
+**158.** A therapist uses relaxation training from one approach, thought-challenging from another, and exposure from a third, choosing what fits each client. This is
+
+- A. the eclectic (integrative) approach
+- B. the biopsychosocial approach to treatment, which combines several kinds of factors
+- C. the vulnerability-stress model
+- D. biomedical therapy
+
+**159.** Foulkes and colleagues (2014) gave 505 adults a psychopathy questionnaire and the Social Reward Questionnaire. What did they call the pattern they found?
+
+- A. Low arousal: higher psychopathic traits went with less enjoyment of all social contact
+- B. Inverted social reward: higher psychopathic traits went with enjoying kindness more but hiding that enjoyment from others
+- C. Inverted social reward: higher psychopathic traits went with enjoying cruelty more and kindness less
+- D. Learned helplessness: higher psychopathic traits went with giving up on social goals
+
+**160.** Mary Cover Jones (1924) brought a caged rabbit closer to a boy named Peter while he ate food he liked, until he held the rabbit on his lap. Which technique is this?
+
+- A. Token economy
+- B. Counterconditioning
+- C. Observational learning
+- D. Aversive conditioning
+
+**161.** A therapist teaches a client to relax, then has her imagine gradually stronger fear cues, from a photo of a spider up to holding one. Which technique is this?
+
+- A. Systematic desensitization
+- B. Cognitive therapy, which questions the catastrophic thoughts behind the fear
+- C. Aversive conditioning
+- D. Token economy
+
+**162.** A man with alcohol use disorder takes Antabuse, which makes him nauseated if he drinks. Which therapy is this?
+
+- A. Systematic desensitization
+- B. Exposure therapy
+- C. Aversive conditioning
+- D. Counterconditioning
+
+**163.** At Anna State Hospital, long-term psychiatric patients earned tokens for ward jobs (Ayllon & Azrin, 1965). What happened when the tokens stopped?
+
+- A. The work continued, because it had become a habit
+- B. The work largely stopped
+- C. The patients worked harder to earn the tokens back
+- D. The patients' symptoms improved, because they had more rest
+
+**164.** Birbaumer and colleagues (2005) repeatedly followed one neutral face with painful pressure. Criminal psychopaths could say which face predicted pain. Why does this matter for therapy?
+
+- A. They showed normal sweating and amygdala activity, so their problem is only with rewards
+- B. They learned the fear faster than healthy volunteers, so exposure therapy would work quickly for them
+- C. They felt the fear but could not put it into words, so talk therapy would work better for them than behavior therapy
+- D. They knew the danger but did not feel it, and exposure and aversive conditioning depend on fear learning
+
+**165.** In Newman and Kosson's (1986) computer task, psychopathic inmates kept responding to money-losing numbers more than other inmates did. When did this happen?
+
+- A. Only when the losses were large
+- B. Only when avoiding loss was the only goal
+- C. In every condition of the task
+- D. Only when they were also chasing a reward
+
+**166.** Cognitive therapies assume that what drives our emotions?
+
+- A. Our interpretations of events, not the events themselves
+- B. Rewards and punishments that follow our behavior
+- C. The events themselves, not the way we happen to interpret them afterward
+- D. Unconscious motives from childhood
+
+**167.** Schwartz and colleagues (1996) scanned people with OCD before and after 10 weeks of facing their triggers without performing their rituals. What did patients who improved show?
+
+- A. No brain change, showing that therapy changes behavior but not the brain
+- B. Increased activity in the caudate nucleus, which strengthened the circuit that blocks compulsions
+- C. Reduced activity in the caudate nucleus, part of a circuit overactive in OCD
+- D. Enlarged ventricles that shrank back to normal size
+
+**168.** Which pairing of problem and the therapy that works best for it matches the guide?
+
+- A. Severe depression that has not responded to drugs: behavioral conditioning
+- B. Insomnia: cognitive therapy or CBT
+- C. Specific phobia: person-centered therapy
+- D. Bed-wetting: psychodynamic therapy
+
+**169.** Smith, Glass, and Miller (1980) pooled 475 outcome studies. What does their "80 percent" finding mean?
+
+- A. About 80 percent of the 475 outcome studies found that therapy works better than no treatment
+- B. About 80 percent of therapy clients recovered fully
+- C. Therapy worked for about 80 percent of the disorders studied
+- D. The average therapy client was better off than about 80 percent of untreated people
+
+**170.** According to Myers, which three benefits do psychotherapies share?
+
+- A. Hope, a new perspective, and a caring relationship called the therapeutic alliance
+- B. Exposure, relaxation, and rewards for desired behavior
+- C. Insight into unconscious motives, emotional catharsis, and unconditional positive regard
+- D. A diagnosis, a medication, and a relapse plan
+
+**171.** A review of 9 randomized studies with 946 teens found what about Scared Straight programs (Petrosino et al., 2013)?
+
+- A. They had no effect on offending either way
+- B. They raised the odds of offending 1.6 to 1.7 times compared with no program
+- C. They worked for most teens but backfired for those with callous-unemotional traits
+- D. They cut the odds of offending by about half compared with no program
+
+**172.** Which pairing of drug and how it works matches the guide?
+
+- A. Electroconvulsive therapy: repeated magnetic pulses through the skull
+- B. Antianxiety drugs: stimulate central nervous system activity
+- C. SSRIs (antidepressants): increase serotonin availability in the synapse
+- D. Lithium: blocks dopamine receptors to calm mania
+
+**173.** The first antipsychotic, chlorpromazine (Thorazine), was introduced in the 1950s. Which statement about antipsychotics is accurate?
+
+- A. They are used for severe depression that has not responded to other drugs
+- B. They increase serotonin, are highly addictive, and are used mainly for anxiety
+- C. They increase dopamine release, and their main side effect is weight loss
+- D. They block dopamine receptors, can cause tremors, and helped many patients leave psychiatric hospitals
+
+**174.** John Cade reported in 1949 that a drug calmed 10 manic patients. Which drug, and what is it used for today?
+
+- A. An antianxiety drug, for panic; it depresses the nervous system
+- B. Chlorpromazine, for severe depression; it raises serotonin in the synapse
+- C. Lithium, for bipolar disorder; it is linked to a much lower suicide risk
+- D. An SSRI, for depression and OCD; it increases serotonin
+
+**175.** Which statement about ECT and rTMS matches the guide?
+
+- A. rTMS passes an electric current through the brain of an anesthetized patient
+- B. ECT is for severe depression that has not responded to drugs; rTMS has fewer side effects but modest effects
+- C. ECT works permanently, so relapse after recovery is rare
+- D. ECT is the first treatment for mild depression; rTMS is used only for the positive symptoms of schizophrenia
+
+**176.** Among patients who recovered with ECT, what happened over the next six months (Sackeim et al., 2001)?
+
+- A. About 84 percent on placebo relapsed, compared with about 39 percent on nortriptyline and lithium
+- B. About 84 percent relapsed whether they took medication or not
+- C. Almost none relapsed, whether they took medication or not
+- D. About 39 percent on placebo relapsed, compared with about 84 percent on nortriptyline and lithium
+
+## Disorders and Therapy · Can Psychopathy Be Treated?
+
+**177.** Hawes and Dadds (2005) studied boys aged 4 to 8 with conduct problems whose parents learned to use praise, rewards, and time-out. How did boys high in callous-unemotional traits respond?
+
+- A. They responded to both as well as other boys did
+- B. They responded less to time-out but did respond to rewards
+- C. They responded to neither time-out nor rewards
+- D. They responded to time-out but not to rewards, because praise meant little to them
+
+**178.** In Caldwell and colleagues' (2006) study, 56 young male offenders high in psychopathy went to the Mendota Juvenile Treatment Center for intensive treatment. What was found over two years after release?
+
+- A. Youths in usual treatment were more than twice as likely to reoffend violently; general reoffending did not differ
+- B. Mendota youths reoffended more, showing that treatment makes psychopaths worse
+- C. Mendota youths had lower general reoffending over the two years, but violent reoffending did not differ between groups
+- D. Neither violent nor general reoffending differed between the groups
+
+**179.** What does the evidence say about treating psychopathy in adults (Harris & Rice, 2006; D'Silva et al., 2004)?
+
+- A. Treatment clearly reduces offending, as it does in children and adolescents
+- B. Treatment clearly makes adult psychopaths worse, because therapy teaches them how to manipulate others more skillfully
+- C. There is no clear evidence that treatment reduces offending, and evidence that it makes psychopaths worse is also weak
+- D. Adults respond best, because the callous core softens with age
+
 ## Answer Key
 
 **1. D.** Glaucon argues that people are just only out of necessity, for fear of being caught. Socrates holds the opposite view. Sprouts of goodness and crooked wood are Mencius and Xunzi from the Social unit.
@@ -1121,3 +1550,121 @@
 **119. C.** Contact alone (meals, movies) only gave more chances to fight. Historian Gina Perry (2018) found that Sherif's 1953 attempt failed and that staff actively shaped events at Robbers Cave.
 
 **120. D.** Contact usually reduced prejudice. Other paths include mediators and GRIT (Osgood): one side announces and carries out a small peaceful step and invites the other to return it.
+
+**121. A.** A psychological disorder is a syndrome marked by a clinically significant disturbance in thinking, emotion regulation, or behavior; the test is interference with life.
+
+**122. B.** The DSM refers to distress or impairment in social, work, or other important activities (American Psychiatric Association, 2022). His behavior impairs his life and others', so distress is not required.
+
+**123. C.** Definitions of disorder change. Because same-sex attraction does not by itself cause distress or impairment, it did not fit the definition.
+
+**124. D.** The medical model treats a disorder as an illness that can be diagnosed and cured. Syphilis was found to cause general paresis, and the bacterium was found in patients' brains in 1913. The dopamine and drug findings came much later.
+
+**125. B.** The vulnerability-stress model says a disorder appears when an individual disposition meets an environmental stressor. Identical genes produced the same disorder, and different experiences, including harsher treatment of some sisters by their parents, went along with different outcomes.
+
+**126. A.** Epigenetics, how experience switches genes on or off, shows a disposition (genes) and the environment working together, which is the core of the vulnerability-stress model.
+
+**127. C.** The biopsychosocial approach holds that biological, psychological, and social factors work together to produce a disorder.
+
+**128. D.** Categorical means a person either meets the criteria or does not. Dimensional approaches work like a dimmer switch. The DSM adds some degree (mild, moderate, severe) only after a diagnosis is made.
+
+**129. A.** Lifetime prevalence was about 46 percent. Half of all cases had begun by about age 14 and three-quarters by about age 24.
+
+**130. D.** Median onsets: antisocial personality disorder 8, specific phobia 10, schizophrenia, bipolar disorder, and OCD about 20, major depressive disorder 25. The median age of onset is the age by which half of all cases have begun.
+
+**131. C.** More than 1 in 4 had been victims of violent crime in the past year, over 11 times the general rate; they were 15 times more likely to be assaulted and 23 times more likely to be raped. People with disorders are more likely to be victims than attackers.
+
+**132. B.** Patients who did not abuse alcohol or drugs were no more violent than their neighbors. Better predictors of violence are alcohol or drug use, previous violence, access to a gun, brain injury, and being a young male.
+
+**133. C.** A small group (about 2 percent) accounted for nearly 1 in 5 violent incidents. Severe mental illness predicts being a victim of violence; psychopathic traits predict committing it. The Glauconian tyrant is not mentally ill, but he is dangerous.
+
+**134. D.** More than 90 percent were still alive years later or had died of other causes. A suicidal crisis is often temporary, and most people stopped on the bridge did not find another way.
+
+**135. A.** About 3 in 10 people who think about suicide attempt it, and fewer than 1 in 20 die by suicide. About 46,000 Americans and 703,000 people worldwide die each year. Feeling disconnected or like a burden raises risk, as do depression, anxiety, and a gun in the home.
+
+**136. B.** Nonsuicidal self-injury (NSSI) means deliberately hurting oneself without intending to die. It is usually not a suicide attempt; it brings brief relief from intense distress, and that relief reinforces it.
+
+**137. B.** Generalized anxiety disorder is continual tension and uncontrollable worry for 6 months or more. Panic disorder involves sudden episodes of intense dread followed by fear of the next attack.
+
+**138. D.** Panic disorder is sudden episodes of intense dread followed by fear of the next attack, often with avoidance of the place it happened. A specific phobia is a persistent fear of an object or situation itself.
+
+**139. A.** Specific phobia is persistent, irrational fear and avoidance of an object or situation. Checking the stove is OCD, dreading a presentation is social anxiety disorder, and shifting worries are generalized anxiety disorder.
+
+**140. C.** PTSD involves intrusive memories, nightmares, and hypervigilance for 4 weeks or more after trauma, and it develops in 5 to 10 percent of trauma survivors (example: a veteran startling at every loud noise).
+
+**141. D.** Pairing the rat with a frightening noise is classical conditioning, and the fear generalized to similar furry objects. Observational learning and reinforcement of avoidance are other routes to fear.
+
+**142. B.** The lab-raised monkeys acquired the fear just by watching others' reactions.
+
+**143. C.** Biological preparedness makes ancestral threats, such as snakes and heights, easy to fear and hard to unlearn. Hypervigilance, constantly scanning for threats, keeps fear active once it exists.
+
+**144. A.** Major depressive disorder requires at least 5 of 9 symptoms for 2 weeks or more, one of which must be depressed mood or loss of interest or pleasure. About 5 percent of people have an episode in a given year, with higher rates among teens.
+
+**145. B.** Bipolar disorder alternates between depression and mania, an overexcited state with little need for sleep and dangerously poor judgment. Mania is not simply feeling happy; it brings reckless decisions.
+
+**146. A.** Heritability is the share of differences among people explained by genetic differences. It comes from comparing identical twins (all genes shared) with fraternal twins (about half); it says nothing about one person's illness.
+
+**147. C.** Students who tended to ruminate were more depressed afterward. Because the habit was measured first, it predicted later depression rather than being produced by it.
+
+**148. D.** Learned helplessness: after repeated uncontrollable events, people (and animals) may stop trying, a pattern linked to depression.
+
+**149. B.** Positive symptoms are added behaviors: hallucinations (voices), delusions (false beliefs such as persecution), disorganized speech. Negative symptoms are missing behaviors: flat affect, withdrawal, lack of motivation. Positive and negative work like plus and minus, not good and bad.
+
+**150. D.** Schizophrenia is linked to excess dopamine receptors and dopamine overactivity (which may produce hallucinations and paranoia), low frontal lobe activity, and enlarged ventricles, the fluid-filled spaces in the brain.
+
+**151. C.** Risk rises from about 1 in 270 to about 1 in 10 with an affected relative.
+
+**152. A.** Personality disorders are lasting, inflexible patterns of thinking and behaving that cause distress or impairment. Unlike episodic disorders, they begin early and remain stable.
+
+**153. B.** Cluster A (odd or eccentric): paranoid, schizoid, schizotypal. Cluster B (dramatic or impulsive): borderline, narcissistic, histrionic, antisocial. Cluster C (anxious or fearful): avoidant, dependent, obsessive-compulsive.
+
+**154. C.** ASPD is diagnosed only at age 18 or older, and only if signs of conduct disorder (lying, stealing, fighting) appeared before age 15. A 13-year-old would be diagnosed with conduct disorder instead.
+
+**155. D.** Low arousal in response to threat came before the criminal record. People with antisocial tendencies also tend to have a smaller amygdala (threat detection) and less active frontal lobes (impulse control).
+
+**156. A.** Many people with ASPD are not psychopathic. Decuyper and colleagues (2009) found the cold-core pattern in a meta-analysis of 26 samples measuring both psychopathy and the Big Five.
+
+**157. D.** Primary psychopaths were slowest to learn to avoid shock, reported less anxiety, and sweated less (skin conductance) to a tone paired with shock. The Glauconian tyrant corresponds to primary psychopathy.
+
+**158. A.** The eclectic (integrative) approach blends techniques from several therapies to fit each client. Biomedical therapy uses medications or procedures acting directly on the brain.
+
+**159. C.** The link with enjoying cruelty was very strong (r = .70) and with enjoying kindness negative (r = −.45). The study is correlational. Because psychotherapy helps people overcome difficulties they want relief from, it fits the tyrant poorly.
+
+**160. B.** Counterconditioning pairs a trigger with a new response that is incompatible with fear, here eating food he liked. Aversive conditioning pairs an unwanted behavior with something unpleasant.
+
+**161. A.** Systematic desensitization pairs a relaxed state with gradually stronger fear cues. Exposure therapy, by contrast, has people face feared objects or situations in imagination, real life, or virtual reality until anxiety fades.
+
+**162. C.** Aversive conditioning pairs an unwanted behavior (drinking) with an unpleasant sensation (nausea).
+
+**163. B.** A token economy rewards desired behaviors with tokens exchanged for privileges or treats. When the reward stopped, the behavior largely stopped.
+
+**164. D.** Healthy volunteers sweated more and showed amygdala activity to the pain face; psychopaths showed neither. Therapies built on fear learning have little to work with.
+
+**165. D.** When avoiding loss was the only goal, they did as well as everyone else. Their trouble learning from punishment appeared while they were chasing a reward.
+
+**166. A.** An unanswered text brings calm if you think "she is busy" and despair if you think "nobody likes me." Aaron Beck's cognitive therapy uses gentle questioning to reveal catastrophic thinking.
+
+**167. C.** This cognitive-behavioral treatment changed thinking and behavior together, and changing behavior changed the brain.
+
+**168. B.** Cognitive therapy and CBT: depression, anxiety, panic, PTSD, insomnia. Behavioral conditioning: specific phobias, compulsions, bed-wetting. Psychodynamic: depression and anxiety. Person-centered: mild to moderate depression. ECT is for severe depression that has not responded to drugs.
+
+**169. D.** It compares the average treated person with untreated people; it does not mean 80 percent of clients improve. Pooling many studies this way is a meta-analysis. People in therapy also improve faster and relapse less. Testimonials cannot settle whether a therapy works, because people who improve on their own may credit the treatment.
+
+**170. A.** Myers identifies hope, a new perspective, and the therapeutic alliance as benefits that different psychotherapies have in common.
+
+**171. B.** Outcome research showed this famous program, with inmates frightening visiting teens, did harm. It relies on fear of punishment, and callous-unemotional children respond less to punishment (Hawes & Dadds, 2005).
+
+**172. C.** Antipsychotics block dopamine receptors; antianxiety drugs depress central nervous system activity and can be addictive; lithium levels the highs and lows of bipolar disorder.
+
+**173. D.** Antipsychotics treat schizophrenia by blocking dopamine receptors. Chlorpromazine came to France in 1952 and to the U.S. as Thorazine in 1954.
+
+**174. C.** Lithium levels the highs and lows of bipolar disorder and is linked to a much lower suicide risk.
+
+**175. B.** ECT passes a brief electric current through the brain of an anesthetized patient. rTMS uses repeated magnetic pulses through the skull for some symptoms of depression and schizophrenia.
+
+**176. A.** ECT often brings relief, but relapse is common without continued treatment. Drug effects like this are tested double-blind: neither patients nor researchers know who gets the drug and who gets the placebo.
+
+**177. B.** Punishment had little grip on them; praise and incentives did. Callous-unemotional traits mean little guilt or empathy.
+
+**178. A.** Caution: youths were not randomly assigned, although the researchers controlled for differences between the groups.
+
+**179. C.** The positive findings so far come from rewards in childhood and intensive treatment in adolescence. For adults, the evidence is weak in both directions.
