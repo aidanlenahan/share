@@ -446,7 +446,7 @@ function renderDone(){
     + `<button class="btn${sort && learnIds.length ? '' : ' primary'}" id="d-restart">${icon('reset')}Restart flashcards</button>`
     + (s.history.length ? `<button class="btn" id="d-undo">${icon('undo')}Undo last card</button>` : '')
     + (S.settings.filter !== 'star' && countOf('star') ? `<button class="btn" id="d-star">${icon('star')}Study ${countOf('star')} starred card${countOf('star') === 1 ? '' : 's'}</button>` : '')
-    + `<a class="btn" href="${DECK.back}">Back to practice exam</a>`;
+    + `<a class="btn" href="${DECK.back}">Back to ${DECK.backLabel || 'practice exam'}</a>`;
   if($('d-learn')) $('d-learn').onclick = () => restart(learnIds);
   $('d-restart').onclick = () => restart();
   if($('d-undo')) $('d-undo').onclick = undo;
@@ -609,7 +609,7 @@ $('theme').onclick = () => { const t = isDark() ? 'light' : 'dark'; applyTheme(t
 document.title = `${DECK.title} flashcards · MYA Study`;
 $('title').textContent = DECK.title;
 $('subtitle').textContent = `${DECK.setName} flashcards · ${DECK.cards.length} cards`;
-$('back').href = DECK.back; $('backname').textContent = DECK.setName;
+$('back').href = DECK.back; $('backname').textContent = DECK.backName || DECK.setName;
 const resumed = validSession(S.session);
 if(resumed && resumed.status === 'active' && (resumed.pos > 0 || Object.keys(resumed.round).length)){
   $('resumedtxt').textContent = `Picked up where you left off: card ${resumed.pos + 1} of ${resumed.queue.length}.`;
