@@ -12,3 +12,6 @@ tmp-import/*
 *.pptx
 *.key
 
+
+# Python bytecode cache
+__pycache__/
