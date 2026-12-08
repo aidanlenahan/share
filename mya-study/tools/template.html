@@ -90,7 +90,10 @@ html.pk-lock{overflow:hidden}
 .pk[hidden]{display:none}
 .pk.on{opacity:1;transform:none}
 .pk-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;width:100%;max-width:1100px;margin:0 auto;padding:28px 24px 10px;flex:none}
-.pk-top h2{margin:0;font-size:clamp(28px,5vw,40px);font-weight:600;letter-spacing:-.01em}
+.pk-views{display:flex;align-items:baseline;gap:6px 20px;margin:0;min-width:0}
+.pk-views button{border:0;background:none;padding:0;margin:0;font-family:Newsreader,Georgia,serif;font-size:clamp(24px,5vw,40px);font-weight:600;letter-spacing:-.01em;line-height:1.15;color:var(--line-strong);cursor:pointer;white-space:nowrap;transition:color .2s var(--ease)}
+.pk-views button:hover{color:var(--muted)}
+.pk-views button[aria-selected="true"]{color:var(--text);cursor:default}
 .pk-search{display:flex;align-items:center;gap:10px;margin-left:auto;flex:0 1 340px;min-width:0;border:1px solid var(--line);border-radius:11px;background:var(--surface);padding:9px 12px;color:var(--muted)}
 .pk-search:focus-within{color:var(--text);border-color:var(--gc)}
 .pk-search input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:16px;color:var(--text);outline:none}
@@ -102,6 +105,7 @@ html.pk-lock{overflow:hidden}
 .pk-h span{font-weight:500;letter-spacing:0;color:var(--line-strong)}
 .pk-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:12px}
 .pk-item{position:relative;display:flex;flex-direction:column;gap:4px;min-height:158px;padding:18px 16px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow);color:var(--text);font:inherit;text-align:left;cursor:pointer;overflow:hidden;transition:transform .2s var(--ease),border-color .2s}
+a.pk-item{text-decoration:none}
 .pk-item::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--gc)}
 .pk-item .nm{font-family:Newsreader,Georgia,serif;font-size:21px;font-weight:600;line-height:1.2}
 .pk-item .sub{font-size:13.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -256,7 +260,7 @@ code{background:var(--sunken);padding:1px 5px;border-radius:5px;font-size:.92em}
   .pk-trigger{flex:1}
   .pk-trigger .s,.pk-trigger .sl{display:none}
   .pk-top{padding:18px 16px 6px}
-  .pk-top h2{flex:1}
+  .pk-views{flex:1}
   .pk-search{flex-basis:100%;margin-left:0;order:3}
   .pk-sort{order:4}
   .pk-in{padding:0 16px 60px}
@@ -329,11 +333,13 @@ code{background:var(--sunken);padding:1px 5px;border-radius:5px;font-size:.92em}
   </div>
 </header>
 <main class="wrap" id="main"></main>
-<div class="pk" id="pk" role="dialog" aria-modal="true" aria-label="Choose a study set" hidden>
+<div class="pk" id="pk" role="dialog" aria-modal="true" aria-label="Choose a study set or flashcards" hidden>
   <div class="pk-top">
-    <h2 class="serif">Study sets</h2>
+    <div class="pk-views" id="pkview" role="tablist" aria-label="Browse">
+      <button role="tab" data-view="sets">Study sets</button><button role="tab" data-view="cards">Flashcards</button>
+    </div>
     <label class="pk-search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="pkq" placeholder="Search sets, topics, subjects" autocomplete="off" spellcheck="false" aria-label="Search study sets"></label>
-    <div class="seg pk-sort" id="pksort" role="group" aria-label="Sort sets within each subject">
+    <div class="seg pk-sort" id="pksort" role="group" aria-label="Sort within each subject">
       <button data-sort="course">Course order</button><button data-sort="new">Newest</button><button data-sort="old">Oldest</button>
     </div>
     <button class="iconbtn" id="pkx" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
@@ -408,11 +414,34 @@ function pkItem(g){
 }
 // Sort within each subject: course order (as registered), or by the date the set was first committed.
 const fmtDate = d => d ? new Date(d + 'T00:00:00').toLocaleDateString(undefined, {month:'short', day:'numeric', year:'numeric'}) : '';
-const pkSorted = list => {
+const pkSorted = (list, base = ALL) => {
   const o = state.pkSort || 'course';
   if(o === 'course') return list;
-  return [...list].sort((a, b) => (o === 'new' ? -1 : 1) * (a.date || '').localeCompare(b.date || '') || ALL.indexOf(a) - ALL.indexOf(b));
+  return [...list].sort((a, b) => (o === 'new' ? -1 : 1) * (a.date || '').localeCompare(b.date || '') || base.indexOf(a) - base.indexOf(b));
 };
+// Flashcards view: every built-in deck (cards/<id>.html). Progress is read from the deck page's own storage.
+const DECKS = PAYLOAD.decks || [];
+let pkView = 'sets';
+const pkViewBox = document.getElementById('pkview');
+function deckItem(d){
+  const m = (store.get('mya-fc:' + d.id, {}).marks) || {};
+  let know = 0, learn = 0; Object.values(m).forEach(v => v === 'know' ? know++ : v === 'learn' && learn++);
+  know = Math.min(know, d.count); learn = Math.min(learn, d.count - know);
+  const prog = !(know + learn) ? 'Not started' : `${know} known · ${learn} still learning`;
+  return `<a class="pk-item" href="${esc(d.href)}" style="--gc:var(--g${d.n});--gc-soft:var(--g${d.n}-soft)"
+      data-q="${esc((d.name + ' ' + d.sub + ' ' + (SUBJ_NAME[d.subject] || '') + ' flashcards').toLowerCase())}">
+    <span class="nm">${esc(d.name)}</span><span class="sub">${esc(d.sub)}</span>
+    <span class="ct"><span>${d.count} cards</span><span class="dt" title="Added ${d.date}">${fmtDate(d.date)}</span></span>
+    <span class="pk-bar"><i class="g" style="width:${know / d.count * 100}%"></i><i class="b" style="width:${learn / d.count * 100}%"></i></span>
+    <span class="pct">${prog}</span></a>`;
+}
+function setView(v){
+  if(v === pkView && pkBody.childElementCount) return;
+  pkView = v; pkq.value = '';
+  if(pkIsOpen()) history.replaceState(null, '', v === 'cards' ? '#cards' : location.pathname + location.search);
+  pkBuild(); pkSetAct(null); pkBody.parentElement.scrollTop = 0; setTitle();
+}
+pkViewBox.onclick = e => { const b = e.target.closest('[data-view]'); if(b) setView(b.dataset.view); };
 const pkSortBox = document.getElementById('pksort');
 function paintSort(){ pkSortBox.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.sort === (state.pkSort || 'course'))); }
 pkSortBox.onclick = e => {
@@ -422,6 +451,19 @@ pkSortBox.onclick = e => {
 };
 function pkBuild(){
   paintSort();
+  pkViewBox.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.view === pkView));
+  pk.setAttribute('aria-label', pkView === 'cards' ? 'Choose flashcards' : 'Choose a study set');
+  pkq.placeholder = pkView === 'cards' ? 'Search flashcards' : 'Search sets, topics, subjects';
+  pkq.setAttribute('aria-label', pkView === 'cards' ? 'Search flashcards' : 'Search study sets');
+  if(pkView === 'cards'){
+    let h = '';
+    PAYLOAD.subjects.forEach(x => {
+      const ds = pkSorted(DECKS.filter(d => d.subject === x.id), DECKS);
+      if(ds.length) h += `<section class="pk-grp"><h3 class="pk-h">${x.name}<span>${ds.length}</span></h3><div class="pk-list">${ds.map(deckItem).join('')}</div></section>`;
+    });
+    pkBody.innerHTML = h + `<p class="pk-empty"${DECKS.length ? ' hidden' : ''}>${DECKS.length ? 'No flashcards match.' : 'No flashcards yet.'}</p>`;
+    return;
+  }
   const going = pkSorted(ALL.filter(g => { const s = setProgress(g); return s.done > 0 && s.done < g.count; }));
   let h = going.length ? `<section class="pk-grp pk-cont"><h3 class="pk-h">Continue</h3><div class="pk-list">${going.map(pkItem).join('')}</div></section>` : '';
   PAYLOAD.subjects.forEach(x => {
@@ -449,11 +491,12 @@ let pkReturn = null;
 // Links: every set has a permanent numeric id; #set=ID opens it. No #set= in the address = the launcher (home page).
 const setHash = g => '#set=' + g.id;
 const fromHash = () => { const m = location.hash.match(/^#set=(\d+)$/); return m ? ALL.find(g => g.id === +m[1]) || null : null; };
-const setTitle = () => { document.title = pk.classList.contains('on') || (!pk.hidden && pkPending) ? 'Study sets · MYA Study' : `${DATA[state.tab].name} · MYA Study`; };
+const setTitle = () => { document.title = pk.classList.contains('on') || (!pk.hidden && pkPending) ? `${pkView === 'cards' ? 'Flashcards' : 'Study sets'} · MYA Study` : `${DATA[state.tab].name} · MYA Study`; };
 let pkPending = false; // launcher is opening (class 'on' is added on the next frame)
 let pkPushed = false; // true when opening the launcher added a history entry (so closing it = Back)
-function openPicker(fromRoute){
+function openPicker(fromRoute, view){
   if(pkIsOpen()) return;
+  pkView = view === 'cards' ? 'cards' : 'sets';
   if(fromRoute !== true && location.hash){ history.pushState(null, '', location.pathname + location.search); pkPushed = true; }
   pkReturn = document.activeElement;
   pkBuild(); pkq.value = ''; pk.hidden = false;
@@ -494,16 +537,19 @@ function goToSet(slug, fromRoute){
   save(); fresh = null; render(); setTitle();
   scrollTo(0, state.scroll[g.slug] || 0);
 }
-// Back/Forward and pasted links: a #set=ID shows that set; anything else shows the launcher.
+// Back/Forward and pasted links: a #set=ID shows that set; #cards shows the launcher's Flashcards view;
+// anything else shows the launcher's Study sets view.
 function route(){
   const g = fromHash();
-  if(g) goToSet(g.slug, true);
-  else { if(location.hash) history.replaceState(null, '', location.pathname + location.search); openPicker(true); }
+  if(g) return goToSet(g.slug, true);
+  const v = location.hash === '#cards' ? 'cards' : 'sets';
+  if(location.hash && v !== 'cards') history.replaceState(null, '', location.pathname + location.search);
+  if(pkIsOpen()) setView(v); else openPicker(true, v);
 }
 addEventListener('popstate', route);
 picker.onclick = openPicker;
 document.getElementById('pkx').onclick = closePicker;
-pkBody.onclick = e => { const b = e.target.closest('.pk-item'); if(b) goToSet(b.dataset.slug); };
+pkBody.onclick = e => { const b = e.target.closest('.pk-item'); if(b && b.dataset.slug) goToSet(b.dataset.slug); };
 // Capture phase, so A–E / F / N / Escape never reach the quiz or the filters while the launcher is open.
 addEventListener('keydown', e => {
   const k = e.key, typing = /input|textarea|select/i.test(e.target.tagName);
@@ -520,9 +566,9 @@ addEventListener('keydown', e => {
     i = (k === 'ArrowDown' || k === 'ArrowRight') ? Math.min(v.length - 1, i + 1) : Math.max(0, i - 1);
     pkSetAct(v[i]);
   }
-  else if(k === 'Enter' && pkAct && e.target === pkq){ e.preventDefault(); goToSet(pkAct.dataset.slug); }
+  else if(k === 'Enter' && pkAct && e.target === pkq){ e.preventDefault(); pkAct.dataset.slug ? goToSet(pkAct.dataset.slug) : pkAct.click(); }
   else if(k === 'Tab'){ // keep focus inside the dialog
-    const f = [pkq, ...pkSortBox.querySelectorAll('button'), document.getElementById('pkx'), ...pkVisible()];
+    const f = [...pkViewBox.querySelectorAll('button'), pkq, ...pkSortBox.querySelectorAll('button'), document.getElementById('pkx'), ...pkVisible()];
     const i = f.indexOf(document.activeElement);
     if(e.shiftKey ? i <= 0 : i === f.length - 1){ e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
   }
