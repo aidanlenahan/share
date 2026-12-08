@@ -1,0 +1,939 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help and wiki · MYA Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:oklch(97.6% 0.006 85); --surface:oklch(99.4% 0.003 85); --sunken:oklch(94.6% 0.008 85);
+  --text:oklch(23% 0.012 260); --muted:oklch(48% 0.014 260); --line:oklch(89% 0.009 85); --line-strong:oklch(80% 0.012 85);
+  --good:oklch(50% 0.12 155); --good-soft:oklch(95% 0.035 155);
+  --bad:oklch(52% 0.16 25); --bad-soft:oklch(95.5% 0.03 25);
+  --g1:oklch(48% 0.11 250); --g1-soft:oklch(94.5% 0.025 250);
+  --g2:oklch(48% 0.12 305); --g2-soft:oklch(94.5% 0.03 305);
+  --g3:oklch(52% 0.12 55);  --g3-soft:oklch(95% 0.03 55);
+  --g4:oklch(50% 0.09 190); --g4-soft:oklch(95% 0.025 190);
+  --g5:oklch(52% 0.13 0);   --g5-soft:oklch(95.5% 0.025 0);
+  --g6:oklch(50% 0.11 145); --g6-soft:oklch(95% 0.03 145);
+  --on-accent:oklch(99% 0.003 85);
+  --shadow:0 1px 2px oklch(30% 0.02 260 / .06), 0 4px 14px oklch(30% 0.02 260 / .05);
+  --ease:cubic-bezier(.16,1,.3,1);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:oklch(18.5% 0.01 260); --surface:oklch(22% 0.011 260); --sunken:oklch(16% 0.01 260);
+    --text:oklch(93% 0.006 85); --muted:oklch(70% 0.012 260); --line:oklch(29% 0.012 260); --line-strong:oklch(38% 0.014 260);
+    --good:oklch(76% 0.13 155); --good-soft:oklch(29% 0.05 155);
+    --bad:oklch(74% 0.13 25); --bad-soft:oklch(30% 0.06 25);
+    --g1:oklch(76% 0.1 250); --g1-soft:oklch(29% 0.045 250);
+    --g2:oklch(76% 0.1 305); --g2-soft:oklch(29% 0.05 305);
+    --g3:oklch(79% 0.11 60);  --g3-soft:oklch(30% 0.045 60);
+  --g4:oklch(78% 0.09 190); --g4-soft:oklch(29% 0.04 190);
+  --g5:oklch(77% 0.11 0);   --g5-soft:oklch(30% 0.045 0);
+  --g6:oklch(78% 0.12 145); --g6-soft:oklch(29% 0.045 145);
+    --on-accent:oklch(18% 0.01 260);
+    --shadow:0 1px 2px oklch(0% 0 0 / .3), 0 6px 18px oklch(0% 0 0 / .25);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:oklch(18.5% 0.01 260); --surface:oklch(22% 0.011 260); --sunken:oklch(16% 0.01 260);
+  --text:oklch(93% 0.006 85); --muted:oklch(70% 0.012 260); --line:oklch(29% 0.012 260); --line-strong:oklch(38% 0.014 260);
+  --good:oklch(76% 0.13 155); --good-soft:oklch(29% 0.05 155);
+  --bad:oklch(74% 0.13 25); --bad-soft:oklch(30% 0.06 25);
+  --g1:oklch(76% 0.1 250); --g1-soft:oklch(29% 0.045 250);
+  --g2:oklch(76% 0.1 305); --g2-soft:oklch(29% 0.05 305);
+  --g3:oklch(79% 0.11 60);  --g3-soft:oklch(30% 0.045 60);
+  --g4:oklch(78% 0.09 190); --g4-soft:oklch(29% 0.04 190);
+  --g5:oklch(77% 0.11 0);   --g5-soft:oklch(30% 0.045 0);
+  --g6:oklch(78% 0.12 145); --g6-soft:oklch(29% 0.045 145);
+  --on-accent:oklch(18% 0.01 260);
+  --shadow:0 1px 2px oklch(0% 0 0 / .3), 0 6px 18px oklch(0% 0 0 / .25);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+:root{--gc:var(--g1);--gc-soft:var(--g1-soft)}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Instrument Sans",ui-sans-serif,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--gc);outline-offset:2px;border-radius:8px}
+.serif{font-family:Newsreader,Georgia,serif}
+svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+a{color:var(--gc)}
+kbd{font:600 12.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:5px;padding:2px 5px;background:var(--surface);color:var(--text);white-space:nowrap}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:6;background:color-mix(in oklch,var(--bg) 92%,transparent);backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:12px;padding:10px 0 8px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);text-decoration:none;font-weight:600;font-size:15px;padding:6px 10px 6px 6px;border-radius:10px;border:1px solid var(--line);background:var(--surface)}
+.back:hover{color:var(--text);border-color:var(--line-strong)}
+.brand{font-size:19px;font-weight:600;margin:0}
+.brand span{color:var(--muted);font-weight:500}
+.iconbtn{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;font:inherit}
+.iconbtn:hover{color:var(--text);border-color:var(--line-strong)}
+#theme{margin-left:auto}
+
+.hero{padding:30px 0 6px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.08;letter-spacing:-.02em;margin:0 0 6px;font-weight:600}
+.sub{margin:0;color:var(--muted)}
+.searchbox{position:relative;margin:20px 0 8px;max-width:720px}
+.searchbox svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+#q{width:100%;font:inherit;font-size:17px;padding:13px 44px 13px 44px;border-radius:12px;border:1px solid var(--line-strong);background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+#q:focus{outline:2px solid var(--gc);outline-offset:1px}
+#qclear{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--muted);cursor:pointer;width:34px;height:34px;border-radius:8px;display:grid;place-items:center}
+#qclear:hover{color:var(--text);background:var(--sunken)}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.quick span{color:var(--muted);font-size:14px;align-self:center}
+.qchip{border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:14px;padding:5px 11px;border-radius:999px;cursor:pointer}
+.qchip:hover{border-color:var(--gc);background:var(--gc-soft)}
+
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;padding:22px 0 120px}
+nav.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 92px);overflow:auto;padding-right:6px;font-size:14.5px}
+.toc h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px;font-weight:700}
+.toc h2:first-child{margin-top:0}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc a{display:block;color:var(--muted);text-decoration:none;padding:3px 10px;border-radius:7px;border-left:2px solid transparent;line-height:1.35;margin:1px 0}
+.toc a:hover{color:var(--text);background:var(--sunken)}
+.toc a.on{color:var(--text);border-left-color:var(--gc);background:var(--gc-soft);font-weight:600}
+details.tocm{display:none}
+
+.cat{margin:0 0 34px}
+.cat>h2{font-size:28px;margin:6px 0 4px;letter-spacing:-.01em}
+.cat>p{color:var(--muted);margin:0 0 14px}
+article.a{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 22px 14px;margin:0 0 14px;box-shadow:var(--shadow)}
+article.a.hit{animation:hit 1.6s var(--ease)}
+@keyframes hit{0%{border-color:var(--gc);box-shadow:0 0 0 4px var(--gc-soft)}100%{}}
+.a h3{font-size:22px;margin:0 0 6px;line-height:1.25;display:flex;gap:10px;align-items:baseline}
+.a h3 a.perma{font:600 14px "Instrument Sans",sans-serif;color:var(--muted);text-decoration:none;opacity:0;transition:opacity .15s}
+.a:hover h3 a.perma,.a h3 a.perma:focus{opacity:1}
+.a p{margin:8px 0}
+.a ul,.a ol{margin:8px 0;padding-left:22px}
+.a li{margin:3px 0}
+.a table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+.a th,.a td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.a th{background:var(--sunken);font-weight:600}
+.a .note{border-left:3px solid var(--gc);background:var(--gc-soft);padding:8px 12px;border-radius:0 8px 8px 0;margin:10px 0}
+.a .warn{border-left:3px solid var(--bad);background:var(--bad-soft);padding:8px 12px;border-radius:0 8px 8px 0;margin:10px 0}
+.a .ui{font-weight:600;white-space:nowrap}
+.a td .ui,.a th .ui{white-space:normal}
+.meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px;font-size:13.5px;color:var(--muted)}
+.meta .tag{background:var(--sunken);border-radius:999px;padding:1px 9px}
+details.kw{margin-top:8px;font-size:13.5px;color:var(--muted)}
+details.kw summary{cursor:pointer;width:max-content}
+details.kw p{margin:6px 0 0;line-height:1.7}
+.rel{margin-top:6px;font-size:14px}
+.rel a{margin-right:10px}
+
+#results h2{font-size:24px;margin:0 0 12px}
+.res{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 10px}
+.res:hover,.res:focus{border-color:var(--gc)}
+.res b.t{font-family:Newsreader,Georgia,serif;font-size:19px;display:block}
+.res .c{font-size:13px;color:var(--muted)}
+.res p{margin:4px 0 0;color:var(--muted);font-size:14.5px}
+mark{background:color-mix(in oklch,var(--g3) 28%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.nores{color:var(--muted)}
+
+/* Helper chat */
+#botbtn{position:fixed;right:20px;bottom:20px;z-index:9;display:flex;align-items:center;gap:8px;border:0;background:var(--gc);color:var(--on-accent);font:inherit;font-weight:600;padding:12px 18px;border-radius:999px;cursor:pointer;box-shadow:0 6px 22px oklch(30% 0.05 260 / .3)}
+#botbtn:hover{filter:brightness(1.06)}
+#bot{position:fixed;right:20px;bottom:20px;z-index:10;width:min(410px,calc(100vw - 24px));height:min(640px,calc(100vh - 40px));background:var(--surface);border:1px solid var(--line-strong);border-radius:18px;box-shadow:0 18px 60px oklch(20% 0.03 260 / .35);display:flex;flex-direction:column;overflow:hidden;animation:pop .25s var(--ease) both}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}}
+.bhead{display:flex;align-items:center;gap:6px;padding:10px 10px 10px 16px;border-bottom:1px solid var(--line)}
+.bhead b{font-size:15.5px}
+.bhead small{display:block;color:var(--muted);font-weight:400;font-size:12.5px;line-height:1.2}
+.bhead .sp{flex:1}
+.bhead .iconbtn{width:34px;height:34px}
+#log{flex:1;overflow:auto;padding:14px 14px 6px;display:flex;flex-direction:column;gap:8px;scroll-behavior:smooth}
+.msg{max-width:88%;padding:9px 13px;border-radius:14px;line-height:1.5;font-size:15px;animation:pop .2s var(--ease) both}
+.msg p{margin:0 0 6px}.msg p:last-child{margin:0}
+.msg ul,.msg ol{margin:4px 0;padding-left:20px}
+.msg.bot{background:var(--sunken);border-bottom-left-radius:4px;align-self:flex-start}
+.msg.me{background:var(--gc);color:var(--on-accent);border-bottom-right-radius:4px;align-self:flex-end}
+.msg .read{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-weight:600;font-size:14px}
+.typing{align-self:flex-start;background:var(--sunken);border-radius:14px;padding:12px 14px;display:flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{50%{opacity:.25}}
+.choices{display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px 10px;border-top:1px solid var(--line);max-height:42%;overflow:auto}
+.choice{border:1px solid var(--gc);background:var(--surface);color:var(--gc);font:inherit;font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;cursor:pointer;text-align:left}
+.choice:hover{background:var(--gc-soft)}
+.choice.alt{border-color:var(--line-strong);color:var(--muted);font-weight:500}
+form.ask{display:flex;gap:6px;padding:0 10px 10px}
+form.ask input{flex:1;min-width:0;font:inherit;font-size:15px;padding:9px 12px;border-radius:10px;border:1px solid var(--line-strong);background:var(--bg);color:var(--text)}
+form.ask button{border:0;border-radius:10px;background:var(--gc);color:var(--on-accent);font:inherit;font-weight:600;padding:0 14px;cursor:pointer}
+
+@media (max-width:860px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:0;padding-top:12px}
+  nav.toc{display:none}
+  details.tocm{display:block;margin:0 0 18px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+  details.tocm summary{cursor:pointer;font-weight:600}
+  details.tocm nav{columns:2 180px;font-size:14.5px;margin-top:8px}
+  details.tocm h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:10px 0 4px;break-after:avoid}
+  details.tocm ul{list-style:none;margin:0;padding:0}
+  details.tocm a{display:block;padding:3px 0;color:var(--text);text-decoration:none}
+  article.a{padding:16px 16px 12px}
+  .a table{font-size:14px}
+  .a th,.a td{padding:5px 7px;overflow-wrap:anywhere}
+  #bot{right:12px;bottom:12px;height:min(640px,calc(100vh - 24px))}
+  #botbtn{right:14px;bottom:14px}
+}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{header,#botbtn,#bot,nav.toc,.searchbox,.quick,details.tocm{display:none!important}.layout{display:block}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+</svg>
+<header><div class="wrap top">
+  <a class="back" href="index.html"><svg class="i" aria-hidden="true"><use href="#i-left"/></svg>Study sets</a>
+  <p class="brand serif">MYA Study <span>Help</span></p>
+  <button class="iconbtn" id="theme" aria-label="Toggle light or dark theme"></button>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1 class="serif">Help and wiki</h1>
+    <p class="sub">How every part of MYA Study works, and how to fix it when something seems wrong. Search below, or open the <b>helper</b> in the corner to troubleshoot step by step.</p>
+    <div class="searchbox" role="search">
+      <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="q" type="search" placeholder="Search the wiki: “progress gone”, “star cards”, “shortcuts”…" aria-label="Search the wiki" autocomplete="off" spellcheck="false">
+      <button id="qclear" aria-label="Clear search" hidden><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="quick" id="quick"><span>Popular:</span></div>
+  </section>
+  <div class="layout">
+    <nav class="toc" id="toc" aria-label="Wiki contents"></nav>
+    <div>
+      <details class="tocm" id="tocm"><summary>Contents</summary><nav aria-label="Wiki contents (compact)"></nav></details>
+      <section id="results" aria-live="polite" hidden></section>
+      <div id="arts"></div>
+    </div>
+  </div>
+</main>
+
+<button id="botbtn" aria-haspopup="dialog" aria-expanded="false"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>Help me fix something</button>
+<section id="bot" role="dialog" aria-label="Troubleshooting helper" hidden>
+  <div class="bhead">
+    <div><b>Study helper</b><small>Pick an answer, or type your problem</small></div>
+    <span class="sp"></span>
+    <button class="iconbtn" id="bback" aria-label="Go back one step" title="Back"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></button>
+    <button class="iconbtn" id="breset" aria-label="Start over" title="Start over"><svg class="i" aria-hidden="true"><use href="#i-reset"/></svg></button>
+    <button class="iconbtn" id="bclose" aria-label="Close helper" title="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <div id="log" aria-live="polite"></div>
+  <div class="choices" id="choices"></div>
+  <form class="ask" id="ask"><input id="askq" placeholder="Or describe the problem…" aria-label="Describe your problem" autocomplete="off"><button>Ask</button></form>
+</section>
+
+<script>
+const SITE = {"sets": [{"id": 1, "subjectName": "Chemistry", "name": "Lectures 7–8", "title": "Lewis structures, formal charge, resonance and the octet rule", "count": 40, "quizlet": true, "decks": [], "open": false}, {"id": 2, "subjectName": "Chemistry", "name": "Lectures 9–10", "title": "Oxidation numbers, VSEPR, polarity, light and black-body radiation", "count": 42, "quizlet": true, "decks": [], "open": false}, {"id": 3, "subjectName": "Chemistry", "name": "Lecture 11", "title": "Photoelectric effect, line spectra and the Bohr model", "count": 37, "quizlet": true, "decks": [], "open": false}, {"id": 4, "subjectName": "Chemistry", "name": "Chapter 12", "title": "Electromagnetic radiation, the nature of matter, the hydrogen spectrum and the Bohr model", "count": 37, "quizlet": true, "decks": [], "open": false}, {"id": 5, "subjectName": "Chemistry", "name": "Chapter 13", "title": "Bond energies, Lewis structures, resonance, octet exceptions, formal charge and VSEPR", "count": 42, "quizlet": true, "decks": [], "open": false}, {"id": 6, "subjectName": "Chemistry", "name": "Lectures 8–9", "title": "Drawing rules, resonance, octet exceptions, oxidation numbers, VSEPR and polarity", "count": 46, "quizlet": true, "decks": [], "open": false}, {"id": 7, "subjectName": "Chemistry", "name": "Lectures 12–13", "title": "Wave–particle duality, uncertainty, the Schrödinger equation and hydrogen orbitals", "count": 30, "quizlet": false, "decks": [], "open": false}, {"id": 8, "subjectName": "Chemistry", "name": "Lectures 14–15", "title": "Nodes, spin, Zeff, the Aufbau principle, periodic trends and σ/π overlap", "count": 30, "quizlet": false, "decks": [], "open": false}, {"id": 9, "subjectName": "Chemistry", "name": "Lectures 16–17", "title": "Hybridization, MO diagrams for diatomics, s–p mixing, HF, CO and H₂O", "count": 30, "quizlet": false, "decks": [], "open": false}, {"id": 10, "subjectName": "Chemistry", "name": "Lectures 12–17", "title": "Cumulative practice exam: quantum mechanics, atomic structure and bonding theories", "count": 30, "quizlet": false, "decks": [], "open": false}, {"id": 11, "subjectName": "Chemistry", "name": "Mixed Review", "title": "150 mixed-topic questions across Lectures 7–17, in the style of Exam X-4", "count": 150, "quizlet": false, "decks": [], "open": false}, {"id": 12, "subjectName": "Chemistry", "name": "Concept Review", "title": "50 easier single-concept questions, a few from each lecture", "count": 50, "quizlet": false, "decks": [], "open": false}, {"id": 13, "subjectName": "Psychology", "name": "Chapters 3–5", "title": "Consciousness · Nature, nurture and human diversity · Development", "count": 187, "quizlet": true, "decks": [], "open": false}, {"id": 14, "subjectName": "Psychology", "name": "Social Psych", "title": "Social thinking · Social influence · Social relations", "count": 50, "quizlet": true, "decks": [], "open": false}, {"id": 15, "subjectName": "Psychology", "name": "Errors in Thinking", "title": "Two systems · Judging likelihood · Making choices · Holding beliefs · Solving problems", "count": 70, "quizlet": true, "decks": [], "open": false}, {"id": 16, "subjectName": "Psychology", "name": "Mixed Review", "title": "Personality · Errors in Thinking · Social Psychology", "count": 60, "quizlet": true, "decks": [], "open": false}, {"id": 23, "subjectName": "Psychology", "name": "Full Review", "title": "Personality · Errors in Thinking · Social Psychology · Disorders and Therapy", "count": 179, "quizlet": false, "decks": [{"name": "Personality", "href": "cards/psych-full-personality.html", "count": 195}, {"name": "Errors in Thinking", "href": "cards/psych-full-errors.html", "count": 79}, {"name": "Social Psychology", "href": "cards/psych-full-social.html", "count": 134}], "open": false}, {"id": 17, "subjectName": "Chem Archive", "name": "Lecture 12", "title": "Wave-particle duality, de Broglie, the uncertainty principle and the particle in a box", "count": 33, "quizlet": true, "decks": [], "open": false}, {"id": 18, "subjectName": "Chem Archive", "name": "Lecture 13", "title": "Hydrogen atom orbitals, quantum numbers, orbital shapes and the radial distribution function", "count": 35, "quizlet": true, "decks": [], "open": false}, {"id": 19, "subjectName": "Chem Archive", "name": "Lecture 14", "title": "Nodes, spin, effective nuclear charge, the Aufbau principle, Pauli and Hund", "count": 40, "quizlet": true, "decks": [], "open": false}, {"id": 20, "subjectName": "Chem Archive", "name": "Lecture 15", "title": "Transition metal configurations, periodic trends, limits of the Lewis model and σ/π bonds", "count": 39, "quizlet": true, "decks": [], "open": false}, {"id": 21, "subjectName": "Calc", "name": "Optimization", "title": "Open-ended optimization problems in the style of the Midterm 2 practice exam (§4.7). Work each one on paper, then reveal the full solution.", "count": 5, "quizlet": false, "decks": [], "open": true}, {"id": 22, "subjectName": "Calc", "name": "Related Rates", "title": "Open-ended related-rates problems in the style of the Midterm 2 practice exam (§3.9). Work each one on paper, then reveal the full solution.", "count": 6, "quizlet": false, "decks": [], "open": true}]};
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch{ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch{} }
+};
+const icon = id => `<svg class="i" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+
+// ---------- Theme (shared with the rest of the site) ----------
+const isDark = () => (document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
+function applyTheme(t){
+  if(t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme;
+  $('theme').innerHTML = icon(isDark() ? 'sun' : 'moon');
+}
+applyTheme(store.get('mya-chem-theme', null));
+$('theme').onclick = () => { const t = isDark() ? 'light' : 'dark'; applyTheme(t); store.set('mya-chem-theme', t); };
+
+// ---------- Site facts, filled in by the build ----------
+const SETS = SITE.sets;
+const DECKSETS = SETS.filter(s => s.decks && s.decks.length);
+const setLink = s => `<a href="index.html#set=${s.id}">${esc(s.subjectName)}: ${esc(s.name)}</a>`;
+const setsTable = () => {
+  const bySub = {};
+  SETS.forEach(s => (bySub[s.subjectName] ||= []).push(s));
+  return Object.entries(bySub).map(([sub, list]) => `<h4>${esc(sub)}</h4><table><tr><th>Set</th><th>Questions</th><th>Flashcards</th></tr>`
+    + list.map(s => `<tr><td><a href="index.html#set=${s.id}">${esc(s.name)}</a>${s.title ? `<br><small>${esc(s.title)}</small>` : ''}</td>`
+      + `<td>${s.count}${s.open ? ' worked problems' : ''}</td><td>`
+      + [s.quizlet ? 'Quizlet' : '', ...(s.decks || []).map(d => `<a href="${esc(d.href)}">${esc(d.name)}</a> (${d.count})`)].filter(Boolean).join(', ')
+      + (s.quizlet || (s.decks && s.decks.length) ? '' : '–') + '</td></tr>').join('') + '</table>').join('');
+};
+const deckLinks = () => DECKSETS.map(s => s.decks.map(d => `<a href="${esc(d.href)}">${esc(d.name)}</a> (${d.count} cards, in ${esc(s.name)})`).join(', ')).join('; ');
+const totalQ = SETS.reduce((a, s) => a + s.count, 0);
+
+// ---------- Articles ----------
+// Each article: id, cat, title, kw (search keywords, shown under the article), body (HTML), rel (related ids).
+const CATS = [
+  ['start', 'Getting started', 'Finding your way around the site.'],
+  ['exam', 'Practice exams', 'Answering, grading, filtering and reviewing questions.'],
+  ['cards', 'Flashcards', 'Quizlet links and the built-in flashcard pages.'],
+  ['data', 'Saving, devices and privacy', 'Where your progress lives and what can erase it.'],
+  ['fix', 'Troubleshooting', 'Something looks wrong? Start here, or open the helper.'],
+];
+const A = [
+// ===== Getting started =====
+{id:'welcome', cat:'start', title:'What MYA Study is',
+ kw:['about','overview','introduction','intro','what is this','what is mya study','home','homepage','start','beginner','new user','first time','how to use','how does this work','guide','tutorial','help','basics','practice exam','practice test','quiz','study site','review','chemistry','chem','psychology','psych','calculus','calc','chem archive','flashcards','free','no account','no login','no sign up'],
+ body:()=>`<p>MYA Study is a study site of interactive <b>practice exams</b> plus <b>flashcards</b>. It currently has ${SETS.length} study sets with ${totalQ} questions across ${[...new Set(SETS.map(s=>s.subjectName))].join(', ')}.</p>
+ <ul><li><b>Practice exams</b>: multiple-choice questions with an explanation for every answer, or worked problems for calculus. You can get feedback on each answer right away, or take it like a real test and grade it at the end.</li>
+ <li><b>Flashcards</b>: most sets link to a Quizlet set. ${DECKSETS.length ? `The ${DECKSETS.map(s=>esc(s.name)).join(', ')} set also has built-in flashcard pages on this site.` : ''}</li>
+ <li><b>Your progress saves automatically</b> in this browser. There are no accounts and nothing to sign up for.</li></ul>
+ <p>The site opens on the <b>Study sets</b> launcher. Pick a set to start.</p>`,
+ rel:['launcher','answering','fc-overview','saving']},
+{id:'launcher', cat:'start', title:'The Study sets launcher',
+ kw:['launcher','study sets','set picker','picker','choose a set','pick a set','switch set','change set','change subject','menu','home screen','main page','open set','find set','search sets','search topics','search subjects','sort','course order','newest','oldest','recent','date added','continue','continue row','resume','in progress','partly done','progress bar','percent done','% done','% right','not started','done','ctrl k','cmd k','command k','slash','/','keyboard','escape','close launcher','where are the sets','all sets','list of sets','navigation','navigate','cards count','question count'],
+ body:()=>`<p>The launcher is the full-screen list of every study set, grouped by subject. It opens when you load the site without a set in the address, and you can open it any time with:</p>
+ <ul><li>the set-name button in the header (or the small coloured pill that appears when the header is collapsed),</li><li><kbd>Ctrl</kbd> <kbd>K</kbd> (<kbd>⌘</kbd> <kbd>K</kbd> on Mac), or <kbd>/</kbd> when you are not typing in a box.</li></ul>
+ <p><b>Each set card shows</b> the number of questions, the number of flashcards (if any), the date it was added, and a progress bar with <span class="ui">Not started</span>, <span class="ui">X% done · Y% right</span>, or <span class="ui">Done · Y% right</span>.</p>
+ <p><b>Search</b> (“Search sets, topics, subjects”) matches the set name, its topic list and its subject. Every word you type must match, so <i>psych errors</i> finds “Errors in Thinking”. If nothing matches you see <span class="ui">No sets match.</span></p>
+ <p><b>Sort</b> each subject by <span class="ui">Course order</span>, <span class="ui">Newest</span>, or <span class="ui">Oldest</span>. Your choice is remembered.</p>
+ <p><b>Continue</b>: sets you have started but not finished are listed at the top so you can jump back in. The row is hidden while you search.</p>
+ <p><b>Keyboard</b>: <kbd>↑</kbd> <kbd>↓</kbd> (or <kbd>←</kbd> <kbd>→</kbd>) move between sets, <kbd>Enter</kbd> opens the highlighted one, <kbd>Esc</kbd> closes the launcher. <kbd>Tab</kbd> stays inside the launcher while it is open.</p>`,
+ rel:['sets-list','links','t-search']},
+{id:'sets-list', cat:'start', title:'Every study set on the site',
+ kw:['all sets','list','catalog','catalogue','index','which sets','what sets','available','subjects','chapters','lectures','chapter','lecture','topics','question count','how many questions','how many cards','built-in decks','quizlet sets','set id','set number','mixed review','full review','concept review','optimization','related rates','personality','social psychology','errors in thinking','disorders','therapy','chem archive','calculus','chemistry','psychology'],
+ body:()=>`<p>This list is generated from the site itself, so it is always current. Click a set to open it.</p>${setsTable()}`,
+ rel:['launcher','fc-overview']},
+{id:'links', cat:'start', title:'Links to a set and Copy link',
+ kw:['link','url','address','share','sharing','send to friend','copy link','copy url','copied','bookmark','favorite','favourite','direct link','deep link','hash','#set','set=','set id','open a set directly','back button','browser back','history','forward','new tab','reload','refresh','permalink'],
+ body:()=>`<p>Every set has its own address: <code>index.html#set=<i>number</i></code>. Opening that address goes straight to the set. Without <code>#set=</code> the site opens on the launcher.</p>
+ <ul><li>On a set page, press <span class="ui">Copy link</span> next to the set title. It changes to <span class="ui">Copied</span> when the link is on your clipboard, or <span class="ui">Copy failed</span> if the browser blocked it (see <a href="#t-copy">Copy link says “Copy failed”</a>).</li>
+ <li>The browser <b>Back</b> button returns to the launcher, and <b>Forward</b> goes back into the set.</li>
+ <li>Bookmarks work the same way: bookmark a set page to reopen that set.</li>
+ <li>A link only shares <b>which set</b> to open. Your answers, flags and stars are <b>not</b> in the link; they stay in your own browser.</li></ul>
+ <p>Set numbers never change, so old links keep working. If a number does not exist, the launcher opens instead.</p>`,
+ rel:['t-link','t-copy','devices']},
+{id:'theme', cat:'start', title:'Light and dark theme',
+ kw:['dark theme','light theme','darkmode','lightmode','dark','light','night','bright','glare','white screen','black screen','theme button','top right button','change colors','invert','reading at night','dark mode','light mode','night mode','theme','colors','colours','black background','white background','too bright','too dark','eye strain','moon','sun','toggle theme','appearance','contrast','system theme','follows system','automatic theme','os setting'],
+ body:()=>`<p>The <b>moon / sun</b> button at the right of the header switches between light and dark. The choice is shared by the practice exams, the flashcard pages and this wiki, and is remembered in this browser.</p>
+ <p>Until you press it, the site follows your device’s light/dark setting, so it may change at sunset if your phone or computer switches automatically. Pressing the button once fixes your choice.</p>`,
+ rel:['t-dark']},
+{id:'shortcuts', cat:'start', title:'All keyboard shortcuts',
+ kw:['keyboard','shortcuts','hotkeys','hot keys','keys','keybinds','key bindings','keyboard only','no mouse','fast','speed','a b c d e','1 2 3 4 5','letters','numbers','f flag','n next','s solution','space','arrow keys','left','right','up','down','z undo','p play','s star','ctrl k','cmd k','slash','escape','enter','tab','cheat sheet','list of keys'],
+ body:()=>`<p><b>Anywhere on the practice exam page</b></p>
+ <table><tr><th>Key</th><th>What it does</th></tr>
+ <tr><td><kbd>Ctrl</kbd> <kbd>K</kbd> / <kbd>⌘</kbd> <kbd>K</kbd> or <kbd>/</kbd></td><td>Open the Study sets launcher</td></tr>
+ <tr><td><kbd>A</kbd>–<kbd>E</kbd> or <kbd>1</kbd>–<kbd>5</kbd></td><td>Answer the question at the top of the screen</td></tr>
+ <tr><td><kbd>F</kbd></td><td>Flag / unflag that question</td></tr>
+ <tr><td><kbd>N</kbd></td><td>Jump to the next unanswered question</td></tr>
+ <tr><td><kbd>S</kbd></td><td>Show / hide the worked solution (calculus problems)</td></tr></table>
+ <p><b>In the launcher</b>: <kbd>↑</kbd> <kbd>↓</kbd> move, <kbd>Enter</kbd> opens, <kbd>Esc</kbd> closes.</p>
+ <p><b>On a flashcard page</b></p>
+ <table><tr><th>Key</th><th>Track progress on</th><th>Track progress off</th></tr>
+ <tr><td><kbd>Space</kbd> <kbd>↑</kbd> <kbd>↓</kbd></td><td colspan="2">Flip the card</td></tr>
+ <tr><td><kbd>→</kbd></td><td>Know (also <kbd>2</kbd>)</td><td>Next card</td></tr>
+ <tr><td><kbd>←</kbd></td><td>Still learning (also <kbd>1</kbd>)</td><td>Previous card</td></tr>
+ <tr><td><kbd>Z</kbd></td><td colspan="2">Undo the last card</td></tr>
+ <tr><td><kbd>S</kbd></td><td colspan="2">Star / unstar the card</td></tr>
+ <tr><td><kbd>P</kbd></td><td colspan="2">Start / pause autoplay</td></tr></table>
+ <p><b>In this wiki</b>: <kbd>/</kbd> jumps to the search box, <kbd>Enter</kbd> opens the top result, <kbd>Esc</kbd> clears the search or closes the helper.</p>
+ <div class="note">Shortcuts are ignored while you are typing in a box, or when <kbd>Ctrl</kbd>, <kbd>⌘</kbd> or <kbd>Alt</kbd> is held, so they never clash with browser shortcuts.</div>`,
+ rel:['t-keys','fc-keys']},
+{id:'phones', cat:'start', title:'Using MYA Study on a phone or tablet',
+ kw:['phone','mobile','iphone','android','ipad','tablet','touch','tap','swipe','small screen','portrait','landscape','safari','chrome mobile','add to home screen','home screen','app','install','responsive','scroll','header hides','zoom','pinch'],
+ body:()=>`<p>Everything works on phones and tablets. A few touch-specific details:</p>
+ <ul><li>Tap an option to answer. Keyboard shortcuts are only for physical keyboards.</li>
+ <li>The header slides away as you scroll down to give you more room. Scroll up a little, or go back near the top, and it returns.</li>
+ <li>On flashcards, tap the card to flip it and <b>swipe</b> it left or right (see <a href="#fc-swipe">Swipe gestures</a>).</li>
+ <li>You can “Add to Home Screen” from your browser’s share menu to open the site like an app. It still saves progress in that browser.</li>
+ <li>Progress on your phone is separate from progress on your computer (see <a href="#devices">Another device or browser</a>).</li></ul>`,
+ rel:['fc-swipe','header','devices']},
+{id:'wiki-help', cat:'start', title:'Using this wiki and the helper',
+ kw:['how to search','search box','search help','typos','keywords','articles','contents','table of contents','help me fix something','corner button','chat','start over helper','back button helper','preset answers','not ai','offline help','wiki','help page','help center','faq','frequently asked questions','search wiki','find answer','helper','chatbot','chat bot','assistant','bot','troubleshooter','diagnose','flowchart','support','contact','question','ask','guide me'],
+ body:()=>`<p><b>Search</b> looks at article titles, a long list of keywords for each article (shown under every article), and the article text. Small typos are forgiven. Press <kbd>/</kbd> to jump to the search box and <kbd>Enter</kbd> to open the best match.</p>
+ <p>The <b>helper</b> (the <span class="ui">Help me fix something</span> button in the corner) asks a few multiple-choice questions to narrow down a problem and then shows the fix, with a link to the full article. Use <span class="ui">Back</span> to change your last answer or <span class="ui">Start over</span> to begin again. You can also type your problem in your own words and it will suggest articles.</p>
+ <p>The helper runs entirely in this page. It is a set of preset answers, not a live person or AI, and nothing you type leaves your browser.</p>`,
+ rel:['shortcuts']},
+
+// ===== Practice exams =====
+{id:'answering', cat:'exam', title:'Answering questions',
+ kw:['answer','answering','click option','choose answer','select answer','multiple choice','options','a b c d','choices','correct','incorrect','wrong','right','green','red','check mark','x mark','question','stem','how to answer','tap answer','pick','respond'],
+ body:()=>`<p>Click (or tap) an option, or press its letter <kbd>A</kbd>–<kbd>E</kbd> / number <kbd>1</kbd>–<kbd>5</kbd> for the question at the top of the screen.</p>
+ <ul><li>In <b>Instant feedback</b> mode the answer is marked straight away: the correct option turns green with a ✓, a wrong choice turns red with a ✗, and the explanation appears.</li>
+ <li>In <b>Exam mode</b> your choice is just highlighted. You can change it freely until you press <span class="ui">Submit and grade</span>.</li></ul>
+ <p>Most questions have four options (A–D); a few have five.</p>`,
+ rel:['modes','undo','explanations']},
+{id:'modes', cat:'exam', title:'Instant feedback vs Exam mode',
+ kw:['exam mode vs instant','which mode','mode switch','switch at top','test conditions','practice vs test','feedback after each','feedback at end','show explanations right away','delay feedback','study mode','quiz mode','real test practice','answers stay when switching','un-submit','unsubmit','mode','instant feedback','instant','exam mode','test mode','timed','real exam','simulate exam','mock exam','practice mode','feedback','immediate feedback','grade at end','grade later','switch mode','toggle mode','change mode','hide answers','no answers','show answers'],
+ body:()=>`<p>The switch in the control bar chooses how answers are graded. It applies to every set.</p>
+ <table><tr><th></th><th>Instant feedback</th><th>Exam mode</th></tr>
+ <tr><td>When is it graded?</td><td>As soon as you answer</td><td>When you press <span class="ui">Submit and grade</span></td></tr>
+ <tr><td>Explanations</td><td>Right after each answer</td><td>After you submit</td></tr>
+ <tr><td>Change an answer</td><td><span class="ui">Undo answer</span> button</td><td>Just click another option (before submitting)</td></tr>
+ <tr><td>Stats bar</td><td>correct · missed · left · Accuracy</td><td>“X of N answered · Graded when you submit”</td></tr></table>
+ <div class="note">Switching modes <b>keeps your answers</b> but un-submits every set, so you can switch to Exam mode, answer, submit, and then switch back to review with Undo.</div>`,
+ rel:['submit','undo','stats']},
+{id:'submit', cat:'exam', title:'Submitting and grading in Exam mode',
+ kw:['grade my exam','check answers','see my score','how did i do','end test','complete exam','submit button','submit not working','blank questions','skipped questions','final r/n','percentage at end','exam results','review after submit','locked after submit','submit','submit and grade','grade','grading','finish','finish exam','end exam','score','final score','final','result','results','unanswered','submit anyway','confirm','popup','dialog','mark exam','turn in','hand in','done with test'],
+ body:()=>`<p>In Exam mode, press <span class="ui">Submit and grade</span> when you are done. If some questions are still blank you are asked “<i>N questions unanswered. Submit anyway?</i>”. Blank questions count as not answered, not as wrong.</p>
+ <p>After submitting, every question shows the correct answer and its explanation, the answers lock, and the stats bar shows <span class="ui">Final r/N</span> plus your accuracy.</p>
+ <p>To take it again, use <span class="ui">Reset</span> (clear everything) or <span class="ui">Retry missed</span> (re-do only the wrong ones) from the <span class="ui">More</span> menu.</p>`,
+ rel:['modes','reset','retry','t-noscore']},
+{id:'undo', cat:'exam', title:'Undo an answer',
+ kw:['undo button','reset one question','change one answer','second chance','wrong letter','fat finger','redo question','try question again','instant mode locked','clear one answer','edit answer','modify answer','undo','undo answer','change answer','change my answer','fix mistake','misclick','mis-click','wrong click','clicked wrong','accidentally','take back','unanswer','clear answer','revert','locked','cannot change'],
+ body:()=>`<p>In <b>Instant feedback</b> mode an answered question locks so you can’t change it after seeing the result. Each answered question has an <span class="ui">Undo answer</span> button under the explanation; press it to clear that one answer and try again.</p>
+ <p>In <b>Exam mode</b> there is no Undo button because nothing is locked until you submit: just click a different option.</p>
+ <p>To clear many answers at once, use <a href="#retry">Retry missed</a> or <a href="#reset">Reset</a>.</p>`,
+ rel:['t-locked','retry','reset']},
+{id:'explanations', cat:'exam', title:'Explanations',
+ kw:['why is this the answer','why wrong','explain answer','answer explanation','where is the explanation','no explanation','explanation hidden','explanations missing','reasoning','justification','learn from mistakes','correct option','green explanation','read why','explanation','explanations','why','reason','answer key','solution','rationale','learn why','correct answer','not quite','the answer is','feedback text','see answer','show answer'],
+ body:()=>`<p>Every multiple-choice question has an explanation. It starts with <span class="ui">Correct.</span> or <span class="ui">Not quite. The answer is X.</span> and says why that answer is right (and, for tricky ones, why the tempting option is wrong).</p>
+ <p>Explanations show right after you answer in Instant feedback mode, and for every question once you submit in Exam mode. Calculus problems have a full <a href="#open-ended">worked solution</a> instead.</p>`,
+ rel:['modes','open-ended']},
+{id:'flags', cat:'exam', title:'Flagging questions for review',
+ kw:['flagging','flag for later','mark hard questions','tricky questions','review list','flag filter','flagged only','saved questions','keep flags','flags kept after reset','pin question','highlight question','question bookmark','flag','flags','flagged','bookmark question','mark question','mark for review','save question','star question','review later','come back later','unsure','not sure','f key','flag button','flag icon','remove flag','unflag'],
+ body:()=>`<p>The <b>flag</b> icon at the top right of each question marks it for review. Press it again (or press <kbd>F</kbd>) to remove the flag.</p>
+ <ul><li>Show only flagged questions with <span class="ui">Filters → Flagged</span>.</li>
+ <li>Flags are saved and <b>survive Reset</b>, so you can reset a set and still see which questions you wanted to revisit.</li></ul>`,
+ rel:['filters','t-reset-flags']},
+{id:'filters', cat:'exam', title:'Filters: All, Unanswered, Missed, Flagged',
+ kw:['filter menu','filter popover','filter panel','show unanswered','show missed','show flagged','show all','only wrong','only blank','todo questions','remaining questions','filter badge','number on filters','hidden questions','reset filter','clear filter','filter remembered','questions disappeared','filter','filters','filter button','badge','show only','hide answered','unanswered','not graded','missed','wrong answers','incorrect only','flagged','all questions','narrow down','funnel','where did questions go','questions missing','empty','no questions match','every question here is answered','no missed questions here','no flagged questions here'],
+ body:()=>`<p>The <span class="ui">Filters</span> button (funnel icon) opens a panel with four views:</p>
+ <ul><li><b>All</b>: every question.</li><li><b>Unanswered</b> (called <b>Not graded</b> for calculus sets): questions you haven’t done yet.</li>
+ <li><b>Missed</b>: questions you got wrong.</li><li><b>Flagged</b>: questions you flagged.</li></ul>
+ <p>The panel also has the <a href="#chapters">chapter/lecture chips</a> and a reminder of the keyboard keys. A small <b>number badge</b> on the Filters button shows how many filters are active, so you can tell at a glance that some questions are hidden.</p>
+ <p>If a filter has nothing to show you’ll see a message such as <span class="ui">No missed questions here.</span> or <span class="ui">Every question here is answered.</span></p>`,
+ rel:['chapters','t-missing-q','retry']},
+{id:'chapters', cat:'exam', title:'Chapter and lecture chips',
+ kw:['chapter filter','lecture filter','study one chapter','study one lecture','accuracy per chapter','weak chapter','percent per lecture','ch 12','l 8','tag chip','topic chips','section accuracy','red chip','green chip','below 70','above 85','chapter','chapters','lecture','lectures','chips','tags','ch','l','topic filter','per chapter accuracy','by chapter','by lecture','weak areas','weakest topic','red','green','percent','accuracy by topic','qs','breakdown','section'],
+ body:()=>`<p>Sets that cover several chapters or lectures label each question with a small tag such as <span class="ui">Ch 12</span> or <span class="ui">L 8</span>. In <span class="ui">Filters</span>, a chip for each one lets you show just that chapter or lecture.</p>
+ <p>Each chip shows your <b>accuracy</b> on that part: <b style="color:var(--bad)">red</b> below 70%, <b style="color:var(--good)">green</b> at 85% and above, plain in between. Before anything is graded it shows the number of questions instead (e.g. <span class="ui">12 Qs</span>). Use it to find your weakest chapter.</p>
+ <p>Choose <span class="ui">All</span> to show every chapter again.</p>`,
+ rel:['filters','stats']},
+{id:'retry', cat:'exam', title:'Retry missed',
+ kw:['retry button','retry wrong answers','redo incorrect','missed only','practice missed','do the wrong ones again','re-attempt','reattempt','second pass','mistakes only','wrong answers cleared','unanswered filter after retry','exam mode retry','retry popup','retry','retry missed','redo wrong','redo missed','try again','again','second attempt','practice mistakes','wrong ones','missed questions','review mistakes','more menu','nothing missed to retry yet'],
+ body:()=>`<p><span class="ui">More → Retry missed</span> clears only the questions you got wrong, switches the filter to <span class="ui">Unanswered</span> so you see just those, and scrolls to the top. Correct answers stay as they are. In Exam mode it also un-submits the set so you can re-take those questions.</p>
+ <p>If you haven’t missed anything yet you’ll see “<i>Nothing missed to retry yet.</i>”. In Exam mode, you need to submit first before anything counts as missed.</p>`,
+ rel:['t-nomissed','reset','filters']},
+{id:'shuffle', cat:'exam', title:'Shuffle questions',
+ kw:['shuffle button','mix questions','random questions','scramble order','reorder','randomized test','turn off shuffle','normal order','section headings back','question numbers same','dot on menu','more menu shuffle','shuffle exam','shuffle','random','randomize','randomise','mix up','scramble','order','random order','shuffled order','unshuffle','original order','sections gone','headings gone','dot on more'],
+ body:()=>`<p><span class="ui">More → Shuffle</span> puts the questions in a random order under a single heading, <span class="ui">Shuffled order</span>. A small dot on the <span class="ui">More</span> button reminds you that shuffle is on. Choose Shuffle again to go back to the normal order with its section headings.</p>
+ <p>Shuffling never changes your answers, and question numbers stay the same, so “question 37” is always the same question.</p>`,
+ rel:['t-order']},
+{id:'reset', cat:'exam', title:'Reset a set',
+ kw:['reset button','reset set','reset exam','clear set','erase answers','start set over','wipe answers','reset confirm','are you sure','clear all answers for','reset keeps flags','reset one set only','undo reset','accidental reset','cannot undo reset','reset','start over','clear','clear answers','erase','wipe','restart exam','fresh start','begin again','redo all','clear all answers','new attempt','delete progress'],
+ body:()=>`<p><span class="ui">More → Reset</span> asks “<i>Clear all answers for (set)?</i>” and then clears every answer and hides any revealed worked solutions for that set only. <b>Flags are kept.</b> Other sets are not touched.</p>
+ <div class="warn">There is no undo for Reset. If you only want to redo wrong answers, use <a href="#retry">Retry missed</a> instead.</div>`,
+ rel:['retry','t-reset-flags','clear']},
+{id:'stats', cat:'exam', title:'Score, progress bar and accuracy',
+ kw:['accuracy percent','correct count','missed count','left count','questions left','how many left','score bar','red green bar','percentage right','percent correct','final score','grade percentage','performance','launcher percent','done percent','score','stats','statistics','accuracy','percent','percentage','grade','how am i doing','progress','progress bar','green bar','red bar','correct','missed','left','remaining','answered','final','tally','count'],
+ body:()=>`<p>The control bar shows how you’re doing in the current set:</p>
+ <ul><li><b>Instant feedback</b>: <span class="ui">correct · missed · left</span> and <span class="ui">Accuracy</span>. Accuracy is correct ÷ (correct + missed), so unanswered questions don’t pull it down. The bar is green for correct and red for missed.</li>
+ <li><b>Exam mode, before submitting</b>: <span class="ui">X of N answered</span> and “Graded when you submit”.</li>
+ <li><b>After submitting</b>: <span class="ui">Final r/N</span> counts blanks as not correct, so it can be lower than Accuracy.</li></ul>
+ <p>The same numbers feed the progress bar on each card in the launcher.</p>`,
+ rel:['chapters','t-stats-wrong']},
+{id:'open-ended', cat:'exam', title:'Worked problems (calculus sets)',
+ kw:['calculus','calc','open ended','open-ended','free response','worked solution','show worked solution','hide worked solution','solution','steps','step by step','self grade','self-grade','got it','missed it','how did you do','optimization','related rates','no options','no multiple choice','s key','not graded'],
+ body:()=>`<p>Calculus sets are worked problems, not multiple choice. Solve the problem on paper, then press <span class="ui">Show worked solution</span> (or <kbd>S</kbd>) to see the full step-by-step solution.</p>
+ <p>Under the solution, mark yourself with <span class="ui">Got it</span> or <span class="ui">Missed it</span>. That self-grade counts toward your score, filters and launcher progress. Press the same button again to clear it.</p>
+ <p>The <span class="ui">Not graded</span> filter shows problems you haven’t self-graded yet.</p>`,
+ rel:['reference','math']},
+{id:'reference', cat:'exam', title:'Key frameworks and formula panels',
+ kw:['key frameworks panel','formulas and constants panel','strategy panel','reference panel','formula list','constants list','open panel','close panel','collapsed panel','where are formulas','psych frameworks','confused pairs','key numbers','chem constants','calc strategy','formulas','formula sheet','equation sheet','constants','reference','cheat sheet','key frameworks','strategy','strategy and formulas','formulas and constants','collapsible','dropdown','panel','expand','periodic','easily confused','key numbers','study guide'],
+ body:()=>`<p>Under each set’s title is a collapsible panel of reference material: <span class="ui">Formulas and constants</span> for chemistry, <span class="ui">Key frameworks</span> for psychology (easily confused pairs, key numbers), and <span class="ui">Strategy and formulas</span> for calculus. Click its heading to open or close it.</p>`,
+ rel:['math']},
+{id:'header', cat:'exam', title:'The header, set pill and control bar',
+ kw:['top of page','header hides','header shows','sticky header','header comes back','header scroll','pill button','coloured pill','colored pill','control bar buttons','mode switch location','filters location','more menu location','stats location','header','top bar','toolbar','control bar','menu bar','disappeared','hidden','hides','collapse','collapsed','pill','set name','coloured dot','scroll','sticky','where did the menu go','more menu','more button','three dots'],
+ body:()=>`<p>To give you more room, the top header <b>slides away while you scroll down</b> through questions. It comes back when you scroll back near the top, when you use <kbd>Tab</kbd> to move into it, and on touch screens when you scroll up a little.</p>
+ <p>While it’s hidden, the control bar shows a <b>pill with the set name and a coloured dot</b>; click it to open the launcher. The control bar also holds the mode switch, <span class="ui">Filters</span>, the <span class="ui">More</span> menu (Retry missed, Shuffle, Reset) and your stats.</p>`,
+ rel:['t-header','launcher']},
+{id:'scroll', cat:'exam', title:'Remembered place in each set',
+ kw:['scroll memory','remembers scroll','same spot','opens where i was','position saved','lost position','scrolled to top','jumped to top','return to question','resume scrolling','scroll restore','page position','per set position','reopen set','scroll position','remember place','where i left off','resume','continue','pick up','jump back','bookmark place','lost my place','back to top','position'],
+ body:()=>`<p>Each set remembers how far down you had scrolled. When you come back to it, from the launcher or by reopening the site, it opens at the same spot. Your answers are saved separately, so even if the position is off you won’t lose any work.</p>`,
+ rel:['saving','launcher']},
+{id:'math', cat:'exam', title:'Math and chemistry notation',
+ kw:['katex loading','math loading','equations not showing','chem symbols','subscripts','h2o','delta h','kj/mol','units','exponent','square root','integrals','derivatives','calculus notation','dollar sign','prices','math','equations','formula','latex','katex','tex','symbols','fractions','exponents','subscript','superscript','backslash','raw code','\\(','$$','renders','rendering','greek letters','delta','chemical formulas','units'],
+ body:()=>`<p>Math is drawn by <b>KaTeX</b>, which loads from the internet the first time the page opens. Chemistry formulas mostly use plain text such as H₂O, ΔH° and kJ/mol, so they always display.</p>
+ <p>If you see raw code like <code>\\( x^2 \\)</code> or <code>$$ … $$</code>, KaTeX didn’t load. See <a href="#t-math">Math shows as code</a>.</p>`,
+ rel:['t-math','offline']},
+
+// ===== Flashcards =====
+{id:'fc-overview', cat:'cards', title:'Flashcards: Quizlet and built-in decks',
+ kw:['built in flashcards','on-site flashcards','website flashcards','flashcard page','deck page','deck buttons','which sets have flashcards','quizlet button','open quizlet','quizlet link','flashcards on this site','personality deck','errors deck','social deck','full review flashcards','flashcards','flash cards','cards','deck','decks','quizlet','study flashcards on quizlet','built-in','built in','on site','terms','definitions','vocab','vocabulary','memorize','memorise','where are flashcards','flashcard button','personality','errors in thinking','social psychology','disorders','therapy'],
+ body:()=>`<p>There are two kinds of flashcards:</p>
+ <ul><li><b>Quizlet</b>: many sets have a <span class="ui">Study flashcards on Quizlet</span> button under the title. It opens the matching Quizlet set in a new tab.</li>
+ <li><b>Built-in flashcard pages</b>: ${DECKSETS.length ? deckLinks() + '. Their buttons are on that set’s page, next to the Quizlet button.' : 'none at the moment.'} They work like Quizlet’s flashcards (flip, Know / Still learning, star, shuffle, autoplay, read aloud) and save progress in your browser.</li></ul>
+ <p>Sets without either button (for example the calculus problem sets) have no flashcards.</p>`,
+ rel:['fc-flip','fc-track','t-quizlet']},
+{id:'fc-flip', cat:'cards', title:'Flipping and moving between cards',
+ kw:['flip','flip card','turn over','turn card','reveal','back of card','front of card','see definition','see term','next','next card','previous','prev','back','arrows','space','tap card','click card','navigate cards','card counter','progress bar','1 of','card number'],
+ body:()=>`<p>Click or tap the card, or press <kbd>Space</kbd> / <kbd>↑</kbd> / <kbd>↓</kbd>, to flip it. The counter above the card shows where you are, with a progress bar underneath.</p>
+ <p>How you move on depends on <a href="#fc-track">Track progress</a>:</p>
+ <ul><li><b>On</b> (the default): you move on by sorting the card with <span class="ui">Know</span> or <span class="ui">Still learning</span>.</li>
+ <li><b>Off</b>: arrow buttons go to the previous / next card, as do <kbd>←</kbd> / <kbd>→</kbd>.</li></ul>`,
+ rel:['fc-track','fc-swipe','fc-keys','t-flip']},
+{id:'fc-track', cat:'cards', title:'Track progress: Know and Still learning',
+ kw:['track progress option','sorting mode','know pile','learning pile','still learning pile','mark card known','mark card learning','right arrow know','left arrow learning','swipe right know','swipe left learning','know vs still learning','tally pills','counts above card','progress mode','learn tracking','track progress','know','still learning','learning','sort','sorting','mark known','mark as known','got it','dont know','don\'t know','progress tracking','mastery','learn mode','tally','green','red','1','2','left right','sort cards','know button','still learning button','prev next missing','no arrows'],
+ body:()=>`<p>With <span class="ui">Track progress</span> on (Options; on by default), each card is sorted as you go:</p>
+ <ul><li><span class="ui">Know</span>: button, <kbd>→</kbd>, <kbd>2</kbd>, or swipe right.</li>
+ <li><span class="ui">Still learning</span>: button, <kbd>←</kbd>, <kbd>1</kbd>, or swipe left.</li></ul>
+ <p>A tally above the card counts both. Your marks are remembered across visits, so you can later study <a href="#fc-scope">only the Still learning cards</a>.</p>
+ <p>Turn Track progress off (Options) for plain browsing with previous/next arrows. Changing this setting starts a new round.</p>`,
+ rel:['fc-undo','fc-scope','fc-done']},
+{id:'fc-undo', cat:'cards', title:'Undo the last card',
+ kw:['undo arrow','undo card','undo sort','undo know','undo still learning','go back a card','previous sort','mistake sorting','z key','ctrl z','undo several','undo on summary','undo last card button','restore mark','take back sort','wrong pile','undo','undo last card','z','go back','misclick','wrong button','sorted wrong','marked wrong','accidentally know','take back'],
+ body:()=>`<p>With Track progress on, the <b>undo arrow</b> between Still learning and Know (or <kbd>Z</kbd>) takes back the last card you sorted and shows it again, restoring its previous mark. You can undo several times in a row. The end-of-round screen also has <span class="ui">Undo last card</span>.</p>`,
+ rel:['fc-track','fc-done']},
+{id:'fc-star', cat:'cards', title:'Starring cards',
+ kw:['star button','star a card','unstar a card','starred cards','star in list','star from terms list','stars saved','stars per deck','star count','favorite cards','important cards','difficult terms','mark hard','star key','s shortcut','stars disappear','unstar mid round','star','stars','starred','favorite','favourite','important','hard cards','difficult cards','mark card','save card','bookmark card','s key','unstar','star icon','☆','★'],
+ body:()=>`<p>Press the <b>☆</b> at the top right of a card (or <kbd>S</kbd>) to star it; press again to unstar. You can also star terms from the <a href="#fc-list">terms list</a> below the cards.</p>
+ <p>Stars are saved in your browser and are separate from Know / Still learning. Unstarring a card while you are studying starred cards leaves it in the current round, so cards don’t vanish out from under you; it’s gone next round.</p>`,
+ rel:['fc-scope','fc-list']},
+{id:'fc-scope', cat:'cards', title:'Study only starred or still-learning cards',
+ kw:['starred switch','all cards switch','three way switch','segmented control','count on button','study starred button','study still learning button','review still-learning','study these n cards','only hard cards','only missed cards','focus deck','smaller deck','custom set','study subset','starred round','starred only','study starred','only starred','just starred','study stars','still learning only','study still learning','weak cards','hard cards only','subset','filter cards','all cards','scope','toggle','which cards','review starred','study these','study these cards','focus','custom deck','greyed out','disabled'],
+ body:()=>`<p>Right under the title is a three-way switch: <span class="ui">All cards</span> · <span class="ui">★ Starred</span> · <span class="ui">Still learning</span>, each with a count. Click one to start a new round with just those cards. The same choice is in Options as <span class="ui">Study</span>.</p>
+ <p>Other ways in:</p><ul><li>The end-of-round screen offers <span class="ui">Study N starred cards</span> and <span class="ui">Review still-learning</span>.</li>
+ <li>In the terms list, switch to Starred or Still learning and press <span class="ui">Study these N cards</span>.</li></ul>
+ <p>A choice with no cards is greyed out (hover it to see why). Star some cards with ☆, or sort some as Still learning, to enable it.</p>`,
+ rel:['fc-star','t-starred-grey','t-fc-empty']},
+{id:'fc-shuffle', cat:'cards', title:'Shuffle flashcards',
+ kw:['shuffle deck','random cards','mix cards','shuffle flashcards option','card order','new order','deal randomly','shuffle highlights','turn shuffle off','in order','original order cards','shuffle restarts round','randomize deck','shuffled cards','order of cards','shuffle','random','randomize','randomise','mix','order','random order','shuffle cards','shuffle button','crossed arrows'],
+ body:()=>`<p>The <b>shuffle</b> button above the card (or Options → Shuffle) deals the cards in random order. It highlights when on. Turning it on or off starts a new round.</p>`,
+ rel:['fc-options']},
+{id:'fc-autoplay', cat:'cards', title:'Autoplay',
+ kw:['play button','pause button','auto mode','automatic flashcards','watch cards','passive study','slideshow speed','2 seconds','3 seconds','5 seconds','8 seconds','12 seconds','seconds per side','autoplay speed','autoplay audio','autoplay unsorted','autoplay end','autoplay','auto play','play','pause','slideshow','hands free','hands-free','automatic','auto flip','auto advance','timer','speed','seconds','interval','p key','stopped','stops','keeps stopping'],
+ body:()=>`<p>The <b>play</b> button (or <kbd>P</kbd>) runs the deck by itself: it shows the front, flips to the back, then moves to the next card, spending the <span class="ui">Autoplay speed</span> (2, 3, 5, 8 or 12 seconds; default 5) on each side. It stops at the end of the round.</p>
+ <p>Autoplay <b>pauses</b> as soon as you do anything yourself (flip, sort, next, undo), when you open Options, or when you switch to another tab or app. Press play again to resume. With Track progress on, autoplayed cards are left unsorted.</p>
+ <p>Turn on <span class="ui">Read each side automatically</span> to hear each side read out during autoplay.</p>`,
+ rel:['fc-audio','t-autoplay']},
+{id:'fc-audio', cat:'cards', title:'Read aloud',
+ kw:['speak','speaker icon','read card','read term','read definition','audio button','voice reading','read each side','auto read','speech voice','system voice','accessibility','listen to cards','audio learning','tts voice','read aloud','audio','sound','speaker','speech','text to speech','tts','voice','listen','pronounce','pronunciation','hear','read each side automatically','no sound','mute','volume','not supported in this browser'],
+ body:()=>`<p>The <b>speaker</b> button on the card reads the side you are looking at, using your device’s built-in text-to-speech voice. Options lets you hide the button (<span class="ui">Read aloud</span>) and turn on <span class="ui">Read each side automatically</span>.</p>
+ <p>If your browser has no speech support, Options says <span class="ui">Not supported in this browser</span>. For other sound problems see <a href="#t-sound">No sound from Read aloud</a>.</p>`,
+ rel:['t-sound','fc-autoplay']},
+{id:'fc-options', cat:'cards', title:'Flashcard Options',
+ kw:['gear icon','options menu','options dialog','settings menu','change front','show definition first','definition on front','term on front','reverse cards','study option','options saved','per deck options','restart button','close options','done button','options','settings','gear','preferences','front of card','term first','definition first','answer with','reverse','flip direction','study setting','track progress','shuffle','read aloud','autoplay speed','restart flashcards','done','configure'],
+ body:()=>`<p>The <b>gear</b> button opens Options:</p>
+ <table><tr><th>Option</th><th>What it does</th></tr>
+ <tr><td>Front of card</td><td>Show the <b>Term</b> or the <b>Definition</b> first (great for testing yourself in reverse).</td></tr>
+ <tr><td>Study</td><td>All cards, Starred only, or Still learning only.</td></tr>
+ <tr><td>Track progress</td><td>Sort cards into Know / Still learning (on by default).</td></tr>
+ <tr><td>Shuffle</td><td>Random order.</td></tr>
+ <tr><td>Read aloud</td><td>Show the speaker button.</td></tr>
+ <tr><td>Read each side automatically</td><td>Speak each side as it appears.</td></tr>
+ <tr><td>Autoplay speed</td><td>Seconds per side: 2, 3, 5, 8 or 12.</td></tr></table>
+ <p><span class="ui">Restart flashcards</span> starts the round over. Changing Study, Track progress or Shuffle also starts a new round; the others apply straight away. Each deck remembers its own options.</p>`,
+ rel:['fc-scope','fc-track']},
+{id:'fc-done', cat:'cards', title:'End of round summary',
+ kw:['round over','round complete','finished deck','last card','summary screen','results screen','cards reviewed count','time spent','minutes','complete percent','review still learning button','restart flashcards button','study starred button','back to exam button','you know every card','nice work','done','finished','end','end of round','summary','results','stats','time','complete','completion','percent complete','know count','still learning count','not sorted','cards reviewed','review still learning','restart','nice work','you know every card','back to practice exam','what next'],
+ body:()=>`<p>After the last card you see a summary: <b>Cards reviewed</b>, <b>Know</b>, <b>Still learning</b>, <b>Not sorted</b>, <b>Time</b> and <b>Complete %</b>. Time skips any gap longer than 2 minutes, so a break doesn’t inflate it.</p>
+ <p>Buttons: <span class="ui">Review still-learning</span> (a new round with just the cards you missed), <span class="ui">Restart flashcards</span>, <span class="ui">Undo last card</span>, <span class="ui">Study N starred cards</span> and <span class="ui">Back to practice exam</span>.</p>`,
+ rel:['fc-scope','fc-undo']},
+{id:'fc-list', cat:'cards', title:'The terms list',
+ kw:['terms in this set','list below','scroll down list','all tab','starred tab','still learning tab','row star','mark shown in list','definitions list','print terms','read all terms','term table','study these button','list filter','glossary list','terms list','list','all terms','word list','glossary','table','below cards','scroll down','see all','starred list','still learning list','study these','star from list','term list','vocab list'],
+ body:()=>`<p>Below the cards is <span class="ui">Terms in this set</span>, every term with its definition. Tabs show <span class="ui">All</span>, <span class="ui">Starred</span> or <span class="ui">Still learning</span>, and each row has a ☆ to star it and shows its Know / Still learning mark.</p>
+ <p>On the Starred or Still learning tab, <span class="ui">Study these N cards</span> starts a round with exactly those cards and scrolls back up to the card.</p>`,
+ rel:['fc-star','fc-scope']},
+{id:'fc-resume', cat:'cards', title:'Resume where you left off',
+ kw:['picked up','resume note','start over button','saved round','continue round','same card','card x of y','reopen deck','closed browser','came back later','progress in round','round remembered','fresh round','new round','session saved','resume flashcards','resume','continue','picked up where you left off','left off','start over','restart','come back','closed tab','reopen','saved session','round saved'],
+ body:()=>`<p>Close the page mid-round and come back later: the deck reopens on the same card and says “<i>Picked up where you left off: card X of Y.</i>” Press <span class="ui">Start over</span> to begin a fresh round instead. Your stars and Know / Still learning marks are kept either way.</p>`,
+ rel:['saving','fc-done']},
+{id:'fc-swipe', cat:'cards', title:'Swipe gestures',
+ kw:['swipe right','swipe left','swipe to know','swipe to learning','swipe next','swipe previous','drag card','drag with mouse','tilt card','card rotates','short drag','swipe threshold','tap vs swipe','mobile flashcards','touch flashcards','swipe','swiping','drag','gesture','touch','phone','tablet','left swipe','right swipe','slide card','fling','touchscreen','mouse drag'],
+ body:()=>`<p>Drag or swipe the card sideways (about a thumb’s width):</p>
+ <ul><li><b>Track progress on</b>: swipe <b>right</b> = Know, swipe <b>left</b> = Still learning.</li>
+ <li><b>Track progress off</b>: swipe <b>left</b> = next card, swipe <b>right</b> = previous card.</li></ul>
+ <p>A short drag snaps back and does nothing; a plain tap flips the card.</p>`,
+ rel:['t-swipe','fc-track']},
+{id:'fc-keys', cat:'cards', title:'Flashcard keyboard shortcuts',
+ kw:['flashcard hotkeys','card shortcuts','keyboard cards','space flip','arrow know','arrow learning','1 learning','2 know','z undo card','s star card','p autoplay','keys under card','keys in options','keyboard deck','flashcard keyboard','flashcard keys','flashcard shortcuts','space','arrow','left','right','up','down','1','2','z','s','p','keyboard flashcards','hotkeys cards'],
+ body:()=>`<p><kbd>Space</kbd> / <kbd>↑</kbd> / <kbd>↓</kbd> flip · <kbd>→</kbd> Know or next · <kbd>←</kbd> Still learning or previous · <kbd>1</kbd> Still learning · <kbd>2</kbd> Know · <kbd>Z</kbd> undo · <kbd>S</kbd> star · <kbd>P</kbd> autoplay. The current keys are listed under the card. They don’t work while Options is open. See <a href="#shortcuts">All keyboard shortcuts</a>.</p>`,
+ rel:['shortcuts','t-flip']},
+
+// ===== Data =====
+{id:'saving', cat:'data', title:'How your progress is saved',
+ kw:['how saving works','is it saved','does it save','saves automatically','save my progress','save answers','save stars','save flags','save settings','browser storage','site data','stored locally','no server','offline saving','where saved','progress stored','save','saving','saved','autosave','auto save','progress','storage','local storage','localstorage','cookies','data','where is my data','memory','persist','persistence','keep progress','lose progress','do i need to save','save button','account','login','log in','sign in','cloud'],
+ body:()=>`<p>Everything saves <b>automatically</b> as you go; there is no save button. It is stored in your browser’s <b>local storage</b> for this site:</p>
+ <ul><li>Practice exams: answers, flags, filters, shuffle, mode, scroll position and launcher sort.</li>
+ <li>Each flashcard deck: stars, Know / Still learning marks, options and the current round.</li>
+ <li>Your light/dark choice.</li></ul>
+ <p>There is <b>no account and no cloud copy</b>. That means progress is tied to this browser on this device, and anything that clears site data clears it too.</p>`,
+ rel:['devices','private','clear','t-lost']},
+{id:'devices', cat:'data', title:'Another device or browser',
+ kw:['sync','synchronize','another device','other device','different computer','laptop','phone and computer','school computer','library computer','chromebook','different browser','chrome','safari','firefox','edge','transfer progress','move progress','export','import','backup','share progress','not syncing'],
+ body:()=>`<p>Progress does <b>not sync</b>. Your phone, your laptop and a school computer each keep their own separate progress, and so do different browsers on the same computer (Chrome vs Safari, for example) and different browser profiles.</p>
+ <p>Tip: pick one device for a set you’re working through. Links to sets work everywhere; only the progress stays put.</p>`,
+ rel:['saving','t-lost']},
+{id:'private', cat:'data', title:'Private / incognito browsing',
+ kw:['private window','incognito window','private tab','incognito tab','safari private','chrome incognito','firefox private','edge inprivate','forgets progress','nothing saved','progress gone after closing','privacy mode','strict privacy','block cookies','storage blocked','private','incognito','private browsing','inprivate','guest mode','guest','not saving','forgets','progress not saved','closed window','storage disabled','blocked storage','cookies blocked','third party'],
+ body:()=>`<p>In a private or incognito window the site works normally, but the browser <b>throws everything away when you close the window</b>. Use a normal window to keep progress. The same happens if your browser is set to block site data or cookies for this site.</p>`,
+ rel:['saving','t-lost']},
+{id:'clear', cat:'data', title:'Clearing data and starting completely fresh',
+ kw:['delete all progress','reset all sets','erase everything','clear site data','cookies and site data','browsing data','clear storage','remove saved data','fresh install','clean slate','wipe progress','reset theme','delete stars','delete flags','clear local storage','clear data','clear history','clear cache','clear cookies','delete everything','start fresh','wipe all','reset everything','factory reset','remove progress','browser cleanup','cleaner','storage settings','site settings'],
+ body:()=>`<p>To reset <b>one</b> set use <a href="#reset">Reset</a>; to restart a flashcard round use <span class="ui">Restart flashcards</span>.</p>
+ <p>To erase <b>everything</b> (all sets, decks and theme), clear this site’s data in your browser settings (often under “Cookies and site data” or “Clear browsing data”).</p>
+ <div class="warn">Clearing your browsing history or cookies “for all time”, or cleaner apps, also erases MYA Study progress. There is no way to recover it afterwards.</div>`,
+ rel:['saving','t-lost']},
+{id:'offline', cat:'data', title:'Internet connection and offline use',
+ kw:['works offline','without internet','internet needed','requires internet','connection lost','lost wifi','offline mode','cdn blocked','fonts not loading','math not loading','quizlet needs internet','school wifi','cellular data','data usage','load once','offline','no internet','no wifi','wi-fi','airplane','plane','slow connection','school network','blocked','firewall','cdn','fonts','katex','load','loading','quizlet offline'],
+ body:()=>`<p>The questions and cards are built into the page itself. Once a page has loaded it keeps working if the connection drops, and your progress still saves.</p>
+ <p>Three things come from the internet: <b>fonts</b> (without them the page uses your device’s fonts and looks slightly different), <b>math rendering</b> (KaTeX; without it equations show as code), and <b>Quizlet</b> links.</p>`,
+ rel:['t-math','t-fonts']},
+{id:'privacy', cat:'data', title:'Privacy',
+ kw:['who sees my answers','teacher can see','can friends see','shared link privacy','data sent','no tracking','no ads','no account needed','no email','personal information','cookies used','stored only on device','safe to use','privacy policy','private data','privacy','tracking','analytics','personal data','is my data shared','who can see','teacher see','safe','secure','data collection','anonymous','gdpr'],
+ body:()=>`<p>MYA Study has no accounts, no sign-in and no score reporting. Your answers, flags and stars stay in your own browser and are not sent anywhere. Nobody else (including a teacher or friend you share a link with) can see your progress.</p>`,
+ rel:['saving']},
+
+// ===== Troubleshooting =====
+{id:'t-lost', cat:'fix', title:'My progress disappeared',
+ kw:['progress reset','progress cleared','sets show not started','launcher says not started','0% done','lost answers','lost flags','lost stars','stars disappeared','marks gone','still learning gone','everything blank','nothing saved','why did it reset','recover progress','restore progress','get progress back','undo data loss','progress gone','lost progress','progress lost','progress missing','answers gone','answers disappeared','answers reset','everything reset','stars gone','flags gone','data gone','lost everything','erased','deleted','wiped','not saving','didnt save','didn\'t save','forgot my answers','blank','start over by itself','where did my progress go'],
+ body:()=>`<p>Progress lives in this browser on this device, so check these in order:</p>
+ <ol><li><b>Same device and browser?</b> Progress doesn’t sync between phone and computer, or between Chrome and Safari. Open the site where you studied before.</li>
+ <li><b>Private / incognito window?</b> Those forget everything when closed.</li>
+ <li><b>Browser data cleared?</b> Clearing history/cookies or a cleaner app erases it.</li>
+ <li><b>A filter hiding answers?</b> If only some questions seem gone, check the <span class="ui">Filters</span> badge and set it to All.</li>
+ <li><b>Reset or Retry missed</b> pressed by accident? Reset clears answers (not flags); Retry missed clears the wrong ones.</li>
+ <li><b>Mode switched?</b> Changing between Instant and Exam mode un-submits every set but keeps the answers.</li></ol>
+ <p>Lost progress can’t be recovered, but it’s safe from now on as long as you keep using the same browser normally.</p>`,
+ rel:['saving','devices','private','clear','t-missing-q']},
+{id:'t-keys', cat:'fix', title:'Keyboard shortcuts don’t work',
+ kw:['hotkeys not working','keyboard broken','shortcut doesnt work','pressing a does nothing','pressing f does nothing','n doesnt jump','s doesnt show solution','slash doesnt open','ctrl k doesnt work','keys type in box','focus in search','launcher captures keys','options dialog open','keyboard ignored','wrong key','key conflicts','keys not working','shortcuts not working','keyboard not working','letters do nothing','a b c d not working','f not working','n not working','typing','cursor in box','search box focused','ctrl','alt','cmd','caps lock','wrong question answered','key answers wrong question','nothing happens when i press'],
+ body:()=>`<ul><li><b>A text box has focus.</b> Shortcuts are switched off while you type in the search box. Click on an empty part of the page (or press <kbd>Esc</kbd>) first.</li>
+ <li><b>A modifier is held.</b> Shortcuts ignore keys pressed with <kbd>Ctrl</kbd>, <kbd>⌘</kbd> or <kbd>Alt</kbd>.</li>
+ <li><b>The question is already answered.</b> Letter keys answer the first <i>unanswered</i> question near the top of the screen; if it’s locked, nothing happens. Use <kbd>N</kbd> to jump to the next unanswered one.</li>
+ <li><b>“It answered a different question.”</b> Letters go to the question at the top of the screen. Scroll so the one you want is at the top.</li>
+ <li><b>The launcher is open.</b> While it’s open, keys control the launcher. Press <kbd>Esc</kbd>.</li>
+ <li><b>On flashcards</b>, keys don’t work while Options is open. Press Done.</li></ul>`,
+ rel:['shortcuts','fc-keys']},
+{id:'t-locked', cat:'fix', title:'I can’t change my answer',
+ kw:['answer buttons disabled','faded options','cant reanswer','can\'t reanswer','clicks ignored','stuck on answer','undo missing','no undo button','submitted locked','exam locked','after submit cant change','options grey','instant mode lock','retry to unlock','reset to unlock','cant change answer','can\'t change answer','cannot change answer','locked','greyed out','disabled','buttons dont work','options not clickable','wont click','won\'t click','clicking does nothing','stuck','change my answer','answer locked','cant click','frozen'],
+ body:()=>`<ul><li><b>Instant feedback mode</b>: answered questions lock. Press <span class="ui">Undo answer</span> under the explanation.</li>
+ <li><b>Exam mode after submitting</b>: everything locks. Use <span class="ui">More → Retry missed</span> or <span class="ui">More → Reset</span>, or switch modes (which un-submits).</li>
+ <li><b>Calculus problems</b> have no options; use Got it / Missed it under the worked solution.</li></ul>`,
+ rel:['undo','modes','retry','reset']},
+{id:'t-nomissed', cat:'fix', title:'“Nothing missed to retry yet”',
+ kw:['retry says nothing','retry alert','nothing to retry','retry missed popup','no wrong answers','missed empty','exam not submitted','submit first','calc missed it','self grade missed','retry does nothing','retry greyed','missed filter blank','everything correct','all right','nothing missed to retry yet','nothing missed','retry not working','retry missed does nothing','popup','alert','no missed','retry empty','missed filter empty','no missed questions here'],
+ body:()=>`<p>Retry missed only has something to do when at least one question is marked wrong.</p>
+ <ul><li>In <b>Exam mode</b>, nothing is graded until you press <span class="ui">Submit and grade</span>; submit first.</li>
+ <li>For <b>calculus</b>, only problems you marked <span class="ui">Missed it</span> count.</li>
+ <li>If you really got everything right, there’s nothing to retry. Nice!</li></ul>`,
+ rel:['retry','submit']},
+{id:'t-math', cat:'fix', title:'Math shows as code (\\( … \\) or $$)',
+ kw:['math shows code','latex code showing','backslash parentheses','double dollar','unrendered math','katex failed','katex blocked','script blocker','ad blocker','ublock','network blocks math','equations raw','formulas raw','symbols wrong','math missing','math broken','equations broken','raw latex','backslash','\\(','$$','code instead of math','weird symbols','formula not showing','katex','math not rendering','gibberish','dollar signs','fractions broken'],
+ body:()=>`<p>The math renderer (KaTeX) loads from the internet and didn’t arrive. Try:</p>
+ <ol><li>Reload the page once you have a connection.</li>
+ <li>Turn off content/script blockers for this site, or try another network (some school networks block it).</li>
+ <li>Try another browser.</li></ol>
+ <p>The questions are still usable: <code>\\( x^2 \\)</code> just means x². Single dollar signs (prices) are meant to be plain text.</p>`,
+ rel:['math','offline']},
+{id:'t-link', cat:'fix', title:'A link opens the launcher instead of the set',
+ kw:['bad link','old link','broken bookmark','link goes home','wrong page','set not found','set missing','link cut off','truncated link','link shared wrong','404 error','page not found','invalid set','study sets opens','link opens list','link broken','link not working','wrong set','opens launcher','opens home','study sets instead','bookmark broken','shared link','url wrong','#set','set id','invalid','not found','404'],
+ body:()=>`<p>The set number after <code>#set=</code> doesn’t exist, or the link got cut off when it was pasted. Use <span class="ui">Copy link</span> on the set page to get a fresh link, or find the set in the launcher.</p>
+ <p>If you get a “page not found” error rather than the launcher, the part before <code>#</code> is wrong; start from the site’s home page.</p>`,
+ rel:['links','sets-list']},
+{id:'t-header', cat:'fix', title:'The header or menu disappeared',
+ kw:['cant see header','no top bar','menu missing','lost menu','theme button missing','picker missing','help button missing','header gone on phone','header gone on scroll','bring header back','show header','scroll up header','tab to header','header hidden','where is launcher','header gone','header disappeared','menu gone','top bar missing','where is the menu','theme button gone','cant find launcher','can\'t find launcher','toolbar hidden','scroll hides','set name gone'],
+ body:()=>`<p>It hides on purpose while you scroll down. Scroll back near the top, scroll up a little on a touch screen, or press <kbd>Tab</kbd>. You can always open the launcher with the set-name pill in the control bar, <kbd>Ctrl</kbd> <kbd>K</kbd> or <kbd>/</kbd>.</p>`,
+ rel:['header']},
+{id:'t-copy', cat:'fix', title:'Copy link says “Copy failed”',
+ kw:['copy failed message','clipboard blocked','clipboard permission','copy link broken','cant share link','copy doesnt work','copy button error','clipboard api','embedded browser','in-app browser','instagram browser','copy from address bar','manual copy','share set link','copy url','copy failed','copy not working','clipboard','cant copy','can\'t copy','permission','share link not working','copy button','copied nothing'],
+ body:()=>`<p>The browser refused clipboard access (common in embedded browsers, older browsers, or with strict privacy settings). Copy the address from the address bar instead; it already contains <code>#set=</code> and the set number.</p>`,
+ rel:['links']},
+{id:'t-sound', cat:'fix', title:'No sound from Read aloud',
+ kw:['audio not working','no voice','speaker does nothing','silent switch','iphone silent','mute switch','turn up volume','tts missing','speech not supported','voice not installed','read aloud silent','autoplay silent','sound stops','audio stops on tab switch','no speaker icon','no sound','no audio','cant hear','can\'t hear','silent','read aloud not working','speaker not working','voice not working','tts not working','mute','silent mode','ringer','volume','speaker button missing','not supported in this browser'],
+ body:()=>`<ol><li>Turn the device volume up; on iPhone, also check the silent switch.</li>
+ <li>If the speaker button is missing, turn <span class="ui">Read aloud</span> back on in Options.</li>
+ <li>If Options says <span class="ui">Not supported in this browser</span>, your browser has no speech voices; try Chrome, Edge or Safari.</li>
+ <li>Some systems need a voice installed (check your device’s text-to-speech or accessibility settings).</li>
+ <li>Speech stops when you switch tabs; press the speaker again.</li></ol>`,
+ rel:['fc-audio']},
+{id:'t-starred-grey', cat:'fix', title:'“Starred” or “Still learning” is greyed out',
+ kw:['cant click starred','starred button disabled','starred count zero','still learning count zero','disabled scope','why is starred grey','greyed starred','grayed starred','star first','need stars','no still learning cards','stars other deck','starred unavailable','hover tooltip','scope disabled','starred greyed out','starred disabled','cant select starred','can\'t select starred','still learning disabled','grey button','grayed out','starred 0','zero starred','no starred cards','still learning 0','star filter not working'],
+ body:()=>`<p>The choice is disabled because it has <b>0 cards</b> (the count is shown on the button).</p>
+ <ul><li><b>Starred</b>: press ☆ on a card or in the terms list, then choose Starred.</li>
+ <li><b>Still learning</b>: turn on Track progress and mark some cards <span class="ui">Still learning</span>.</li></ul>
+ <p>Stars and marks are per deck, so stars in one deck don’t show up in another.</p>`,
+ rel:['fc-scope','fc-star','fc-track']},
+{id:'t-fc-empty', cat:'fix', title:'Flashcards show “No starred cards yet” or no cards',
+ kw:['empty flashcards','nothing to show','no cards left','unstarred all','zero cards','blank deck','study all cards','all cards button','deck shows nothing','no still learning cards message','empty state','no starred message','cards missing deck','filter empty deck','switch to all','no cards','empty deck','no starred cards yet','no cards marked still learning','deck empty','blank flashcards','nothing to study','study all cards button','cards gone'],
+ body:()=>`<p>You are studying a subset that is now empty (for example you unstarred everything). Press <span class="ui">Study all cards</span>, or pick <span class="ui">All cards</span> in the switch under the title.</p>`,
+ rel:['fc-scope']},
+{id:'t-autoplay', cat:'fix', title:'Autoplay keeps stopping',
+ kw:['autoplay pauses itself','autoplay quits','autoplay halts','autoplay interrupted','autoplay stopped at end','tab switch stops autoplay','screen lock stops autoplay','options stops autoplay','touch stops autoplay','resume autoplay','restart autoplay','press play again','p to play','autoplay end of round','autoplay broken','autoplay stopped','autoplay stops','autoplay not working','autoplay pauses','play stops','slideshow stops','autoplay ended','paused by itself'],
+ body:()=>`<p>Autoplay pauses on purpose when you touch any control or key, open Options, or switch to another tab or app (including your phone locking). It also stops at the last card. Press play (<kbd>P</kbd>) to continue.</p>`,
+ rel:['fc-autoplay']},
+{id:'t-flip', cat:'fix', title:'A flashcard won’t flip or keys do nothing',
+ kw:['cant flip','flip broken','space does nothing','arrow does nothing','card unresponsive','options dialog open','esc to close options','space presses button','focus on button','drag not tap','swipe instead of flip','no card at end','summary no card','card wont turn','tap to flip broken','wont flip','won\'t flip','card not flipping','flip not working','space not working','stuck card','card frozen','card stuck','tapping does nothing','options open','dialog open','space scrolls'],
+ body:()=>`<ul><li>If the Options window is open, close it (Done or <kbd>Esc</kbd>).</li>
+ <li>If you just pressed a button, <kbd>Space</kbd> may press that button again; click the card once or use <kbd>↑</kbd>/<kbd>↓</kbd>.</li>
+ <li>A sideways drag is treated as a swipe, not a tap; tap without moving to flip.</li>
+ <li>At the end of a round there is no card to flip; use the buttons on the summary.</li></ul>`,
+ rel:['fc-flip','fc-swipe']},
+{id:'t-swipe', cat:'fix', title:'Swiping does the wrong thing',
+ kw:['swipe goes wrong way','swipe opposite','swipe confusion','swipe marks know','swipe marks learning','swipe skips card','swipe goes back','track progress swipe','swipe direction setting','undo swipe','accidental know','accidental learning','swipe sensitivity','swipe too easy','misswipe','swipe wrong','swipe backwards','swipe reversed','swipe not working','accidental swipe','swiped wrong','marked know by accident','swipe direction'],
+ body:()=>`<p>Swipe direction depends on Track progress. With it <b>on</b>, right = Know and left = Still learning. With it <b>off</b>, left = next and right = previous. Use <kbd>Z</kbd> / the undo arrow to take back an accidental sort.</p>`,
+ rel:['fc-swipe','fc-undo']},
+{id:'t-noscore', cat:'fix', title:'No score or explanations in Exam mode',
+ kw:['exam mode hides answers','why no feedback','answers not checked','no correct shown','not marked','no explanation exam mode','submit to see','graded on submit','switch to instant','see answers now','no colours','no colors','answers hidden','exam mode feedback','where are results','no score','no explanations','no feedback','not grading','not graded','answers not marked','no green','no red','exam mode no answers','graded when you submit','how do i see answers'],
+ body:()=>`<p>That’s how Exam mode works: answers aren’t graded until you press <span class="ui">Submit and grade</span>. Switch to <span class="ui">Instant feedback</span> if you want to see each answer immediately.</p>`,
+ rel:['modes','submit']},
+{id:'t-missing-q', cat:'fix', title:'Questions seem to be missing',
+ kw:['only a few questions','questions gone','question list empty','filter active','unanswered filter on','missed filter on','flagged filter on','chapter chip on','lecture chip on','filters remembered','clear filters','select all chip','show every question','some questions hidden','questions vanished','questions missing','missing questions','where are the questions','only some questions','fewer questions','empty page','no questions match','hidden questions','filter on','chip selected','badge','every question here is answered'],
+ body:()=>`<p>A filter or chapter chip is probably on. Look for the number <b>badge</b> on the <span class="ui">Filters</span> button, open it, and pick <span class="ui">All</span> and the <span class="ui">All</span> chip. Filters are remembered per set, so a filter you chose last week may still be on.</p>`,
+ rel:['filters','chapters']},
+{id:'t-quizlet', cat:'fix', title:'No flashcards, or the Quizlet button doesn’t work',
+ kw:['quizlet button missing','quizlet link broken','quizlet wont open','quizlet asks login','quizlet ad','quizlet paywall','quizlet blocked school','no flashcard button','calc no flashcards','which sets have quizlet','popup blocker','new tab blocked','quizlet app opens','quizlet error','use built-in deck','quizlet not working','quizlet broken','no quizlet','no flashcards','flashcards missing','where are the flashcards','quizlet login','quizlet app','quizlet blocked','new tab','popup blocked'],
+ body:()=>`<ul><li>Not every set has flashcards. See <a href="#sets-list">Every study set</a> for which do.</li>
+ <li>Quizlet opens in a new tab; allow pop-ups if nothing happens. Quizlet may ask you to sign in or open its app; that’s Quizlet, not this site.</li>
+ <li>If Quizlet is blocked on your network, use a built-in deck where there is one.</li></ul>`,
+ rel:['fc-overview','sets-list']},
+{id:'t-fonts', cat:'fix', title:'The site looks plain or different',
+ kw:['fonts look wrong','default font','serif missing','google fonts blocked','layout odd','text too small','text too large','zoom in','zoom out','pinch zoom','page looks broken','styling missing','css missing','weird font','different look','fonts','font','looks different','looks weird','ugly','plain','times new roman','layout broken','styles missing','text looks odd','zoomed','too small','too big','text size'],
+ body:()=>`<p>The site’s fonts load from the internet; if they’re blocked or slow, your device’s fonts are used instead. Everything still works. For text that is too big or small, use your browser zoom (<kbd>Ctrl</kbd> <kbd>+</kbd> / <kbd>Ctrl</kbd> <kbd>−</kbd>, or pinch on a phone).</p>`,
+ rel:['offline']},
+{id:'t-dark', cat:'fix', title:'The theme keeps changing by itself',
+ kw:['theme flips','dark at night','light in morning','system dark mode','follows device','theme not remembered','theme forgotten','incognito theme','reset theme','pick theme','lock theme','always dark','always light','theme auto','auto dark','dark mode switches','theme changes','automatic dark','turned dark','turned light','wrong theme','theme not saved','theme resets'],
+ body:()=>`<p>Until you press the moon/sun button, the site follows your device’s light/dark setting. Press it once to fix your choice. Private windows and clearing site data forget the choice.</p>`,
+ rel:['theme']},
+{id:'t-search', cat:'fix', title:'Launcher search finds nothing',
+ kw:['launcher search broken','search no results','no sets match message','too many words','search set names','search subject','search topics','search question text','cant search questions','clear search','launcher filter','search typo','search psych','search chem','find set fast','search not working','no sets match','cant find set','can\'t find set','search empty','search results empty','misspelled','find chapter'],
+ body:()=>`<p>Every word must match, so drop extra words (try <i>errors</i> instead of <i>errors in thinking exam</i>). Search uses set names, topic lists and subject names, not question text. Clear the box to see everything.</p>`,
+ rel:['launcher','sets-list']},
+{id:'t-order', cat:'fix', title:'Questions are out of order or section headings vanished',
+ kw:['questions shuffled','order random','headings gone','sections gone','numbers out of order','question 1 not first','unshuffle questions','restore order','shuffle stuck on','dot on more button','shuffled order heading','turn shuffle off','normal order back','sequence wrong','jumbled','out of order','wrong order','random order','sections missing','headings missing','numbers jumbled','shuffled','unshuffle','order changed'],
+ body:()=>`<p>Shuffle is on. The dot on the <span class="ui">More</span> button confirms it. Choose <span class="ui">More → Shuffle</span> again to restore the normal order and headings.</p>`,
+ rel:['shuffle']},
+{id:'t-stats-wrong', cat:'fix', title:'My accuracy or Final score looks wrong',
+ kw:['score doesnt match','accuracy vs final','why 100 percent','accuracy too high','final too low','blanks count','unanswered count','percent done meaning','percent right meaning','launcher numbers','stats confusing','numbers mismatch','score math','accuracy formula','how accuracy calculated','accuracy wrong','score wrong','percent wrong','numbers dont add up','final lower','100% but','accuracy high','score low','launcher percent','percent done'],
+ body:()=>`<p><b>Accuracy</b> only counts answered questions (correct ÷ answered). <b>Final r/N</b> (after submitting) divides by all questions, so blanks pull it down. In the launcher, <b>% done</b> is how many are answered and <b>% right</b> is accuracy.</p>`,
+ rel:['stats']},
+{id:'t-reset-flags', cat:'fix', title:'Flags stayed after Reset',
+ kw:['reset doesnt clear flags','flags remain','flags still there','keep flags','clear all flags','remove flags','many flags','flag cleanup','flagged filter after reset','unflag quickly','f key unflag','flags survive','flags persistent','flags saved','flag reset','flags after reset','reset kept flags','remove all flags','clear flags','flags wont go away','unflag all'],
+ body:()=>`<p>Reset keeps flags on purpose. Remove them one at a time with the flag button or <kbd>F</kbd>; <span class="ui">Filters → Flagged</span> lists them all so it’s quick.</p>`,
+ rel:['flags','reset']},
+];
+const BY = Object.fromEntries(A.map(a => [a.id, a]));
+
+// ---------- Render articles + contents ----------
+const strip = h => h.replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim();
+A.forEach(a => { a.kw = [...new Set(a.kw.map(k => k.toLowerCase()))]; a.html = a.body(); a.text = strip(a.html); });
+function renderArticles(){
+  $('arts').innerHTML = CATS.map(([c, name, blurb]) => `<section class="cat" id="cat-${c}"><h2 class="serif">${name}</h2><p>${blurb}</p>`
+    + A.filter(a => a.cat === c).map(a => `<article class="a" id="${a.id}" tabindex="-1"><h3 class="serif">${esc(a.title)} <a class="perma" href="#${a.id}" aria-label="Link to this article">#</a></h3>${a.html}`
+      + (a.rel && a.rel.length ? `<p class="rel"><b>Related:</b> ${a.rel.filter(r => BY[r]).map(r => `<a href="#${r}">${esc(BY[r].title)}</a>`).join('')}</p>` : '')
+      + `<details class="kw"><summary>Search keywords (${a.kw.length})</summary><p>${a.kw.map(esc).join(' · ')}</p></details></article>`).join('')
+    + '</section>').join('');
+  const toc = CATS.map(([c, name]) => `<h2>${name}</h2><ul>` + A.filter(a => a.cat === c).map(a => `<li><a href="#${a.id}" data-id="${a.id}">${esc(a.title)}</a></li>`).join('') + '</ul>').join('');
+  $('toc').innerHTML = toc; $('tocm').querySelector('nav').innerHTML = toc;
+}
+renderArticles();
+const POP = ['t-lost', 'fc-scope', 'shortcuts', 'modes', 'devices', 't-math'];
+$('quick').insertAdjacentHTML('beforeend', POP.map(id => `<button class="qchip" data-go="${id}">${esc(BY[id].title)}</button>`).join(''));
+$('quick').onclick = e => { const b = e.target.closest('[data-go]'); if(b) openArticle(b.dataset.go); };
+
+function openArticle(id){
+  clearSearch(false);
+  const el = $(id); if(!el) return;
+  if(location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+  el.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'});
+  el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit');
+  el.focus({preventScroll:true});
+  $('tocm').open = false;
+}
+addEventListener('hashchange', () => { const id = location.hash.slice(1); if(id === 'help') openBot(); if(BY[id]) { const el = $(id); el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit'); } });
+
+// Highlight the article in view in the contents.
+const tocLinks = () => document.querySelectorAll('#toc a');
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if(e.isIntersecting){ tocLinks().forEach(l => l.classList.toggle('on', l.dataset.id === e.target.id)); const on = document.querySelector('#toc a.on'); if(on) on.scrollIntoView({block:'nearest'}); } });
+}, {rootMargin:'-80px 0px -70% 0px'});
+document.querySelectorAll('article.a').forEach(a => io.observe(a));
+
+// ---------- Search ----------
+// Scores title > keywords > body. Words match by prefix, and words of 4+ letters forgive one typo.
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '').replace(/[^a-z0-9#%/\\☆★$]+/g, ' ').trim();
+const STOP = new Set('a an the to i my is it of in on and or how do does what why can cant can t when where with for this that me be was are not im'.split(' '));
+const words = s => norm(s).split(' ').filter(w => w && !STOP.has(w));
+function near(a, b){ // edit distance <= 1
+  if(Math.abs(a.length - b.length) > 1) return false;
+  let i = 0, j = 0, e = 0;
+  while(i < a.length && j < b.length){
+    if(a[i] === b[j]){ i++; j++; continue; }
+    if(++e > 1) return false;
+    if(a.length > b.length) i++; else if(b.length > a.length) j++; else { i++; j++; }
+  }
+  return e + (a.length - i) + (b.length - j) <= 1;
+}
+function wordScore(q, list){
+  let best = 0;
+  for(const w of list){
+    if(w === q) return 1;
+    if(w.startsWith(q) && q.length >= 2) best = Math.max(best, .8);
+    else if(q.length >= 4 && (near(q, w) || (w.length > q.length && near(q, w.slice(0, q.length))))) best = Math.max(best, .6);
+  }
+  return best;
+}
+A.forEach(a => { a.tw = words(a.title); a.kwn = a.kw.map(norm); a.kww = words(a.kw.join(' ')); a.bw = [...new Set(words(a.text))]; });
+function search(query){
+  const qn = norm(query), qs = words(query);
+  if(!qs.length) return [];
+  return A.map(a => {
+    let s = 0, hit = 0;
+    for(const q of qs){
+      const t = wordScore(q, a.tw) * 10, k = wordScore(q, a.kww) * 6, b = wordScore(q, a.bw) * 1.5;
+      const m = Math.max(t, k, b); if(m) hit++; s += t + k + b;
+    }
+    if(qn.length > 3){ if(a.kwn.some(k => k === qn)) s += 30; else if(a.kwn.some(k => k.includes(qn) || (qn.includes(k) && k.length > 4))) s += 12; if(norm(a.title).includes(qn)) s += 20; }
+    s *= hit / qs.length; if(hit < qs.length) s *= .5;
+    if(a.cat === 'fix' && /\b(not|wont|cant|broken|gone|missing|lost|stuck|doesnt|failed|wrong|no)\b/.test(norm(query))) s *= 1.25;
+    return {a, s, hit};
+  }).filter(r => r.hit && r.s > 2).sort((x, y) => y.s - x.s);
+}
+function snippet(a, qs){
+  const t = a.text, low = t.toLowerCase();
+  let i = -1; for(const q of qs){ i = low.indexOf(q); if(i >= 0) break; }
+  const start = Math.max(0, i - 50), s = (start ? '…' : '') + t.slice(start, start + 170) + (start + 170 < t.length ? '…' : '');
+  return hl(s, qs);
+}
+const hl = (s, qs) => { let h = esc(s); qs.filter(q => q.length > 1).forEach(q => { h = h.replace(new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[a-z]*)`, 'gi'), '<mark>$1</mark>'); }); return h; };
+let lastRes = [];
+function runSearch(){
+  const v = $('q').value; $('qclear').hidden = !v;
+  const box = $('results');
+  if(!v.trim()){ box.hidden = true; $('arts').hidden = false; return; }
+  const qs = words(v); lastRes = search(v);
+  box.hidden = false; $('arts').hidden = true;
+  const catName = Object.fromEntries(CATS.map(c => [c[0], c[1]]));
+  box.innerHTML = `<h2 class="serif">${lastRes.length ? `${lastRes.length} result${lastRes.length > 1 ? 's' : ''}` : 'No results'} for “${esc(v.trim())}”</h2>`
+    + (lastRes.length ? lastRes.slice(0, 25).map(r => `<a class="res" href="#${r.a.id}" data-go="${r.a.id}"><b class="t">${hl(r.a.title, qs)}</b><span class="c">${catName[r.a.cat]}</span><p>${snippet(r.a, qs)}</p></a>`).join('')
+      : `<p class="nores">Try fewer or different words, browse the contents, or open the <a href="#" id="nores-bot">troubleshooting helper</a>.</p>`);
+  const nb = $('nores-bot'); if(nb) nb.onclick = e => { e.preventDefault(); openBot(); };
+}
+$('results').onclick = e => { const r = e.target.closest('[data-go]'); if(r){ e.preventDefault(); openArticle(r.dataset.go); } };
+$('q').addEventListener('input', runSearch);
+$('q').addEventListener('keydown', e => {
+  if(e.key === 'Enter' && lastRes[0]){ e.preventDefault(); openArticle(lastRes[0].a.id); }
+  else if(e.key === 'Escape'){ clearSearch(true); }
+});
+function clearSearch(focus){ $('q').value = ''; runSearch(); if(focus) $('q').focus(); }
+$('qclear').onclick = () => clearSearch(true);
+addEventListener('keydown', e => {
+  if(e.key === '/' && !/input|textarea|select/i.test(e.target.tagName) && !e.ctrlKey && !e.metaKey && !e.altKey){ e.preventDefault(); $('q').focus(); $('q').select(); }
+});
+
+// ---------- Troubleshooting helper (a preset flowchart) ----------
+// Node: say (HTML lines), opts [[label, next]]; "next" is a node id, or "@article" to show that article's fix.
+// Fix nodes ask "Did that fix it?"; "No" goes to node.no (or the menu).
+const N = {
+  start:{say:['Hi! I can help you sort out a problem or find a feature. What is it about?'],
+    opts:[['A practice exam','exam'],['Flashcards','cards'],['My progress or saving','prog'],['Finding a set or using links','find'],['How the page looks','look'],['Keyboard shortcuts','@t-keys'],['I want to learn a feature','learn']]},
+
+  exam:{say:['What’s going on with the practice exam?'],
+    opts:[['I can’t change or click an answer','lock'],['I don’t see my score or explanations','@t-noscore'],['Some questions are missing','@t-missing-q'],['Questions are in a weird order','@t-order'],['“Nothing missed to retry yet”','@t-nomissed'],['Math shows as code','@t-math'],['The header or menu vanished','@t-header'],['My numbers look wrong','@t-stats-wrong'],['Flags won’t go away after Reset','@t-reset-flags'],['Something else','examelse']]},
+  lock:{say:['Which mode are you in? (It’s the switch in the bar at the top of the questions.)'],
+    opts:[['Instant feedback','lockinstant'],['Exam mode','lockexam'],['It’s a calculus problem with no options','@open-ended'],['I’m not sure','@t-locked']]},
+  lockinstant:{say:['In Instant feedback, a question locks once you answer so the result is fair.','Press <b>Undo answer</b> under the explanation to clear that one question and answer again.'], art:'undo', no:'lockmore'},
+  lockexam:{say:['Have you already pressed <b>Submit and grade</b>?'], opts:[['Yes, I submitted','lockexamsub'],['No','lockexamnot']]},
+  lockexamsub:{say:['After submitting, every answer locks so you can review the results.','To answer again: <b>More → Retry missed</b> re-opens only the wrong ones; <b>More → Reset</b> clears the whole set. Switching to Instant feedback also un-submits, and keeps your answers.'], art:'retry', no:'lockmore'},
+  lockexamnot:{say:['Before submitting you can change an answer by clicking another option. If options still don’t respond, the launcher may be open on top; press <kbd>Esc</kbd>. Then reload the page; your answers are saved.'], art:'answering', no:'lockmore'},
+  lockmore:{say:['Sorry about that. Try reloading the page (your answers are saved). If it’s only a keyboard problem, see the shortcuts fix.'], opts:[['Keyboard keys don’t work','@t-keys'],['Back to the start','start']]},
+  examelse:{say:['These articles cover the rest of the exam page:'], opts:[['Filters','@filters'],['Chapter chips','@chapters'],['Reset','@reset'],['Shuffle','@shuffle'],['Flags','@flags'],['Worked solutions','@open-ended'],['Formula / frameworks panel','@reference'],['Search the wiki instead','search']]},
+
+  cards:{say:['Which kind of flashcards?'], opts:[['Built-in flashcard pages on this site','cardsin'],['Quizlet','@t-quizlet'],['I can’t find any flashcards','@fc-overview']]},
+  cardsin:{say:['What’s happening?'],
+    opts:[['I want to study only starred cards','@fc-scope'],['“Starred” or “Still learning” is greyed out','@t-starred-grey'],['It says there are no cards','@t-fc-empty'],['The card won’t flip / keys do nothing','@t-flip'],['There are no next/previous arrows','noarrows'],['I sorted a card wrong','@fc-undo'],['Swiping does the wrong thing','@t-swipe'],['Autoplay keeps stopping','@t-autoplay'],['No sound','@t-sound'],['Show the definition first','@fc-options'],['My stars or marks are gone','@t-lost'],['Something else','cardselse']]},
+  noarrows:{say:['With <b>Track progress</b> on (the default), you move on by choosing <b>Know</b> or <b>Still learning</b>, so the arrows are replaced by those buttons.','To browse with arrows instead, open the gear (Options) and turn Track progress off.'], art:'fc-track'},
+  cardselse:{say:['Pick a topic:'], opts:[['Starring','@fc-star'],['Shuffle','@fc-shuffle'],['Autoplay','@fc-autoplay'],['Read aloud','@fc-audio'],['End of round screen','@fc-done'],['Terms list','@fc-list'],['Resume / Start over','@fc-resume'],['Keyboard keys','@fc-keys'],['Search the wiki instead','search']]},
+
+  prog:{say:['What happened to your progress?'],
+    opts:[['It’s all gone','lost1'],['Only some answers or questions are gone','@t-missing-q'],['It isn’t on my other device','@devices'],['I want to clear it myself','@clear'],['How does saving work?','@saving']]},
+  lost1:{say:['Are you on the same device and the same browser you studied on before?'], opts:[['Yes, same one','lost2'],['No, a different one','@devices'],['Not sure','@devices']]},
+  lost2:{say:['Is this a private / incognito window?'], opts:[['Yes','@private'],['No','lost3'],['Not sure','lostinc']]},
+  lostinc:{say:['A private window usually has a dark top bar or a mask/glasses icon, and the browser says “Private” or “Incognito” when you open a new tab. If it does, that’s the cause.'], art:'private', no:'lost3'},
+  lost3:{say:['Did you (or a cleaner app or a browser update) clear history, cookies or site data recently?'], opts:[['Yes, or possibly','@clear'],['No','lost4']]},
+  lost4:{say:['Could <b>Reset</b>, <b>Retry missed</b> or a mode switch have been pressed? Reset clears a set’s answers; Retry missed clears wrong ones; switching modes un-submits Exam-mode sets (answers stay).'], opts:[['That might be it','@reset'],['No, none of those','lost5']]},
+  lost5:{say:['One more: check the <b>Filters</b> button for a number badge. A filter like Unanswered hides answered questions, which can look like lost work.'], art:'t-lost'},
+
+  find:{say:['What are you trying to do?'],
+    opts:[['Find or switch to a set','@launcher'],['See every set','@sets-list'],['Share a link to a set','@links'],['A link opens the wrong page','@t-link'],['Copy link fails','@t-copy'],['Search in the launcher finds nothing','@t-search']]},
+  look:{say:['What looks off?'],
+    opts:[['Dark/light theme','@theme'],['Theme keeps changing','@t-dark'],['Math shows as code','@t-math'],['Fonts look plain or odd','@t-fonts'],['The header disappeared','@t-header'],['It’s hard to use on my phone','@phones']]},
+  learn:{say:['What would you like to learn?'],
+    opts:[['Instant vs Exam mode','@modes'],['Filters and chapters','@filters'],['Retry missed','@retry'],['Flags','@flags'],['Flashcard basics','@fc-flip'],['Studying starred cards','@fc-scope'],['Autoplay','@fc-autoplay'],['All shortcuts','@shortcuts'],['Saving and devices','@saving']]},
+  search:{say:['Type a few words about your problem in the box below and I’ll find matching articles.'], opts:[]},
+  fixed:{say:['Great, glad that sorted it! Anything else?'], opts:[['Yes, something else','start'],['No, thanks','bye']]},
+  bye:{say:['Happy studying! You can reopen me any time from the corner button.'], opts:[['Start over','start']]},
+  stuck:{say:['Sorry that didn’t do it. A few things that fix most odd problems:','<ol><li>Reload the page (progress is saved).</li><li>Make sure you’re not in a private window.</li><li>Try another browser such as Chrome, Safari or Edge.</li></ol>Or describe the problem below and I’ll look through the wiki.'], opts:[['Back to the start','start']]},
+};
+const artSay = id => { const a = BY[id]; return [`<b>${esc(a.title)}</b>`, a.html, `<a class="read" href="#${id}" data-art="${id}">Read the full article ${icon('right')}</a>`]; };
+
+const log = $('log'), choices = $('choices');
+let hist = [], cur = null, typingT = null;
+const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+function add(html, who){ const d = document.createElement('div'); d.className = 'msg ' + who; d.innerHTML = html; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; }
+function setChoices(list){
+  choices.innerHTML = list.map(([l, to], i) => `<button class="choice${to === 'start' || to === 'search' ? ' alt' : ''}" data-i="${i}">${esc(l)}</button>`).join('');
+  choices.querySelectorAll('.choice').forEach((b, i) => b.onclick = () => pick(list[i]));
+}
+function say(lines, then){
+  clearTimeout(typingT); choices.innerHTML = '';
+  const t = document.createElement('div'); t.className = 'typing'; t.innerHTML = '<i></i><i></i><i></i>'; log.appendChild(t); log.scrollTop = log.scrollHeight;
+  typingT = setTimeout(() => { t.remove(); lines.forEach(l => add(l, 'bot')); then && then(); }, reduce() ? 0 : 380);
+}
+function go(id, push = true){
+  if(push && cur) hist.push(cur);
+  cur = id;
+  if(id.startsWith('@')){
+    const a = id.slice(1);
+    say(artSay(a), () => { add('Did that fix it?', 'bot'); setChoices([['Yes, fixed','fixed'],['No, still stuck','stuck'],['Back','<back>'],['Start over','start']]); });
+    return;
+  }
+  const n = N[id];
+  say(n.say, () => {
+    if(n.art){ add(`<a class="read" href="#${n.art}" data-art="${n.art}">Read: ${esc(BY[n.art].title)} ${icon('right')}</a>`, 'bot'); add('Did that fix it?', 'bot');
+      setChoices([['Yes, fixed','fixed'],['No, still stuck', n.no || 'stuck'],['Back','<back>'],['Start over','start']]); }
+    else setChoices(id === 'start' ? n.opts : [...n.opts, ...(n.opts.length ? [['Back','<back>']] : []), ...(id !== 'start' ? [['Start over','start']] : [])]);
+  });
+}
+function pick([label, to]){
+  if(to === '<back>'){ back(); return; }
+  add(esc(label), 'me');
+  if(to === 'start'){ hist = []; cur = null; }
+  go(to);
+}
+function back(){
+  if(!hist.length) return;
+  const prev = hist.pop(); add('Back', 'me'); go(prev, false);
+}
+function ask(text){
+  add(esc(text), 'me');
+  const res = search(text).slice(0, 4);
+  if(cur) hist.push(cur);
+  cur = 'search';
+  if(!res.length){ say(['I couldn’t find anything for that. Try other words, or let me walk you through it.'], () => setChoices([['Walk me through it','start']])); return; }
+  say([res.length > 1 ? 'These look related. Which one fits?' : 'This looks related:'], () => setChoices([...res.map(r => [r.a.title, '@' + r.a.id]), ['None of these, walk me through it','start']]));
+}
+$('ask').onsubmit = e => { e.preventDefault(); const v = $('askq').value.trim(); if(v){ $('askq').value = ''; ask(v); } };
+$('bback').onclick = back;
+$('breset').onclick = () => { log.innerHTML = ''; hist = []; cur = null; go('start'); };
+log.addEventListener('click', e => { const a = e.target.closest('[data-art]'); if(a){ e.preventDefault(); openArticle(a.dataset.art); if(matchMedia('(max-width:860px)').matches) closeBot(); } });
+function openBot(){
+  $('bot').hidden = false; $('botbtn').hidden = true; $('botbtn').setAttribute('aria-expanded', 'true');
+  if(!log.children.length) go('start');
+  setTimeout(() => (choices.querySelector('.choice') || $('askq')).focus(), reduce() ? 0 : 400);
+}
+function closeBot(){ $('bot').hidden = true; $('botbtn').hidden = false; $('botbtn').setAttribute('aria-expanded', 'false'); $('botbtn').focus(); }
+$('botbtn').onclick = openBot; $('bclose').onclick = closeBot;
+addEventListener('keydown', e => { if(e.key === 'Escape' && !$('bot').hidden && e.target !== $('q')){ e.preventDefault(); closeBot(); } });
+
+// Open an article from the address (#id), or the helper with #help.
+if(location.hash === '#help') openBot();
+else if(BY[location.hash.slice(1)]) requestAnimationFrame(() => openArticle(location.hash.slice(1)));
+</script>
+</body>
+</html>

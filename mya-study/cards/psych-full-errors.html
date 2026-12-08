@@ -72,7 +72,7 @@ header{position:sticky;top:0;z-index:6;background:color-mix(in oklch,var(--bg) 9
 .iconbtn{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;font:inherit}
 .iconbtn:hover{color:var(--text);border-color:var(--line-strong)}
 .iconbtn[aria-pressed="true"]{color:var(--gc);border-color:var(--gc);background:var(--gc-soft)}
-#theme{margin-left:auto}
+#help{margin-left:auto}
 main{padding:26px 0 96px}
 h1{font-size:clamp(30px,6vw,42px);line-height:1.1;letter-spacing:-.02em;margin:0 0 4px;font-weight:600}
 .sub{margin:0;color:var(--muted)}
@@ -188,6 +188,7 @@ dialog::backdrop{background:oklch(20% 0.01 260 / .45)}
   <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
   <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><path d="M12 17h.01"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
   <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
@@ -203,6 +204,7 @@ dialog::backdrop{background:oklch(20% 0.01 260 / .45)}
 <header><div class="wrap top">
   <a class="back" id="back" href="#"><svg class="i" aria-hidden="true"><use href="#i-left"/></svg><span id="backname">Practice exam</span></a>
   <p class="brand serif">MYA Study</p>
+  <a class="iconbtn" id="help" href="../wiki.html" aria-label="Help and wiki" title="Help and wiki"><svg class="i" aria-hidden="true"><use href="#i-help"/></svg></a>
   <button class="iconbtn" id="theme" aria-label="Toggle light or dark theme"></button>
 </div></header>
 <main class="wrap">
