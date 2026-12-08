@@ -78,7 +78,16 @@ h1{font-size:clamp(30px,6vw,42px);line-height:1.1;letter-spacing:-.02em;margin:0
 .sub{margin:0;color:var(--muted)}
 .note{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:18px 0 0;padding:9px 14px;border-radius:10px;background:var(--gc-soft);font-size:14.5px}
 .linkbtn{border:0;background:none;color:var(--gc);font:inherit;font-weight:600;cursor:pointer;padding:2px 4px;text-decoration:underline;text-underline-offset:3px}
-.toolbar{display:flex;align-items:center;gap:8px;margin:22px 0 10px}
+.scope{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:22px 0 0}
+.scope .seg button{display:inline-flex;align-items:center;gap:6px;padding:6px 12px}
+.scope .seg button b{font-weight:600;font-variant-numeric:tabular-nums;color:var(--muted)}
+.scope .seg button[aria-pressed="true"] b{color:var(--text)}
+.scope .seg button:disabled{opacity:.45;cursor:default}
+.scope .seg svg.i{width:15px;height:15px}
+.scope .seg button[data-scope="star"] svg{color:var(--g3);fill:currentColor}
+.scope .seg button[data-scope="star"]:disabled svg{fill:none;color:inherit}
+.scope .tip{font-size:13.5px;color:var(--muted)}
+.toolbar{display:flex;align-items:center;gap:8px;margin:14px 0 10px}
 .count{font-weight:600;font-variant-numeric:tabular-nums;margin-right:auto}
 .count span{color:var(--muted);font-weight:500}
 .progress{height:6px;border-radius:99px;background:var(--sunken);overflow:hidden;margin-bottom:16px}
@@ -133,6 +142,7 @@ kbd{font:600 11.5px ui-monospace,monospace;border:1px solid var(--line-strong);b
 .list h2{font-size:22px;margin:0 0 12px}
 .lhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .lhead .seg{margin-left:auto}
+.lhead .btn{padding:6px 12px;font-size:14px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:3px}
 .seg button{border:0;background:none;font:inherit;font-size:14px;padding:5px 11px;border-radius:7px;color:var(--muted);cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--gc-soft);color:var(--text);font-weight:600}
@@ -200,6 +210,13 @@ dialog::backdrop{background:oklch(20% 0.01 260 / .45)}
   <p class="sub" id="subtitle"></p>
   <p class="note" id="resumed" hidden><span id="resumedtxt"></span><button class="linkbtn" id="startover">Start over</button></p>
 
+  <div class="scope">
+    <div class="seg" role="group" aria-label="Cards to study">
+      <button data-scope="all" aria-pressed="true">All cards <b id="n-all"></b></button><button data-scope="star" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg>Starred <b id="n-star"></b></button><button data-scope="learn" aria-pressed="false">Still learning <b id="n-learn"></b></button>
+    </div>
+    <span class="tip" id="scopetip"></span>
+  </div>
+
   <section id="study" aria-label="Flashcards">
     <div class="toolbar">
       <div class="count" id="count" aria-live="off"></div>
@@ -254,6 +271,7 @@ dialog::backdrop{background:oklch(20% 0.01 260 / .45)}
   <section class="list" aria-labelledby="listtitle">
     <div class="lhead">
       <h2 class="serif" id="listtitle"></h2>
+      <button class="btn" id="liststudy" hidden></button>
       <div class="seg" role="group" aria-label="Show terms">
         <button data-list="all" aria-pressed="true">All</button><button data-list="star" aria-pressed="false">Starred</button><button data-list="learn" aria-pressed="false">Still learning</button>
       </div>
@@ -424,7 +442,28 @@ function render(anim){
       : '<kbd>Space</kbd> flip · <kbd>←</kbd> <kbd>→</kbd> previous / next · <kbd>S</kbd> star · <kbd>P</kbd> autoplay';
     if(anim) slide(anim);
   }
+  renderScope();
   renderList();
+}
+const countOf = f => eligible(f).length;
+// The study toggle: which cards this round uses. Each choice shows how many cards it holds,
+// and an empty choice is disabled (with a tip) unless it is the one in use.
+function renderScope(){
+  const f = S.settings.filter, n = {all: IDS.length, star: countOf('star'), learn: countOf('learn')};
+  $('n-all').textContent = n.all; $('n-star').textContent = n.star; $('n-learn').textContent = n.learn;
+  document.querySelectorAll('[data-scope]').forEach(b => {
+    const k = b.dataset.scope;
+    b.setAttribute('aria-pressed', k === f);
+    b.disabled = k !== f && n[k] === 0;
+    b.title = b.disabled ? (k === 'star' ? 'Star cards to study just those' : 'Sort cards into Still learning first') : '';
+  });
+  $('scopetip').textContent = f === 'star' && S.session.queue.length
+    ? 'Studying only your starred cards.'
+    : n.star === 0 ? 'Tip: star cards with ☆, then study just your starred cards.' : '';
+}
+function setScope(f){
+  if(S.settings.filter === f && S.session.status === 'active' && S.session.queue.length) return;
+  S.settings.filter = f; restart();
 }
 function slide(cls){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -433,7 +472,7 @@ function slide(cls){
 }
 function renderEmpty(){
   const f = S.settings.filter;
-  $('emptytxt').textContent = f === 'star' ? 'No starred cards yet. Star cards with ☆ on a card or in the list below.'
+  $('emptytxt').textContent = f === 'star' ? 'No starred cards yet. Tap ☆ on a card or next to a term in the list below, then choose Starred.'
     : f === 'learn' ? 'No cards marked "Still learning". Turn on Track progress and sort some cards first.'
     : 'This set has no cards.';
   $('studyall').hidden = f === 'all';
@@ -452,10 +491,12 @@ function renderDone(){
   $('donebtns').innerHTML = (sort && learnIds.length ? `<button class="btn primary" id="d-learn">Review ${learnIds.length} still-learning card${learnIds.length === 1 ? '' : 's'}</button>` : '')
     + `<button class="btn${sort && learnIds.length ? '' : ' primary'}" id="d-restart">${icon('reset')}Restart flashcards</button>`
     + (s.history.length ? `<button class="btn" id="d-undo">${icon('undo')}Undo last card</button>` : '')
+    + (S.settings.filter !== 'star' && countOf('star') ? `<button class="btn" id="d-star">${icon('star')}Study ${countOf('star')} starred card${countOf('star') === 1 ? '' : 's'}</button>` : '')
     + `<a class="btn" href="${DECK.back}">Back to practice exam</a>`;
   if($('d-learn')) $('d-learn').onclick = () => restart(learnIds);
   $('d-restart').onclick = () => restart();
   if($('d-undo')) $('d-undo').onclick = undo;
+  if($('d-star')) $('d-star').onclick = () => setScope('star');
   $('done').querySelector('.btn').focus({preventScroll:true});
 }
 let listMode = 'all';
@@ -463,6 +504,9 @@ function renderList(){
   const ids = IDS.filter(id => listMode === 'all' || (listMode === 'star' ? S.stars[id] : S.marks[id] === 'learn'));
   $('listtitle').textContent = `Terms in this set (${DECK.cards.length})`;
   document.querySelectorAll('[data-list]').forEach(b => b.setAttribute('aria-pressed', b.dataset.list === listMode));
+  const ls = $('liststudy');
+  ls.hidden = listMode === 'all' || !ids.length || (S.settings.filter === listMode && S.session.status === 'active');
+  ls.textContent = `Study these ${ids.length} card${ids.length === 1 ? '' : 's'}`;
   const rows = $('rows'); rows.textContent = '';
   if(!ids.length){ const p = document.createElement('p'); p.className = 'sub'; p.textContent = listMode === 'star' ? 'No starred cards.' : 'No cards marked "Still learning".'; rows.append(p); return; }
   for(const id of ids){
@@ -527,6 +571,8 @@ $('shuffle').onclick = () => { S.settings.shuffle = !S.settings.shuffle; restart
 $('studyall').onclick = () => { S.settings.filter = 'all'; restart(); };
 $('startover').onclick = () => restart();
 document.querySelectorAll('[data-list]').forEach(b => b.onclick = () => { listMode = b.dataset.list; renderList(); });
+document.querySelectorAll('[data-scope]').forEach(b => b.onclick = () => setScope(b.dataset.scope));
+$('liststudy').onclick = () => { setScope(listMode); scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); };
 
 // Pointer: a tap flips; a horizontal swipe goes next/previous (or Know/Still learning when tracking progress).
 let drag = null;

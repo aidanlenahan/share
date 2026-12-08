@@ -179,6 +179,37 @@ const NP = deckSize('Personality'), NE = deckSize('Errors'), NS = deckSize('Soci
   // --- XSS-safe rendering: card text is never parsed as HTML ---
   check((await page.evaluate(() => /<[a-z]/i.test(document.getElementById('tfront').innerHTML))) === false, 'card text rendered as text');
 
+  // --- Study toggle: All / Starred / Still learning, on a fresh deck ---
+  const scopeOn = () => page.$eval('[data-scope][aria-pressed="true"]', b => b.dataset.scope);
+  check(await scopeOn() === 'all', 'toggle starts on All cards');
+  check(await page.isDisabled('[data-scope="star"]'), 'Starred disabled with no stars');
+  check((await page.textContent('#scopetip')).includes('star'), 'tip explains how to star');
+  await page.keyboard.press('s');                       // star card 1
+  await page.click('#mknow'); await page.click('#mknow');
+  await page.keyboard.press('s');                       // star card 3
+  check((await page.textContent('#n-star')) === '2' && !(await page.isDisabled('[data-scope="star"]')), 'Starred count 2 and enabled');
+  await page.click('[data-scope="star"]');
+  check(await scopeOn() === 'star' && (await page.textContent('#count')).replace(/\s+/g, ' ').trim() === '1 / 2', 'Starred toggle studies only 2 cards');
+  check((await page.textContent('#scopetip')).includes('only your starred'), 'starred mode is labelled');
+  check(await page.evaluate(() => S.settings.filter) === 'star', 'toggle and Options filter stay in sync');
+  await page.keyboard.press('s');                       // unstar current card mid-round: it stays in this round
+  check((await page.textContent('#count')).includes('/ 2') && (await page.textContent('#n-star')) === '1', 'unstarring keeps the round, updates count');
+  await page.click('#mknow'); await page.click('#mknow');
+  check(await page.isVisible('#done') && (await page.isVisible('.scope')), 'done screen keeps the toggle');
+  await page.click('[data-scope="all"]');
+  check((await page.textContent('#count')).includes(`/ ${NE}`), 'back to All cards');
+  await page.evaluate(() => { S.session.pos = S.session.queue.length - 1; render(); });
+  await page.click('#mknow');
+  check(await page.isVisible('#d-star') && (await page.textContent('#d-star')).includes('1 starred'), 'done screen offers starred cards');
+  await page.click('#d-star');
+  check((await page.textContent('#count')).replace(/\s+/g, ' ').trim() === '1 / 1', 'done-screen shortcut studies starred');
+  await page.click('[data-scope="all"]');
+  await page.click('[data-list="star"]');
+  check(await page.isVisible('#liststudy') && (await page.textContent('#liststudy')) === 'Study these 1 card', 'list offers Study these');
+  await page.click('#liststudy');
+  check(await scopeOn() === 'star' && !(await page.isVisible('#liststudy')), 'list button starts starred round');
+  await page.click('[data-list="all"]');
+
   // --- Mobile layout: no horizontal overflow; swipe left = next when not sorting ---
   const m = await browser.newContext({ ...devices['iPhone 13'] });
   await m.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => r.abort());
@@ -186,6 +217,7 @@ const NP = deckSize('Personality'), NE = deckSize('Errors'), NS = deckSize('Soci
   mp.on('pageerror', e => errors.push(e.message));
   await mp.goto(`${base}/cards/psych-full-social.html`);
   check(await mp.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no horizontal overflow on phone');
+  await mp.screenshot({ path: path.join(require('os').tmpdir(), 'fc-mobile-top.png') });
   await mp.tap('#card');
   check(await mp.$eval('#card', c => c.classList.contains('flipped')), 'tap flips on phone');
   await mp.screenshot({ path: path.join(require('os').tmpdir(), 'fc-mobile.png') });
