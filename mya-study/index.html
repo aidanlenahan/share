@@ -75,7 +75,8 @@ body.hdr-hidden header{transform:translateY(-100%)}
 .brand{font-size:19px;font-weight:600;letter-spacing:-.01em;margin:0}
 .iconbtn{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
 .iconbtn:hover{color:var(--text);border-color:var(--line-strong)}
-#theme{margin-left:auto;flex:none}
+#help{margin-left:auto;flex:none}
+#theme{flex:none}
 /* Set picker: header button opens a full-screen launcher of every set, grouped by subject. */
 .pk-trigger{display:flex;align-items:center;gap:9px;min-width:0;flex:0 1 520px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:15px;padding:7px 12px;border-radius:11px;cursor:pointer;text-align:left;box-shadow:var(--shadow);transition:border-color .2s var(--ease)}
 .pk-trigger:hover,.pk-trigger[aria-expanded="true"]{border-color:var(--gc)}
@@ -300,6 +301,7 @@ code{background:var(--sunken);padding:1px 5px;border-radius:5px;font-size:.92em}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><path d="M12 17h.01"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
   <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></symbol>
   <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></symbol>
@@ -321,6 +323,7 @@ code{background:var(--sunken);padding:1px 5px;border-radius:5px;font-size:.92em}
     <div class="top">
       <p class="brand serif">MYA Study</p>
       <button class="pk-trigger" id="picker" aria-haspopup="dialog" aria-expanded="false"></button>
+      <a class="iconbtn" id="help" href="wiki.html" aria-label="Help and wiki" title="Help and wiki"><svg class="i"><use href="#i-help"/></svg></a>
       <button class="iconbtn" id="theme" aria-label="Toggle light or dark theme"><svg class="i"><use href="#i-moon"/></svg></button>
     </div>
   </div>

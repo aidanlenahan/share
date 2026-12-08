@@ -265,6 +265,19 @@ def main():
     (ROOT / "index.html").write_text(
         tpl.replace("/*__DATA__*/null", json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")), encoding="utf-8")
     print("wrote index.html")
+    write_wiki(data, tpl)
+
+def write_wiki(data, tpl_main):
+    """wiki.html: help articles and the troubleshooting helper. Gets the theme and a short list of the sets."""
+    tpl = (TOOLS / "wiki.html").read_text(encoding="utf-8")
+    assert tpl.count("/*__SITE__*/null") == 1 and tpl.count("/*__THEME__*/") == 1
+    names, order = dict(SUBJECTS), [i for i, _ in SUBJECTS]
+    sets = [{"id": g["id"], "subjectName": names[g["subject"]], "name": g["name"], "title": g["title"], "count": g["count"],
+             "quizlet": bool(g["quizlet"]), "decks": g.get("decks", []), "open": bool(g.get("open"))}
+            for g in sorted(data, key=lambda g: order.index(g["subject"]))]
+    site = json.dumps({"sets": sets}, ensure_ascii=False).replace("</", "<\\/")
+    (ROOT / "wiki.html").write_text(tpl.replace("/*__THEME__*/", theme_css(tpl_main)).replace("/*__SITE__*/null", site), encoding="utf-8")
+    print("wrote wiki.html")
 
 def write_decks(data, tpl_main):
     tpl = (TOOLS / "flashcards.html").read_text(encoding="utf-8")

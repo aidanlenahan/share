@@ -21,6 +21,9 @@ tools/ref.json             per-set subtitle + reference dropdown HTML, keyed by 
 tools/flashcards.html      built-in flashcard page template (decks in DECKS, build.py)
 tools/test_flashcards.js   Playwright e2e check: python3 tools/build.py && node tools/test_flashcards.js
 cards/<deck-id>.html       GENERATED flashcard pages (do not edit)
+tools/wiki.html            help wiki + troubleshooting helper template (articles, keywords, flowchart in its script)
+tools/test_wiki.js         Playwright check of the wiki: python3 tools/build.py && node tools/test_wiki.js
+wiki.html                  GENERATED help wiki (do not edit); linked from the ? button in every header
 tools/merge_psych.py       one-off: merged psych/parts/ch3-5 into one exam + card set
 tmp-import/                drop zone for source material (contents gitignored, keep .gitkeep)
 <subject>/                 chem/, psych/, calc/ ... practice exam markdown
@@ -145,6 +148,10 @@ When flashcards are made, the exam's page must get a Quizlet button with a place
 ### Built-in flashcard pages
 
 Only the Psych Full Review set (id 23) has these: three decks listed in `DECKS` in `tools/build.py`, each built from a "Term - definition" `.txt` into `cards/<deck-id>.html` from `tools/flashcards.html`, with a button per deck on the exam page. Basic flip/sort/star/shuffle/autoplay only, progress in localStorage. Do not add decks for other sets unless the user asks.
+
+### Help wiki
+
+`wiki.html` is built from `tools/wiki.html`. The set list in it comes from `GROUPS`, so new sets show up automatically. When a feature of the exam or flashcard pages changes, update its article in the `A` array (body, and a long `kw` keyword list), and the helper flowchart in `N` if the change adds a new problem or fixes one. Every troubleshooting article must be reachable from `N`; `test_wiki.js` checks this, and also checks that every link resolves.
 
 ## Registering a set
 
