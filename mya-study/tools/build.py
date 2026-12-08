@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 TOOLS = ROOT / "tools"
 
 SUBJECTS = [("chem", "Chemistry"), ("psych", "Psychology"), ("chem2", "Chem Archive"), ("calc", "Calc")]
+SUBJ = dict(SUBJECTS)
 GROUPS = [
     # id (permanent, used in links #set=ID; never reuse or renumber), subject, slug, tab name, practice file, flashcard file, Quizlet URL
     (1, "chem", "7-8", "Lectures 7–8", "chem/Lectures_7-8_Practice_Problems.md", "chem/flashcards/Lectures_7-8_Flashcards.txt",
@@ -79,6 +80,28 @@ DECKS = {
         ("psych-full-social", "Social Psychology", "psych/flashcards/Psych_Full_Review_Social_Flashcards.txt"),
     ],
 }
+
+# Combined decks: several DECKS sources joined in the order given (never shuffled), optionally filtered.
+# They have no owning exam; they are listed in the launcher's Flashcards view and link back to it.
+# (deck id, name, subtitle, subject, [source deck ids], keep: "all" | "no-cases", date added)
+COMBOS = [
+    ("psych-full-all", "Full Review: all cards", "Errors in Thinking · Social Psychology · Personality", "psych",
+     ["psych-full-errors", "psych-full-social", "psych-full-personality"], "all", "2026-12-08"),
+    ("psych-full-terms", "Full Review: no case studies", "Errors in Thinking · Social Psychology · Personality", "psych",
+     ["psych-full-errors", "psych-full-social", "psych-full-personality"], "no-cases", "2026-12-08"),
+]
+
+# Case studies: a named study, experiment or real case. Terms with a year in them or the word "study" count,
+# except the concepts below that only carry a citation; the named cases below count too.
+CASE_NOT = {"Positive illusions (Taylor & Brown, 1988)", "Recognition heuristic (Goldstein & Gigerenzer, 2002)",
+            "Generic parts technique (McCaffrey, 2012)", "Learned helplessness (Seligman & Maier, 1967)",
+            "Homosexuality removed (1973)"}
+CASE_ALSO = {"Steve problem", "Flood vs. earthquake", "Disease problem", "Theater season tickets", "Lemon juice robber",
+             "Milgram's variations", "Kitty Genovese", "Genain quadruplets"}
+
+def is_case(term):
+    if term in CASE_NOT: return False
+    return term in CASE_ALSO or bool(re.search(r"\b(1[89]|20)\d\d\b|\b[Ss]tudy\b", term))
 
 def card_id(term):
     """Stable card id from the term, so stars and progress survive reordering and definition edits."""
@@ -247,7 +270,7 @@ def main():
             assert card_text.count("\\wd\\") == ncards, (cards, "separator mismatch")
         decks = []
         for did, dname, dpath in DECKS.get(slug, []):
-            decks.append({"id": did, "name": dname, "cards": parse_deck(ROOT / dpath), "href": f"cards/{did}.html"})
+            decks.append({"id": did, "name": dname, "cards": parse_deck(ROOT / dpath), "href": f"cards/{did}.html", "path": dpath})
         r = ref.get(slug, {})
         data.append({"id": sid, "subject": subject, "slug": slug, "name": name, "title": r.get("subtitle", ""), "date": added_date(exam),
                      "intro": r.get("ref_html", ""), "sections": secs, "count": n, "cards": ncards, "quizlet": quizlet,
@@ -255,11 +278,16 @@ def main():
                      "_decks": decks,
                      **({"open": True} if not mcq else {})})
         print(f"{subject:6} {slug:10} {n:3} questions {ncards:4} cards")
-    write_decks(data, (TOOLS / "template.html").read_text(encoding="utf-8"))
+    tpl_main = (TOOLS / "template.html").read_text(encoding="utf-8")
+    write_decks(data, tpl_main)
+    browse = [{"id": d["id"], "name": d["name"], "sub": f"{g['name']} · {SUBJ[g['subject']]}", "subject": g["subject"],
+               "count": len(d["cards"]), "href": d["href"], "date": added_date(d["path"]), "set": g["id"], "n": i % 6 + 1}
+              for i, g in enumerate(data) for d in g["_decks"]]
+    browse += write_combos(data, tpl_main)
     for g in data:
         del g["_decks"]
     present = {g["subject"] for g in data}
-    payload = {"subjects": [{"id": i, "name": nm} for i, nm in SUBJECTS if i in present], "groups": data}
+    payload = {"subjects": [{"id": i, "name": nm} for i, nm in SUBJECTS if i in present], "groups": data, "decks": browse}
     tpl = (TOOLS / "template.html").read_text(encoding="utf-8")
     assert tpl.count("/*__DATA__*/null") == 1
     (ROOT / "index.html").write_text(
@@ -279,20 +307,43 @@ def write_wiki(data, tpl_main):
     (ROOT / "wiki.html").write_text(tpl.replace("/*__THEME__*/", theme_css(tpl_main)).replace("/*__SITE__*/null", site), encoding="utf-8")
     print("wrote wiki.html")
 
-def write_decks(data, tpl_main):
+def deck_tpl(tpl_main):
     tpl = (TOOLS / "flashcards.html").read_text(encoding="utf-8")
     assert tpl.count("/*__DECK__*/null") == 1 and tpl.count("/*__THEME__*/") == 1
-    tpl = tpl.replace("/*__THEME__*/", theme_css(tpl_main))
+    return tpl.replace("/*__THEME__*/", theme_css(tpl_main))
+
+def write_deck_page(tpl, deck):
     out = ROOT / "cards"
+    out.mkdir(exist_ok=True)
+    (out / f"{deck['id']}.html").write_text(
+        tpl.replace("/*__DECK__*/null", json.dumps(deck, ensure_ascii=False).replace("</", "<\\/")), encoding="utf-8")
+    print(f"       deck {deck['id']:24} {len(deck['cards']):4} cards -> cards/{deck['id']}.html")
+
+def write_combos(data, tpl_main):
+    """Combined decks (COMBOS): returns their entries for the launcher's Flashcards view."""
+    tpl, src = deck_tpl(tpl_main), {d["id"]: d for g in data for d in g["_decks"]}
+    taken = {d["id"] for d in src.values()}
+    out = []
+    for k, (did, name, sub, subject, parts, keep, date) in enumerate(COMBOS):
+        assert did not in taken, ("deck id reused", did); taken.add(did)
+        assert keep in ("all", "no-cases"), (did, keep)
+        cards = [c for p in parts for c in src[p]["cards"] if keep == "all" or not is_case(c["t"])]
+        ids = [c["id"] for c in cards]
+        assert len(set(ids)) == len(ids), (did, "duplicate terms", sorted({x for x in ids if ids.count(x) > 1}))
+        n = (len(data) + k) % 6 + 1
+        write_deck_page(tpl, {"id": did, "title": name, "setName": "Psych Full Review", "backName": "Flashcards", "back": "../index.html#cards",
+                              "backLabel": "flashcards", "color": [f"var(--g{n})", f"var(--g{n}-soft)"], "cards": cards})
+        out.append({"id": did, "name": name, "sub": sub, "subject": subject, "count": len(cards),
+                    "href": f"cards/{did}.html", "date": date, "set": None, "n": n})
+    return out
+
+def write_decks(data, tpl_main):
+    tpl = deck_tpl(tpl_main)
     for i, g in enumerate(data):
         for d in g["_decks"]:
             n = i % 6 + 1  # same accent colour the set has on the main page
-            deck = {"id": d["id"], "title": d["name"], "setName": g["name"], "back": f"../index.html#set={g['id']}",
-                    "color": [f"var(--g{n})", f"var(--g{n}-soft)"], "cards": d["cards"]}
-            out.mkdir(exist_ok=True)
-            (out / f"{d['id']}.html").write_text(
-                tpl.replace("/*__DECK__*/null", json.dumps(deck, ensure_ascii=False).replace("</", "<\\/")), encoding="utf-8")
-            print(f"       deck {d['id']:24} {len(d['cards']):4} cards -> cards/{d['id']}.html")
+            write_deck_page(tpl, {"id": d["id"], "title": d["name"], "setName": g["name"], "back": f"../index.html#set={g['id']}",
+                                  "backLabel": "practice exam", "color": [f"var(--g{n})", f"var(--g{n}-soft)"], "cards": d["cards"]})
 
 if __name__ == "__main__":
     main()

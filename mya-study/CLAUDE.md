@@ -2,7 +2,7 @@
 
 Static study site: `index.html` is a single page of interactive practice exams, grouped by subject (Chemistry, Psychology, Chem Archive, Calc). It is **generated**. Never hand-edit `index.html`.
 
-The page opens on the launcher; `#set=ID` in the address opens that set directly (each set page has a Copy link button), and Back returns to the launcher. Navigation is a full-screen launcher ("Study sets"): the header button, the collapsed-header pill, Ctrl K or `/` open it; sets show as cards grouped by subject, with search and a "Continue" row. It is built from `GROUPS`, so a registered set appears there automatically. Each card shows the date its practice file was first committed (`added_date()` in `build.py`, via `git log`; today if uncommitted), and the launcher sorts each subject by course order, newest, or oldest. Rebuild after committing a new set so its date is the real commit date.
+The page opens on the launcher; `#set=ID` in the address opens that set directly (each set page has a Copy link button), and Back returns to the launcher. Navigation is a full-screen launcher ("Study sets"): the header button, the collapsed-header pill, Ctrl K or `/` open it; sets show as cards grouped by subject, with search and a "Continue" row. It is built from `GROUPS`, so a registered set appears there automatically. Each card shows the date its practice file was first committed (`added_date()` in `build.py`, via `git log`; today if uncommitted), and the launcher sorts each subject by course order, newest, or oldest. Rebuild after committing a new set so its date is the real commit date. The launcher has a second view, **Flashcards** (`#cards`), listing every built-in deck (`DECKS` and `COMBOS` in `build.py`) with the same search, dates and sort; deck dates come from the deck file's first commit (combined decks carry an explicit date).
 
 ## Core rules
 
@@ -148,6 +148,8 @@ When flashcards are made, the exam's page must get a Quizlet button with a place
 ### Built-in flashcard pages
 
 Only the Psych Full Review set (id 23) has these: three decks listed in `DECKS` in `tools/build.py`, each built from a "Term - definition" `.txt` into `cards/<deck-id>.html` from `tools/flashcards.html`, with a button per deck on the exam page. Basic flip/sort/star/shuffle/autoplay only, progress in localStorage. Do not add decks for other sets unless the user asks.
+
+`COMBOS` in `build.py` builds combined decks from existing `DECKS` sources, in the order listed and never shuffled, written to `cards/<id>.html` and linked only from the launcher's Flashcards view (their back link goes to `index.html#cards`). `keep="no-cases"` drops case-study cards: `is_case()` counts a term with a year or the word "study", minus `CASE_NOT` (concepts that only carry a citation), plus `CASE_ALSO` (named cases with no year). When a source deck gains a case-study card without a year, add it to `CASE_ALSO`.
 
 ### Help wiki
 
