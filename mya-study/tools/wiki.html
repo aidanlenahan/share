@@ -421,7 +421,7 @@ const A = [
  body:()=>`<p>There are two kinds of flashcards:</p>
  <ul><li><b>Quizlet</b>: many sets have a <span class="ui">Study flashcards on Quizlet</span> button under the title. It opens the matching Quizlet set in a new tab.</li>
  <li><b>Built-in flashcard pages</b>: ${DECKSETS.length ? deckLinks() + '. Their buttons are on that set’s page, next to the Quizlet button.' : 'none at the moment.'} They work like Quizlet’s flashcards (flip, Know / Still learning, star, shuffle, autoplay, read aloud) and save progress in your browser.</li></ul>
- <p>Every built-in deck is also listed in the launcher’s <span class="ui">Flashcards</span> view (<code>index.html#cards</code>). That view also has two combined Psych Full Review decks, in order Errors in Thinking, Social Psychology, then Personality, not shuffled: <b>Full Review: all cards</b>, and <b>Full Review: no case studies</b>, which leaves out cards about a named study, experiment or real case (e.g. “Milgram (1963)”, “Kitty Genovese”) and keeps the terms and concepts.</p>
+ <p>The launcher’s <span class="ui">Flashcards</span> view (<code>index.html#cards</code>) lists every built-in deck. <b>Full Review: all cards</b> starts with terms from Errors in Thinking, Social Psychology, Personality, then Disorders, Learning, Memory &amp; Therapy. Cases and studies follow in the same topic order and show the scenario or findings first by default. <b>Full Review: no case studies</b> contains the terms and concepts. Each definition in both decks names its topic.</p>
  <p>Sets without either button (for example the calculus problem sets) have no flashcards.</p>`,
  rel:['fc-flip','fc-track','t-quizlet']},
 {id:'fc-flip', cat:'cards', title:'Flipping and moving between cards',

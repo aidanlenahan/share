@@ -78,26 +78,30 @@ DECKS = {
         ("psych-full-personality", "Personality", "psych/flashcards/Psych_Full_Review_Personality_Flashcards.txt"),
         ("psych-full-errors", "Errors in Thinking", "psych/flashcards/Psych_Full_Review_Errors_Flashcards.txt"),
         ("psych-full-social", "Social Psychology", "psych/flashcards/Psych_Full_Review_Social_Flashcards.txt"),
+        ("psych-full-disorders", "Disorders, Learning, Memory & Therapy", "psych/flashcards/Psych_Full_Review_Disorders_Flashcards.txt"),
     ],
 }
 
 # Combined decks: several DECKS sources joined in the order given (never shuffled), optionally filtered.
 # They have no owning exam; they are listed in the launcher's Flashcards view and link back to it.
-# (deck id, name, subtitle, subject, [source deck ids], keep: "all" | "no-cases", date added)
+# (deck id, name, subtitle, subject, [source deck ids], keep: "cases-last" | "no-cases", date added)
+FULL_REVIEW_PARTS = ["psych-full-errors", "psych-full-social", "psych-full-personality", "psych-full-disorders"]
+FULL_REVIEW_TOPICS = "Errors in Thinking · Social Psychology · Personality · Disorders, Learning, Memory & Therapy"
 COMBOS = [
-    ("psych-full-all", "Full Review: all cards", "Errors in Thinking · Social Psychology · Personality", "psych",
-     ["psych-full-errors", "psych-full-social", "psych-full-personality"], "all", "2026-12-08"),
-    ("psych-full-terms", "Full Review: no case studies", "Errors in Thinking · Social Psychology · Personality", "psych",
-     ["psych-full-errors", "psych-full-social", "psych-full-personality"], "no-cases", "2026-12-08"),
+    ("psych-full-all", "Full Review: all cards", FULL_REVIEW_TOPICS, "psych",
+     FULL_REVIEW_PARTS, "cases-last", "2026-12-08"),
+    ("psych-full-terms", "Full Review: no case studies", FULL_REVIEW_TOPICS, "psych",
+     FULL_REVIEW_PARTS, "no-cases", "2026-12-08"),
 ]
 
 # Case studies: a named study, experiment or real case. Terms with a year in them or the word "study" count,
 # except the concepts below that only carry a citation; the named cases below count too.
 CASE_NOT = {"Positive illusions (Taylor & Brown, 1988)", "Recognition heuristic (Goldstein & Gigerenzer, 2002)",
-            "Generic parts technique (McCaffrey, 2012)", "Learned helplessness (Seligman & Maier, 1967)",
-            "Homosexuality removed (1973)"}
+            "Generic parts technique (McCaffrey, 2012)"}
 CASE_ALSO = {"Steve problem", "Flood vs. earthquake", "Disease problem", "Theater season tickets", "Lemon juice robber",
-             "Milgram's variations", "Kitty Genovese", "Genain quadruplets"}
+             "Milgram's variations", "Kitty Genovese", "Genain quadruplets", "Farmer from Song", "Ring of Gyges",
+             "Pavlov's dogs", "Skinner box", "Corpus callosum finding", "Asch independence",
+             "Reducing conformity in Asch", "Why wallets came back"}
 
 def is_case(term):
     if term in CASE_NOT: return False
@@ -326,8 +330,17 @@ def write_combos(data, tpl_main):
     out = []
     for k, (did, name, sub, subject, parts, keep, date) in enumerate(COMBOS):
         assert did not in taken, ("deck id reused", did); taken.add(did)
-        assert keep in ("all", "no-cases"), (did, keep)
-        cards = [c for p in parts for c in src[p]["cards"] if keep == "all" or not is_case(c["t"])]
+        assert keep in ("cases-last", "no-cases"), (did, keep)
+        terms, cases = [], []
+        for part in parts:
+            topic = src[part]["name"]
+            for card in src[part]["cards"]:
+                entry = {**card, "d": f"{topic} · {card['d']}"}
+                if is_case(card["t"]):
+                    cases.append({**entry, "case": True})
+                else:
+                    terms.append(entry)
+        cards = terms + cases if keep == "cases-last" else terms
         ids = [c["id"] for c in cards]
         assert len(set(ids)) == len(ids), (did, "duplicate terms", sorted({x for x in ids if ids.count(x) > 1}))
         n = (len(data) + k) % 6 + 1

@@ -18,7 +18,7 @@ function check(cond, msg) { if (cond) { passes++; } else { failures++; console.l
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 // Deck sizes come from the card files, so adding cards does not break the test.
 const deckSize = name => fs.readFileSync(path.join(ROOT, `psych/flashcards/Psych_Full_Review_${name}_Flashcards.txt`), 'utf8').split('\n').filter(l => l.includes(' - ')).length;
-const NP = deckSize('Personality'), NE = deckSize('Errors'), NS = deckSize('Social');
+const NP = deckSize('Personality'), NE = deckSize('Errors'), NS = deckSize('Social'), ND = deckSize('Disorders');
 
 (async () => {
   await new Promise(r => server.listen(0, '127.0.0.1', r));
@@ -31,14 +31,30 @@ const NP = deckSize('Personality'), NE = deckSize('Errors'), NS = deckSize('Soci
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
 
-  // --- Exam page: three deck buttons on Full Review only ---
+  // --- Exam page: four deck buttons on Full Review only ---
   await page.goto(`${base}/index.html#set=23`);
   const decks = await page.$$eval('.decks a', as => as.map(a => [a.textContent.trim(), a.getAttribute('href')]));
-  check(decks.length === 3, `3 deck buttons on Full Review, got ${decks.length}`);
+  check(decks.length === 4, `4 deck buttons on Full Review, got ${decks.length}`);
   check(decks[0][1] === 'cards/psych-full-personality.html' && new RegExp(NP + '$').test(decks[0][0]), 'Personality button + count');
-  check((await page.textContent('.counts')).includes(String(NP + NE + NS)), 'flashcard total shown');
+  check(decks[3][1] === 'cards/psych-full-disorders.html' && new RegExp(ND + '$').test(decks[3][0]), 'Disorders button + count');
+  check((await page.textContent('.counts')).includes(String(NP + NE + NS + ND)), 'flashcard total shown');
   await page.goto(`${base}/index.html#set=15`);
   check((await page.$$('.decks a')).length === 0, 'no deck buttons on other sets');
+
+  await page.goto(`${base}/cards/psych-full-all.html`);
+  const combined = await page.evaluate(() => DECK.cards);
+  const firstCase = combined.findIndex(c => c.case);
+  check(combined.length === NP + NE + NS + ND && new Set(combined.map(c => c.id)).size === combined.length, 'all source cards appear once');
+  check(firstCase > 0 && combined.slice(firstCase).every(c => c.case), 'cases follow all terms');
+  const topicOrder = ['Errors in Thinking', 'Social Psychology', 'Personality', 'Disorders, Learning, Memory & Therapy'];
+  for (const partition of [combined.slice(0, firstCase), combined.slice(firstCase)]) {
+    const topics = partition.map(c => c.d.split(' · ', 1)[0]);
+    check(topics.every((topic, i) => !i || topicOrder.indexOf(topic) >= topicOrder.indexOf(topics[i - 1]))
+      && JSON.stringify([...new Set(topics)]) === JSON.stringify(topicOrder), 'partition has all four topics in course order');
+  }
+  check((await page.textContent('#tfront')) === combined[0].t, 'combined deck shows terms first');
+  await page.evaluate(index => { for (let i = 0; i < index; i++) doNext(); }, firstCase);
+  check((await page.textContent('#tfront')) === combined[firstCase].d, 'combined deck shows case descriptions first');
 
   // --- Open a deck from the exam page ---
   await page.goto(`${base}/index.html#set=23`);
