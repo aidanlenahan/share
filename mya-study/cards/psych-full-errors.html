@@ -424,7 +424,8 @@ function render(anim){
   if(showEmpty) renderEmpty();
   else if(showDone) renderDone();
   else {
-    const c = cur(), frontSide = st.front === 'term' ? 'term' : 'def', backSide = frontSide === 'term' ? 'def' : 'term';
+    const c = cur(), termFirst = (st.front === 'term') !== Boolean(c.case);
+    const frontSide = termFirst ? 'term' : 'def', backSide = termFirst ? 'def' : 'term';
     setFace($('ffront'), $('sfront'), $('tfront'), frontSide, c);
     setFace($('fback'), $('sback'), $('tback'), backSide, c);
     card.classList.toggle('flipped', s.flipped);
