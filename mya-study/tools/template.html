@@ -728,7 +728,7 @@ function render(){
     gs.submitted = true; fresh = null; save(); render(); scrollTo({top:0, behavior:'smooth'});
   };
   drawQs(g, gs); drawStats(g, gs);
-  if(open) typeset(main.querySelector('.intro'));
+  typeset(main.querySelector('.intro'));
 }
 
 function updateBadge(gs){
