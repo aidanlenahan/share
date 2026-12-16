@@ -68,6 +68,7 @@ GROUPS = [
      "https://quizlet.com/1235721240/mya-chem-lecture-15-flash-cards"),
     (21, "calc", "opt", "Optimization", "calc/Optimization_Practice_Problems.md", None, None),
     (22, "calc", "rr", "Related Rates", "calc/Related_Rates_Practice_Problems.md", None, None),
+    (24, "calc", "rr-opt-final", "Final: Rates + Opt", "calc/Final_Review_Related_Rates_Optimization_Practice_Problems.md", None, None),
 ]
 
 # Built-in flashcard pages (tools/flashcards.html), one page per deck, linked from the owning set's exam page.
