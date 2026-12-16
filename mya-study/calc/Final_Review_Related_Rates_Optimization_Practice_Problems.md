@@ -2,263 +2,177 @@
 
 ## Related Rates
 
-**1.** A rectangle has its length increasing at \(2\) cm/s and its width increasing at \(3\) cm/s. Find the rate at which its area is increasing when the length is \(3\) cm and the width is \(4\) cm. Include units.
+**1.** A rectangle has its length increasing at \(2\) cm/s and its width increasing at \(3\) cm/s. At what rate is its area increasing when the length is \(3\) cm and the width is \(4\) cm?
 
-**2.** A rectangle has its length increasing at \(2\) cm/s and its width increasing at \(3\) cm/s. Find the rate at which its diagonal (the distance between opposite corners) is increasing when the length is \(3\) cm and the width is \(4\) cm. Include units.
+- A. \(6\) cm²/s
+- B. \(18\) cm²/s
+- C. \(17\) cm²/s
+- D. \(12\) cm²/s
 
-**3.** A \(5\)-foot ladder leans against a vertical wall. The bottom of the ladder is pulled away from the wall at a constant rate of \(2\) ft/s. How fast is the top of the ladder sliding down the wall when the bottom is \(3\) ft from the wall? Include units.
+**2.** A rectangle has its length increasing at \(2\) cm/s and its width increasing at \(3\) cm/s. At what rate is its diagonal (the distance between opposite corners) increasing when the length is \(3\) cm and the width is \(4\) cm?
+
+- A. \(\tfrac{18}{5}\) cm/s
+- B. \(18\) cm/s
+- C. \(\sqrt{13}\) cm/s
+- D. \(\tfrac{17}{5}\) cm/s
+
+**3.** A \(5\)-foot ladder leans against a vertical wall. The bottom of the ladder is pulled away from the wall at a constant \(2\) ft/s. How fast is the top of the ladder sliding down the wall when the bottom is \(3\) ft from the wall?
+
+- A. \(\tfrac{8}{3}\) ft/s
+- B. \(2\) ft/s
+- C. \(6\) ft/s
+- D. \(\tfrac{3}{2}\) ft/s
 
 **4.** A \(13\)-ft ladder leans against a wall. Its base slides away from the wall at \(2\) ft/s. How fast is the top sliding down when the base is \(5\) ft from the wall?
 
-**5.** A \(6\)-ft person walks away from a \(15\)-ft lamp post at \(4\) ft/s. How fast is (a) the tip of the shadow moving, and (b) the length of the shadow growing?
+- A. \(\tfrac{24}{5}\) ft/s
+- B. \(\tfrac{5}{6}\) ft/s
+- C. \(\tfrac{5}{12}\) ft/s
+- D. \(10\) ft/s
 
-**6.** A spherical balloon is inflated at \(100\) cm³/s. How fast is its radius increasing when \(r = 10\) cm?
+**5.** A \(6\)-ft person walks away from a \(15\)-ft lamp post at \(4\) ft/s. How fast is the tip of the shadow moving, and how fast is the length of the shadow growing?
 
-Volume of a sphere: \(V = \tfrac{4}{3}\pi r^3\).
+- A. Tip \(\tfrac{20}{3}\) ft/s; length \(\tfrac{8}{3}\) ft/s
+- B. Tip \(\tfrac{8}{3}\) ft/s; length \(\tfrac{20}{3}\) ft/s
+- C. Tip \(4\) ft/s; length \(\tfrac{8}{3}\) ft/s
+- D. Tip \(\tfrac{20}{3}\) ft/s; length \(4\) ft/s
 
-**7.** Water is pumped into an inverted conical tank (vertex down) at \(8\) ft³/min. The tank's top radius is half its height, so the water satisfies \(r = \tfrac{h}{2}\). How fast is the water level rising when the water is \(4\) ft deep?
+**6.** A spherical balloon is inflated at \(100\) cm³/s. How fast is its radius increasing when \(r = 10\) cm? (\(V = \tfrac{4}{3}\pi r^3\))
 
-Volume of a cone: \(V = \tfrac{1}{3}\pi r^2 h\).
+- A. \(\tfrac{1}{40\pi}\) cm/s
+- B. \(\tfrac{10}{\pi}\) cm/s
+- C. \(\tfrac{1}{4\pi}\) cm/s
+- D. \(\tfrac{5}{2\pi}\) cm/s
+
+**7.** Water is pumped into an inverted conical tank (vertex down) at \(8\) ft³/min. The tank's top radius is half its height, so the water satisfies \(r = \tfrac{h}{2}\). How fast is the water level rising when the water is \(4\) ft deep? (\(V = \tfrac{1}{3}\pi r^2 h\))
+
+- A. \(\tfrac{1}{8\pi}\) ft/min
+- B. \(\tfrac{2}{\pi}\) ft/min
+- C. \(\tfrac{1}{2\pi}\) ft/min
+- D. \(\tfrac{8}{\pi}\) ft/min
 
 **8.** A plane flies horizontally at an altitude of \(3\) mi and a speed of \(480\) mi/h, and passes directly over a radar station. How fast is the distance from the plane to the station increasing when the plane is \(4\) mi away horizontally?
 
-**9.** An equilateral triangle has a circle inscribed in it. The area of the circle is decreasing at a rate of \(\pi\) ft²/min when the height of the triangle is \(9\) ft. How quickly is the area of the triangle decreasing at that moment? Include units.
+- A. \(480\) mi/h
+- B. \(288\) mi/h
+- C. \(600\) mi/h
+- D. \(384\) mi/h
 
-Hint: if \(s\) is the side length and \(h\) the height of the triangle, then \(h = \tfrac{\sqrt{3}}{2}s\), and the radius of the circle is \(r = \tfrac{h}{3}\).
+**9.** An equilateral triangle has a circle inscribed in it. The area of the circle is decreasing at \(\pi\) ft²/min when the height of the triangle is \(9\) ft. How quickly is the area of the triangle decreasing at that moment? (If \(s\) is the side and \(h\) the height, \(h = \tfrac{\sqrt{3}}{2}s\), and the circle's radius is \(r = \tfrac{h}{3}\).)
+
+- A. \(3\sqrt{3}\) ft²/min
+- B. \(9\) ft²/min
+- C. \(\tfrac{1}{2}\) ft²/min
+- D. \(6\sqrt{3}\) ft²/min
 
 ## Optimization
 
-**10.** Suppose that \(xy = 36\). Find the positive numbers \(x\) and \(y\) which minimize \(x + 4y\).
+**10.** Suppose that \(xy = 36\). Which positive numbers \(x\) and \(y\) minimize \(x + 4y\)?
 
-**11.** Suppose that \(xy = 16\). Find the positive numbers \(x\) and \(y\) which minimize \(x + 4y\).
+- A. \(x = 6\), \(y = 6\)
+- B. \(x = 3\), \(y = 12\)
+- C. \(x = 12\), \(y = 3\)
+- D. \(x = 24\), \(y = 1.5\)
 
-**12.** A farmer wants to fence in a rectangular pasture with a budget of $1000. One side of the fence is made of a fancy metal costing $15 per foot; the other three sides are made of a material costing $10 per foot. Find the maximal possible area the farmer could fence in. Include units.
+**11.** Suppose that \(xy = 16\). Which positive numbers \(x\) and \(y\) minimize \(x + 4y\)?
 
-**13.** Find the point(s) on the parabola \(y = x^2\) closest to the point \((0, 3)\).
+- A. \(x = 4\), \(y = 4\)
+- B. \(x = 2\), \(y = 8\)
+- C. \(x = 16\), \(y = 1\)
+- D. \(x = 8\), \(y = 2\)
 
-**14.** A poster must have \(100\) in² of printed area, with margins of \(2\) in at the top and bottom and \(1\) in on each side. What dimensions use the least paper?
+**12.** A farmer wants to fence in a rectangular pasture with a budget of $1000. One side of the fence is made of a fancy metal costing $15 per foot; the other three sides cost $10 per foot. What is the maximal area the farmer can fence in?
+
+- A. \(625\) ft²
+- B. \(500\) ft²
+- C. \(400\) ft²
+- D. \(250\) ft²
+
+**13.** Which point(s) on the parabola \(y = x^2\) are closest to the point \((0, 3)\)?
+
+- A. \(\left(\pm\sqrt{5/2},\ \tfrac{5}{2}\right)\)
+- B. \((0, 0)\)
+- C. \(\left(\pm\sqrt{3},\ 3\right)\)
+- D. \(\left(\pm\sqrt{3/2},\ \tfrac{3}{2}\right)\)
+
+**14.** A poster must have \(100\) in² of printed area, with margins of \(2\) in at the top and bottom and \(1\) in on each side. Which paper dimensions (width × height) use the least paper?
+
+- A. \(12\) in × \(14\) in
+- B. \(5\sqrt{2}\) in × \(10\sqrt{2}\) in
+- C. \((5\sqrt{2} + 2)\) in × \((10\sqrt{2} + 4)\) in
+- D. \((10\sqrt{2} + 2)\) in × \((5\sqrt{2} + 4)\) in
 
 **15.** A theater sells \(400\) tickets per show at $20. For each $1 increase in price, \(10\) fewer tickets are sold. What price maximizes revenue, and what is the maximum revenue?
 
-**16.** A closed cylindrical can must hold \(1000\) cm³. Find the radius and height that minimize the surface area.
+- A. $20; $8000
+- B. $30; $9000
+- C. $40; $8000
+- D. $25; $8750
 
-Cylinder: \(V = \pi r^2 h\), \(S = 2\pi r^2 + 2\pi r h\).
+**16.** A closed cylindrical can must hold \(1000\) cm³. Which radius and height minimize the surface area? (\(V = \pi r^2 h\), \(S = 2\pi r^2 + 2\pi r h\))
 
-**17.** An open-top box is made from a \(12\) cm × \(12\) cm sheet of cardboard by cutting equal squares of side \(x\) from each corner and folding up the sides. Find the largest possible volume of the box.
+- A. \(r = \left(\tfrac{1000}{\pi}\right)^{1/3} \approx 6.83\) cm, \(h = r\)
+- B. \(r = \left(\tfrac{250}{\pi}\right)^{1/3} \approx 4.30\) cm, \(h = 4r\)
+- C. \(r = 10\) cm, \(h = \tfrac{10}{\pi}\) cm
+- D. \(r = \left(\tfrac{500}{\pi}\right)^{1/3} \approx 5.42\) cm, \(h = 2r\)
 
-**18.** A wire \(100\) cm long is cut into two pieces (one piece may have length \(0\)). One piece is bent into a circle and the other into a square. How should the wire be cut to (a) minimize and (b) maximize the total area enclosed?
+**17.** An open-top box is made from a \(12\) cm × \(12\) cm sheet of cardboard by cutting equal squares of side \(x\) from each corner and folding up the sides. What is the largest possible volume?
+
+- A. \(128\) cm³
+- B. \(100\) cm³
+- C. \(108\) cm³
+- D. \(64\) cm³
+
+**18.** A wire \(100\) cm long is cut into two pieces (one piece may have length \(0\)). One piece is bent into a circle and the other into a square. How should the wire be used to minimize and to maximize the total area enclosed?
+
+- A. Minimize: all wire to the square; maximize: all wire to the circle
+- B. Minimize: cut it in half; maximize: all wire to the square
+- C. Minimize: \(\tfrac{100\pi}{4+\pi} \approx 44.0\) cm to the circle, the rest to the square; maximize: all wire to the circle
+- D. Minimize: \(\tfrac{400}{4+\pi} \approx 56.0\) cm to the circle, the rest to the square; maximize: all wire to the circle
 
 **19.** An orchard has \(30\) apple trees per acre, and each tree yields \(400\) apples. For each additional tree planted per acre, the yield of every tree drops by \(10\) apples. How many trees per acre maximize the total yield, and what is that yield?
 
+- A. \(30\) trees; \(12{,}000\) apples
+- B. \(35\) trees; \(12{,}250\) apples
+- C. \(40\) trees; \(12{,}000\) apples
+- D. \(25\) trees; \(11{,}250\) apples
+
 ## Answer Key
 
-**1.**
-**Step 1 — Relate the quantities.** \(A = \ell w\).
+**1. C.** \(A = \ell w\), so \(A' = \ell' w + \ell w' = 2(4) + 3(3) = 17\) cm²/s. Choice B pairs each rate with its own side (\(2 \cdot 3 + 3 \cdot 4\)) instead of the other side.
 
-**Step 2 — Differentiate (product rule).**
+**2. A.** \(D^2 = \ell^2 + w^2\) gives \(D = 5\) and \(D D' = \ell\ell' + ww'\): \(5D' = 3(2) + 4(3) = 18\), so \(D' = \tfrac{18}{5} = 3.6\) cm/s. Choice B forgets to divide by \(D\).
 
-$$\frac{dA}{dt} = \frac{d\ell}{dt}\,w + \ell\,\frac{dw}{dt}.$$
+**3. D.** \(x^2 + y^2 = 25\) with \(x = 3\), \(y = 4\); \(xx' + yy' = 0\) gives \(3(2) + 4y' = 0\), so \(y' = -\tfrac{3}{2}\). The top slides down at \(\tfrac{3}{2}\) ft/s.
 
-**Step 3 — Plug in** \(\ell = 3\), \(w = 4\), \(\ell' = 2\), \(w' = 3\):
+**4. B.** \(x^2 + y^2 = 169\) with \(x = 5\), \(y = 12\); \(5(2) + 12y' = 0\) gives \(y' = -\tfrac{5}{6}\), so the top slides down at \(\tfrac{5}{6}\) ft/s. Choice A swaps \(x\) and \(y\).
 
-$$\frac{dA}{dt} = 2(4) + 3(3) = 17 \text{ cm}^2/\text{s}.$$
+**5. A.** Similar triangles: \(\tfrac{15}{s} = \tfrac{6}{s - x}\) gives \(s = \tfrac{5}{3}x\), so the tip moves at \(\tfrac{5}{3}(4) = \tfrac{20}{3}\) ft/s. The shadow length \(s - x = \tfrac{2}{3}x\) grows at \(\tfrac{2}{3}(4) = \tfrac{8}{3}\) ft/s.
 
-**2.**
-**Step 1 — Relate the quantities.** With diagonal \(D\): \(D^2 = \ell^2 + w^2\). At the instant, \(D = \sqrt{9 + 16} = 5\) cm.
+**6. C.** \(V' = 4\pi r^2 r'\), so \(100 = 4\pi(100)r'\) and \(r' = \tfrac{1}{4\pi} \approx 0.080\) cm/s.
 
-**Step 2 — Differentiate.**
+**7. B.** Substituting \(r = \tfrac{h}{2}\) gives \(V = \tfrac{\pi h^3}{12}\), so \(V' = \tfrac{\pi h^2}{4}h'\). Then \(8 = 4\pi h'\) and \(h' = \tfrac{2}{\pi} \approx 0.64\) ft/min; choice C comes from dropping the \(\tfrac{1}{4}\) from \(r^2 = \tfrac{h^2}{4}\).
 
-$$2D\,\frac{dD}{dt} = 2\ell\,\frac{d\ell}{dt} + 2w\,\frac{dw}{dt}.$$
+**8. D.** \(r^2 = x^2 + 9\), so \(rr' = xx'\). At \(x = 4\), \(r = 5\): \(5r' = 4(480)\), giving \(r' = 384\) mi/h.
 
-**Step 3 — Plug in and solve.**
+**9. A.** \(C = \pi r^2 = \tfrac{\pi h^2}{9}\), so \(-\pi = \tfrac{2\pi(9)}{9}h'\) and \(h' = -\tfrac{1}{2}\) ft/min. The triangle's area is \(A = \tfrac{h^2}{\sqrt{3}}\), so \(A' = \tfrac{2(9)}{\sqrt{3}}\left(-\tfrac{1}{2}\right) = -3\sqrt{3}\) ft²/min. Choice C is \(dh/dt\), not \(dA/dt\).
 
-$$5\,\frac{dD}{dt} = 3(2) + 4(3) = 18 \quad\Longrightarrow\quad \frac{dD}{dt} = \frac{18}{5} = 3.6 \text{ cm/s}.$$
+**10. C.** Minimize \(f(x) = x + \tfrac{144}{x}\): \(f' = 1 - \tfrac{144}{x^2} = 0\) gives \(x = 12\), \(y = 3\) (sum \(24\)), and \(f'' > 0\). Choice A gives \(6 + 24 = 30\).
 
-**3.**
-**Step 1 — Relate the quantities.** Bottom distance \(x\), top height \(y\): \(x^2 + y^2 = 25\). When \(x = 3\), \(y = 4\).
+**11. D.** Minimize \(f(x) = x + \tfrac{64}{x}\): \(f' = 1 - \tfrac{64}{x^2} = 0\) gives \(x = 8\), \(y = 2\) (sum \(16\)), and \(f'' > 0\).
 
-**Step 2 — Differentiate.** \(2x\,x' + 2y\,y' = 0\).
+**12. B.** Cost: \(15\ell + 10\ell + 20w = 1000\), so \(\ell = 40 - \tfrac{4}{5}w\) and \(A = 40w - \tfrac{4}{5}w^2\). \(A' = 40 - \tfrac{8}{5}w = 0\) gives \(w = 25\), \(\ell = 20\), \(A = 500\) ft². Choice A prices every side at $10.
 
-**Step 3 — Plug in** \(x = 3\), \(y = 4\), \(x' = 2\):
+**13. A.** Minimize \(D = x^2 + (x^2 - 3)^2 = x^4 - 5x^2 + 9\): \(D' = 2x(2x^2 - 5) = 0\) gives \(x = \pm\sqrt{5/2}\) (minima; \(x = 0\) is a local max). The points are \(\left(\pm\sqrt{5/2}, \tfrac{5}{2}\right)\), at distance \(\tfrac{\sqrt{11}}{2} \approx 1.66\).
 
-$$3(2) + 4\,y' = 0 \quad\Longrightarrow\quad y' = -\frac{3}{2} \text{ ft/s}.$$
+**14. C.** With printed width \(w\), paper area is \((w + 2)\left(\tfrac{100}{w} + 4\right) = 108 + 4w + \tfrac{200}{w}\); \(A' = 4 - \tfrac{200}{w^2} = 0\) gives \(w = 5\sqrt{2}\), \(h = 10\sqrt{2}\). Add the margins: \(\approx 9.07 \times 18.14\) in; choice B is the printed area, not the paper.
 
-The top slides down at \(\tfrac{3}{2}\) ft/s.
+**15. B.** With \(n\) one-dollar increases, \(R = (20 + n)(400 - 10n)\) and \(R' = 200 - 20n = 0\) gives \(n = 10\): price $30, \(300\) tickets, revenue $9000.
 
-**4.**
-**Step 1 — Relate the quantities.** \(x^2 + y^2 = 169\). When \(x = 5\), \(y = 12\).
+**16. D.** \(h = \tfrac{1000}{\pi r^2}\) gives \(S = 2\pi r^2 + \tfrac{2000}{r}\); \(S' = 4\pi r - \tfrac{2000}{r^2} = 0\) gives \(r^3 = \tfrac{500}{\pi}\), \(r \approx 5.42\) cm. Then \(h = \tfrac{1000}{\pi r^2} = 2r \approx 10.84\) cm.
 
-**Step 2 — Differentiate.** \(x\,x' + y\,y' = 0\).
+**17. A.** \(V = x(12 - 2x)^2\) on \([0, 6]\), \(V' = (12 - 2x)(12 - 6x) = 0\) gives \(x = 2\). \(V(2) = 2 \cdot 8^2 = 128\) cm³, beating the endpoints \(V(0) = V(6) = 0\).
 
-**Step 3 — Plug in** \(x' = 2\):
+**18. C.** With circle radius \(r\), \(A(r) = \pi r^2 + \left(25 - \tfrac{\pi r}{2}\right)^2\) on \(0 \le r \le \tfrac{50}{\pi}\); \(A' = 0\) at \(r = \tfrac{50}{4+\pi}\), using \(2\pi r \approx 44.0\) cm for the circle (area \(\approx 350.1\)). The endpoints give \(625\) (all square) and \(\tfrac{2500}{\pi} \approx 795.8\) (all circle), so the max is all circle.
 
-$$5(2) + 12\,y' = 0 \quad\Longrightarrow\quad y' = -\frac{10}{12} = -\frac{5}{6} \text{ ft/s}.$$
-
-The top slides down at \(\tfrac{5}{6}\) ft/s.
-
-**5.**
-**Step 1 — Name the variables.** Let \(x\) be the person's distance from the post and \(s\) the distance from the post to the shadow's tip.
-
-**Step 2 — Similar triangles.** The post and the person each cast a triangle with the shadow tip:
-
-$$\frac{15}{s} = \frac{6}{s - x} \quad\Longrightarrow\quad 15s - 15x = 6s \quad\Longrightarrow\quad s = \frac{5}{3}x.$$
-
-**Step 3 — (a) Tip speed.** \(s' = \tfrac{5}{3}x' = \tfrac{5}{3}(4) = \tfrac{20}{3} \approx 6.67\) ft/s.
-
-**Step 4 — (b) Shadow length.** The length is \(s - x = \tfrac{2}{3}x\), so it grows at \(\tfrac{2}{3}(4) = \tfrac{8}{3} \approx 2.67\) ft/s.
-
-**6.**
-**Step 1 — Differentiate the volume.** \(V = \tfrac{4}{3}\pi r^3 \Rightarrow \tfrac{dV}{dt} = 4\pi r^2\,\tfrac{dr}{dt}\).
-
-**Step 2 — Plug in** \(V' = 100\), \(r = 10\):
-
-$$100 = 4\pi(100)\,\frac{dr}{dt} \quad\Longrightarrow\quad \frac{dr}{dt} = \frac{1}{4\pi} \approx 0.080 \text{ cm/s}.$$
-
-**7.**
-**Step 1 — Eliminate \(r\).** With \(r = \tfrac{h}{2}\):
-
-$$V = \frac{1}{3}\pi\left(\frac{h}{2}\right)^2 h = \frac{\pi h^3}{12}.$$
-
-**Step 2 — Differentiate.** \(\dfrac{dV}{dt} = \dfrac{\pi h^2}{4}\,\dfrac{dh}{dt}\).
-
-**Step 3 — Plug in** \(V' = 8\), \(h = 4\):
-
-$$8 = \frac{\pi(16)}{4}\,\frac{dh}{dt} = 4\pi\,\frac{dh}{dt} \quad\Longrightarrow\quad \frac{dh}{dt} = \frac{2}{\pi} \approx 0.64 \text{ ft/min}.$$
-
-**8.**
-**Step 1 — Relate the quantities.** Horizontal distance \(x\), distance to the plane \(r\): \(r^2 = x^2 + 9\). When \(x = 4\), \(r = 5\).
-
-**Step 2 — Differentiate.** \(r\,r' = x\,x'\).
-
-**Step 3 — Plug in** \(x' = 480\):
-
-$$5\,r' = 4(480) \quad\Longrightarrow\quad r' = \frac{1920}{5} = 384 \text{ mi/h}.$$
-
-**9.**
-**Step 1 — Circle's area in terms of \(h\).** With \(r = \tfrac{h}{3}\): \(C = \pi r^2 = \dfrac{\pi h^2}{9}\).
-
-**Step 2 — Find \(dh/dt\).** Differentiate and plug in \(C' = -\pi\), \(h = 9\):
-
-$$\frac{dC}{dt} = \frac{2\pi h}{9}\,\frac{dh}{dt} \quad\Longrightarrow\quad -\pi = 2\pi\,\frac{dh}{dt} \quad\Longrightarrow\quad \frac{dh}{dt} = -\frac{1}{2} \text{ ft/min}.$$
-
-**Step 3 — Triangle's area in terms of \(h\).** Since \(s = \tfrac{2h}{\sqrt{3}}\):
-
-$$A = \frac{1}{2}sh = \frac{1}{2}\cdot\frac{2h}{\sqrt{3}}\cdot h = \frac{h^2}{\sqrt{3}}.$$
-
-**Step 4 — Differentiate and plug in.**
-
-$$\frac{dA}{dt} = \frac{2h}{\sqrt{3}}\,\frac{dh}{dt} = \frac{18}{\sqrt{3}}\left(-\frac{1}{2}\right) = -\frac{9}{\sqrt{3}} = -3\sqrt{3} \text{ ft}^2/\text{min}.$$
-
-The triangle's area is decreasing at \(3\sqrt{3} \approx 5.20\) ft²/min.
-
-**10.**
-**Step 1 — One variable.** \(y = \tfrac{36}{x}\), so minimize \(f(x) = x + \dfrac{144}{x}\) for \(x > 0\).
-
-**Step 2 — Critical point.** \(f'(x) = 1 - \dfrac{144}{x^2} = 0 \Rightarrow x = 12\) (positive).
-
-**Step 3 — Check it's a min.** \(f''(x) = \dfrac{288}{x^3} > 0\) for \(x > 0\).
-
-**Answer:** \(x = 12\), \(y = 3\) (minimum value \(x + 4y = 24\)).
-
-**11.**
-**Step 1 — One variable.** \(y = \tfrac{16}{x}\), so minimize \(f(x) = x + \dfrac{64}{x}\) for \(x > 0\).
-
-**Step 2 — Critical point.** \(f'(x) = 1 - \dfrac{64}{x^2} = 0 \Rightarrow x = 8\).
-
-**Step 3 — Check it's a min.** \(f''(x) = \dfrac{128}{x^3} > 0\).
-
-**Answer:** \(x = 8\), \(y = 2\) (minimum value \(16\)).
-
-**12.**
-**Step 1 — Variables.** Let \(\ell\) be the fancy side (and the side opposite it) and \(w\) the other two sides.
-
-**Step 2 — Constraint (cost).** One \(\ell\) side at $15/ft, the other three sides at $10/ft:
-
-$$15\ell + 10\ell + 10w + 10w = 1000 \quad\Longrightarrow\quad 25\ell + 20w = 1000 \quad\Longrightarrow\quad \ell = 40 - \frac{4}{5}w.$$
-
-**Step 3 — Objective in one variable.** \(A = \ell w = 40w - \tfrac{4}{5}w^2\), \(0 < w < 50\).
-
-**Step 4 — Critical point.** \(A'(w) = 40 - \tfrac{8}{5}w = 0 \Rightarrow w = 25\) ft, so \(\ell = 20\) ft. Since \(A'' = -\tfrac{8}{5} < 0\), this is the maximum.
-
-**Answer:** \(A = 20 \cdot 25 = 500\) ft².
-
-**13.**
-**Step 1 — Objective.** Minimize the squared distance from \((x, x^2)\) to \((0, 3)\):
-
-$$D = x^2 + (x^2 - 3)^2 = x^4 - 5x^2 + 9.$$
-
-**Step 2 — Critical points.** \(D' = 4x^3 - 10x = 2x(2x^2 - 5) = 0 \Rightarrow x = 0, \pm\sqrt{5/2}\).
-
-**Step 3 — Classify.** \(D'\) changes from \(-\) to \(+\) at \(x = \pm\sqrt{5/2}\) (minima); \(x = 0\) is a local max (\(D = 9\)).
-
-**Answer:** \(\left(\pm\sqrt{5/2},\ \tfrac{5}{2}\right)\), at distance \(\sqrt{11/4} = \tfrac{\sqrt{11}}{2} \approx 1.66\).
-
-**14.**
-**Step 1 — Variables.** Printed width \(w\), printed height \(h = \tfrac{100}{w}\).
-
-**Step 2 — Objective.** Paper is \((w + 2)\) wide and \((h + 4)\) tall:
-
-$$A = (w + 2)\left(\frac{100}{w} + 4\right) = 108 + 4w + \frac{200}{w}.$$
-
-**Step 3 — Critical point.** \(A' = 4 - \dfrac{200}{w^2} = 0 \Rightarrow w^2 = 50 \Rightarrow w = 5\sqrt{2}\), \(h = \dfrac{100}{5\sqrt{2}} = 10\sqrt{2}\). \(A'' = \tfrac{400}{w^3} > 0\), so it's a min.
-
-**Answer:** paper \((5\sqrt{2} + 2)\) in × \((10\sqrt{2} + 4)\) in \(\approx 9.07 \times 18.14\) in.
-
-**15.**
-**Step 1 — Variables.** Let \(n\) be the number of $1 increases. Price \(20 + n\), tickets \(400 - 10n\).
-
-**Step 2 — Objective.** \(R(n) = (20 + n)(400 - 10n) = 8000 + 200n - 10n^2\).
-
-**Step 3 — Critical point.** \(R'(n) = 200 - 20n = 0 \Rightarrow n = 10\); \(R'' = -20 < 0\), so it's a max.
-
-**Answer:** price $30 (300 tickets), maximum revenue $9000.
-
-**16.**
-**Step 1 — Constraint.** \(\pi r^2 h = 1000 \Rightarrow h = \dfrac{1000}{\pi r^2}\).
-
-**Step 2 — Objective in one variable.**
-
-$$S = 2\pi r^2 + 2\pi r\cdot\frac{1000}{\pi r^2} = 2\pi r^2 + \frac{2000}{r}.$$
-
-**Step 3 — Critical point.** \(S' = 4\pi r - \dfrac{2000}{r^2} = 0 \Rightarrow r^3 = \dfrac{500}{\pi} \Rightarrow r = \left(\dfrac{500}{\pi}\right)^{1/3} \approx 5.42\) cm. \(S'\) changes from \(-\) to \(+\) there, so it's a min.
-
-**Step 4 — Height.** \(h = \dfrac{1000}{\pi r^2} = \dfrac{2\pi r^3}{\pi r^2} = 2r \approx 10.84\) cm.
-
-**17.**
-**Step 1 — Objective.** The base is \((12 - 2x) \times (12 - 2x)\) and the height is \(x\):
-
-$$V = x(12 - 2x)^2, \qquad 0 \le x \le 6.$$
-
-**Step 2 — Critical points.** \(V' = (12 - 2x)^2 - 4x(12 - 2x) = (12 - 2x)(12 - 6x) = 0 \Rightarrow x = 2\) or \(x = 6\).
-
-**Step 3 — Closed Interval Method.** \(V(0) = V(6) = 0\), \(V(2) = 2 \cdot 8^2 = 128\).
-
-**Answer:** maximum volume \(128\) cm³ at \(x = 2\) cm (box \(8 \times 8 \times 2\)).
-
-**18.**
-**Step 1 — Constraint.** Circle radius \(r\), square side \(s\): \(2\pi r + 4s = 100 \Rightarrow s = 25 - \tfrac{\pi r}{2}\), with \(0 \le r \le \tfrac{50}{\pi}\).
-
-**Step 2 — Objective.**
-
-$$A(r) = \pi r^2 + \left(25 - \frac{\pi r}{2}\right)^2.$$
-
-**Step 3 — Critical point.** \(A'(r) = 2\pi r - \pi\left(25 - \tfrac{\pi r}{2}\right) = 0 \Rightarrow r = \dfrac{50}{4 + \pi} \approx 7.0\) cm (then \(s = 2r \approx 14.0\) cm).
-
-**Step 4 — Closed Interval Method.**
-
-| \(r\) | \(A\) |
-|---|---|
-| \(0\) (all square) | \(625\) |
-| \(\tfrac{50}{4+\pi}\) | \(\tfrac{2500}{4+\pi} \approx 350.1\) |
-| \(\tfrac{50}{\pi}\) (all circle) | \(\tfrac{2500}{\pi} \approx 795.8\) |
-
-**Answer:** (a) minimum: use \(2\pi r = \tfrac{100\pi}{4+\pi} \approx 44.0\) cm for the circle and the rest (\(\approx 56.0\) cm) for the square. (b) maximum: use all the wire for the circle.
-
-**19.**
-**Step 1 — Variables.** Let \(x\) be the number of extra trees per acre. Trees: \(30 + x\); apples per tree: \(400 - 10x\).
-
-**Step 2 — Objective.** \(Y = (30 + x)(400 - 10x) = 12000 + 100x - 10x^2\), \(0 \le x \le 40\).
-
-**Step 3 — Critical point.** \(Y' = 100 - 20x = 0 \Rightarrow x = 5\); \(Y'' = -20 < 0\), so it's a max.
-
-**Answer:** \(35\) trees per acre, each yielding \(350\) apples: \(35 \times 350 = 12{,}250\) apples per acre.
+**19. B.** With \(x\) extra trees, \(Y = (30 + x)(400 - 10x) = 12000 + 100x - 10x^2\); \(Y' = 100 - 20x = 0\) gives \(x = 5\). So \(35\) trees per acre, \(35 \times 350 = 12{,}250\) apples.
