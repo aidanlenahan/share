@@ -644,7 +644,7 @@ function render(){
         ${g.decks ? `<div class="decks" role="group" aria-label="Flashcards">${g.decks.map(d => `<a class="quizlet deck" href="${d.href}">${icon('cards')}${d.name} flashcards<span class="dn">${d.count}</span></a>`).join('')}</div>` : ''}
         <span class="counts">${g.cards ? `<b>${g.cards}</b> flashcards · ` : g.decks ? `<b>${g.decks.reduce((n, d) => n + d.count, 0)}</b> flashcards · ` : ''}<b>${g.count}</b> ${open ? 'open-ended problems with worked solutions' : 'practice problems'}</span>
       </div>
-      ${g.intro.trim() ? `<details class="ref"><summary>${g.subject === 'psych' ? 'Key frameworks' : open ? 'Strategy and formulas' : 'Formulas and constants'}${icon('chev','i chev')}</summary><div class="body">${g.intro}</div></details>` : ''}
+      ${g.intro.trim() ? `<details class="ref"><summary>${g.subject === 'psych' ? 'Key frameworks' : open || g.subject === 'calc' ? 'Strategy and formulas' : 'Formulas and constants'}${icon('chev','i chev')}</summary><div class="body">${g.intro}</div></details>` : ''}
     </section></aside>
     <div class="col">
     <div class="bar">
@@ -785,7 +785,7 @@ function drawQs(g, gs){
   });
   const emptyMsg = {missed:'No missed questions here.', flagged:'No flagged questions here. Use the flag on any question to save it for review.', open:'Every question here is answered.'}[gs.filter] || 'No questions match.';
   box.innerHTML = html || `<div class="empty">${emptyMsg}</div>`;
-  if(g.open) typeset(box);
+  typeset(box);
   // Open-ended: reveal/hide the worked solution, then self-grade (click again to clear).
   const keep = (el, n, sel) => { const y = el.getBoundingClientRect().top; drawQs(g, gs); drawStats(g, gs);
     const ne = box.querySelector(`${sel}[data-n="${n}"]`); if(ne) scrollBy(0, ne.getBoundingClientRect().top - y); };
