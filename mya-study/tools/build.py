@@ -48,6 +48,7 @@ GROUPS = [
     (10, "chem", "12-17", "Lectures 12–17", "chem/Lectures_12-17_Practice_Exam.md", None, None),
     (11, "chem", "mixed", "Mixed Review", "chem/Chem_Mixed_Review_Exam.md", None, None),
     (12, "chem", "concept", "Concept Review", "chem/Chem_Concept_Review_Exam.md", None, None),
+    (25, "chem", "final-l1-8", "Final Exam Review L1–8", "chem/Final_Exam_Review_L1-8_Practice_Exam.md", None, None),
     (13, "psych", "psych-3-5", "Chapters 3–5", "psych/Psych_Ch3-5_Practice_Exam.md", "psych/flashcards/Psych_Ch3-5_Flashcards.txt",
      "https://quizlet.com/1230928513/"),
     (14, "psych", "psych-social", "Social Psych", "psych/Psych_Social_Practice_Exam.md", None,
