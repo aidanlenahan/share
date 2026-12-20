@@ -49,6 +49,17 @@ GROUPS = [
     (11, "chem", "mixed", "Mixed Review", "chem/Chem_Mixed_Review_Exam.md", None, None),
     (12, "chem", "concept", "Concept Review", "chem/Chem_Concept_Review_Exam.md", None, None),
     (25, "chem", "final-l1-8", "Final Exam Review L1–8", "chem/Final_Exam_Review_L1-8_Practice_Exam.md", None, None),
+    (26, "chem", "lec1", "Lecture 1", "chem/Lecture_1_Practice_Exam.md", None, None),
+    (27, "chem", "lec2", "Lecture 2", "chem/Lecture_2_Practice_Exam.md", None, None),
+    (28, "chem", "lec3", "Lecture 3", "chem/Lecture_3_Practice_Exam.md", None, None),
+    (29, "chem", "lec4", "Lecture 4", "chem/Lecture_4_Practice_Exam.md", None, None),
+    (30, "chem", "lec5", "Lecture 5", "chem/Lecture_5_Practice_Exam.md", None, None),
+    (31, "chem", "lec6", "Lecture 6", "chem/Lecture_6_Practice_Exam.md", None, None),
+    (32, "chem", "lec7", "Lecture 7", "chem/Lecture_7_Practice_Exam.md", None, None),
+    (33, "chem", "lec8", "Lecture 8", "chem/Lecture_8_Practice_Exam.md", None, None),
+    (34, "chem", "lec9", "Lecture 9", "chem/Lecture_9_Practice_Exam.md", None, None),
+    (35, "chem", "lec10", "Lecture 10", "chem/Lecture_10_Practice_Exam.md", None, None),
+    (36, "chem", "lec11", "Lecture 11", "chem/Lecture_11_Practice_Exam.md", None, None),
     (13, "psych", "psych-3-5", "Chapters 3–5", "psych/Psych_Ch3-5_Practice_Exam.md", "psych/flashcards/Psych_Ch3-5_Flashcards.txt",
      "https://quizlet.com/1230928513/"),
     (14, "psych", "psych-social", "Social Psych", "psych/Psych_Social_Practice_Exam.md", None,
@@ -137,6 +148,7 @@ def inline(s):
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
     s = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", s)
     s = re.sub(r"`(.+?)`", r"<code>\1</code>", s)
+    s = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)", lambda m: f"<a class='figa' href='{m.group(2)}' target='_blank' rel='noopener'><img class='fig' src='{m.group(2)}' alt='{m.group(1)}' loading='lazy'></a>", s)
     return s
 
 def block(lines):
@@ -172,12 +184,19 @@ def block(lines):
         out.append("<p>" + inline(" ".join(para)) + "</p>")
     return "".join(out)
 
+MEMO = re.compile(r"^#+\s*Must Memorize", re.I)
+
+def split_memo(text):
+    """Lines after a '## Must Memorize' heading (placed after the answer key) become the end-of-set list."""
+    m = next((i for i, l in enumerate(text) if MEMO.match(l)), None)
+    return (text, []) if m is None else (text[:m], text[m + 1:])
+
 QSTART = re.compile(r"^\*\*(\d+)\.\*\*\s*(.*)$")
 OPT = re.compile(r"^\s*[-*]?\s*\(?([A-E])[.)]\s+(.*)$")
 ANS = re.compile(r"^\*\*(\d+)\.\s*\(?([A-E])\)?[.:]?\*\*\s*(.*)$")
 
 def parse(path):
-    text = path.read_text(encoding="utf-8").splitlines()
+    text, _ = split_memo(path.read_text(encoding="utf-8").splitlines())
     k = next(i for i, l in enumerate(text) if re.match(r"^#+\s*Answer Key", l))
     body, key = text[:k], text[k + 1:]
     sections, cur, q = [], None, None
@@ -227,7 +246,7 @@ OANS = re.compile(r"^\*\*(\d+)\.\*\*\s*(.*)$")
 
 def parse_open(path):
     """Open-ended set: stems with no options; the answer key holds a worked solution per question."""
-    text = path.read_text(encoding="utf-8").splitlines()
+    text, _ = split_memo(path.read_text(encoding="utf-8").splitlines())
     k = next(i for i, l in enumerate(text) if re.match(r"^#+\s*Answer Key", l))
     body, key = text[:k], text[k + 1:]
     sections, cur, q = [], None, None
@@ -277,9 +296,10 @@ def main():
         decks = []
         for did, dname, dpath in DECKS.get(slug, []):
             decks.append({"id": did, "name": dname, "cards": parse_deck(ROOT / dpath), "href": f"cards/{did}.html", "path": dpath})
+        memo = block(split_memo((ROOT / exam).read_text(encoding="utf-8").splitlines())[1])
         r = ref.get(slug, {})
         data.append({"id": sid, "subject": subject, "slug": slug, "name": name, "title": r.get("subtitle", ""), "date": added_date(exam),
-                     "intro": r.get("ref_html", ""), "sections": secs, "count": n, "cards": ncards, "quizlet": quizlet,
+                     "intro": r.get("ref_html", ""), "sections": secs, **({"memo": memo} if memo else {}), "count": n, "cards": ncards, "quizlet": quizlet,
                      **({"decks": [{"name": d["name"], "href": d["href"], "count": len(d["cards"])} for d in decks]} if decks else {}),
                      "_decks": decks,
                      **({"open": True} if not mcq else {})})
