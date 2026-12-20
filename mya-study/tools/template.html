@@ -211,6 +211,16 @@ h3.sec{font-size:22px;font-weight:600;letter-spacing:-.01em;margin:44px 0 14px;l
 .opt:disabled{cursor:default}
 .opt:disabled:not(.ok):not(.no){opacity:.7}
 .exp{margin-top:14px;padding:14px 16px;border-radius:10px;background:var(--sunken);font-size:15px;max-width:72ch}
+.fig{display:block;max-width:min(100%,460px);height:auto;margin:12px 0;padding:10px;background:#fff;border-radius:10px;border:1px solid var(--line,#ddd)}
+.opt .fig,.opts .fig{display:inline-block;max-width:200px;margin:4px 0;padding:6px;vertical-align:middle}
+.memo{margin:40px 0 24px;padding:20px 22px;border-radius:14px;background:var(--sunken);font-size:15.5px}
+.memo .sec{margin-top:0}
+.memo table{border-collapse:collapse;margin:10px 0;font-size:14.5px;display:block;overflow-x:auto;max-width:100%}
+.memo th,.memo td{border:1px solid var(--line,#ccc);padding:6px 8px;text-align:left;vertical-align:top}
+.memo p.sub{font-weight:700;margin:18px 0 6px}
+.memo ul{margin:4px 0 10px;padding-left:20px}
+.memo td .fig{max-width:92px;margin:0;padding:2px;border:0}
+.memo td .figa{display:block}
 .exp.fresh{animation:reveal .45s var(--ease) both}
 @keyframes reveal{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .exp p{margin:0 0 6px} .exp p:last-child{margin:0}
@@ -683,6 +693,7 @@ function render(){
       <div class="meter"><div class="prog" id="prog"></div><div class="stats" id="stats"></div></div>
     </div>
     <div id="qs"></div>
+    ${g.memo ? `<section class="memo" id="memo"><h3 class="sec serif">Must memorize</h3><div class="body">${g.memo}</div></section>` : ''}
     ${exam && !gs.submitted ? `<div class="submit"><button class="quizlet" id="submit">Submit and grade</button></div>` : ''}
     </div>`;
   setTop();
@@ -728,7 +739,7 @@ function render(){
     gs.submitted = true; fresh = null; save(); render(); scrollTo({top:0, behavior:'smooth'});
   };
   drawQs(g, gs); drawStats(g, gs);
-  typeset(main.querySelector('.intro'));
+  typeset(main.querySelector('.intro')); if(g.memo) typeset(main.querySelector('#memo'));
 }
 
 function updateBadge(gs){

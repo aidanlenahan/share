@@ -123,5 +123,60 @@
   "name": "Final Exam Review L1–8",
   "subtitle": "Elements and their uses · Laws of combination and atomic structure · Periodic table and main-group chemistry · Stoichiometry · Ionic and covalent bonding · Lewis structures, formal charge and resonance",
   "ref_html": "<h4>Formulas and constants</h4><ul class='flist'><li>N<sub>A</sub> = 6.022 × 10²³; 1 amu = 1 g/N<sub>A</sub> = 1.66 × 10⁻²⁴ g</li><li>Molar volume: 22.4 L at STP (0 °C, 1 atm); about 25 L at room T and P</li><li>moles = mass (g) / molar mass (g/mol)</li><li>Average atomic mass = Σ (fractional abundance × isotope mass)</li><li>A = Z + N</li><li>Molecular formula = (empirical formula)ₙ; n = molar mass / empirical formula mass</li><li>Limiting reactant: smallest (moles ÷ coefficient)</li><li>% yield = actual / theoretical × 100</li><li>Pauling: E(AB) = ½[E(AA) + E(BB)] + 23(χ<sub>A</sub> − χ<sub>B</sub>)² (kcal/mol)</li><li>μ = Qr; μ = 4.8 δ r D (r in Å); % ionic character = 100δ</li><li>Lattice energy ≈ k Q₁Q₂/r</li><li>ΔE<sub>rxn</sub> = Σ(bonds broken) − Σ(bonds formed)</li></ul><h4>Lewis bookkeeping</h4><ul class='flist'><li>Formal charge = group valence − lone-pair electrons − bonds</li><li>Electron count = valence electrons + bonds − formal charge</li><li>Nonbonding electrons = valence electrons − bonds − formal charge</li><li>Common valence: H 1, F 1, O 2, N 3, C 4</li><li>Δχ &gt; 2.0 generally ionic; Δχ &lt; 1 generally molecular</li></ul><h4>Easily confused</h4><ul class='flist'><li>Allotrope (element) vs polymorph (compound) vs isotope (same Z, different A)</li><li>Conservation of mass: Lavoisier 1789; definite proportions: Proust 1797; multiple proportions: Dalton 1803; combining volumes: Gay-Lussac 1809; Avogadro 1811</li><li>Pnictogens (N group), chalcogens (O group, \"ore former\"), halogens (\"salt former\")</li></ul>"
+ },
+ "lec1": {
+  "name": "Lecture 1",
+  "subtitle": "Alchemy · Element abundance · Endangered elements · Zinc enzymes · Haber process · Medicine · Materials · HDS",
+  "ref_html": "<h4>Key numbers</h4><ul class='flist'><li>Earth's surface: O 49.0%, Si 26.0%, Al 7.5%, Fe 4.7%</li><li>Body: O 65%, C 18%, H 10%, N 3%, Ca 1.4%, P 1.1%</li><li>Haber: N₂ + 3H₂ ⇌ 2NH₃, Fe, 450–500 °C, 200 atm</li><li>HDS: MoS₂/Al₂O₃, 300–450 °C</li></ul>"
+ },
+ "lec2": {
+  "name": "Lecture 2",
+  "subtitle": "Elements, compounds and mixtures · Allotropes · Laws of combination · Dalton · Gas volumes and Avogadro · Cannizzaro · Electrons and the nucleus",
+  "ref_html": "<h4>Constants</h4><ul class='flist'><li>e/mₑ = –1.76 × 10⁸ C/g (Thomson)</li><li>e = 1.59 × 10⁻¹⁹ C (Millikan); mₑ = 9.11 × 10⁻³¹ kg</li><li>m(p) ≈ m(n) ≈ 1836 mₑ</li><li>Atomic masses: H 1, C 12, N 14, O 16</li></ul>"
+ },
+ "lec3": {
+  "name": "Lecture 3",
+  "subtitle": "Isotopes · Urey and deuterium · Covalent vs ionic · Periodic table · Metals and nonmetals · H, He, Groups 1–2",
+  "ref_html": "<h4>Key facts</h4><ul class='flist'><li>A = Z + N; electrons in ion = Z − charge</li><li>³H t½ = 12.3 yr; ¹⁴C t½ = 5730 yr</li><li>Group number (1–18) last digit = valence electrons</li></ul>"
+ },
+ "lec4": {
+  "name": "Lecture 4",
+  "subtitle": "Groups 13–18 · Inert pair effect · Carbon allotropes · CO₂ · Nitrogen and phosphorus · Oxygen, rust, thermite · Halogens · Noble gases · Nomenclature",
+  "ref_html": "<h4>Key facts</h4><ul class='flist'><li>Inert pair: TlCl, SnCl₂, PbCl₂</li><li>Dry ice −78 °C; liquid N₂ −196 °C</li><li>Thermite: Fe₂O₃ + 2Al → 2Fe + Al₂O₃</li><li>Atomic masses: H 1, C 12, O 16, Al 27, Fe 55.85</li></ul>"
+ },
+ "lec5": {
+  "name": "Lecture 5",
+  "subtitle": "Mass spectrometry · Average atomic mass · The mole · Molar volume · Empirical and molecular formulas · Combustion analysis · Balancing · Limiting reactant · % yield",
+  "ref_html": "<h4>Constants</h4><ul class='flist'><li>Nₐ = 6.022 × 10²³ mol⁻¹; 1 amu = 1.66 × 10⁻²⁴ g</li><li>1 mol gas = 22.4 L at STP (≈25 L at room T)</li><li>H 1.008, C 12.011, N 14.007, O 15.999, Li 6.941, Al 26.98, S 32.06, Cl 35.453, Fe 55.85, Br 79.90</li></ul><h4>Formulas</h4><ul class='flist'><li>n = m / M</li><li>% yield = actual / theoretical × 100</li><li>Limiting reactant: smallest moles ÷ coefficient</li></ul>"
+ },
+ "lec6": {
+  "name": "Lecture 6",
+  "subtitle": "IE and EA · Covalent bonds · Electronegativity and dipoles · Ion sizes · Lattice energy · MgO vs Na₂O · Bond energies · Energy cycles",
+  "ref_html": "<h4>Formulas</h4><ul class='flist'><li>ΔE = E(products) − E(reactants)</li><li>E(AB) = ½[E(AA) + E(BB)] + 23(χA − χB)² (kcal/mol)</li><li>µ = 4.8 δ r (D, r in Å); % ionic = 100δ</li><li>Lattice energy ∝ Q₁Q₂/r</li><li>ΔE(rxn) = Σ(broken) − Σ(formed)</li></ul>"
+ },
+ "lec7": {
+  "name": "Lecture 7",
+  "subtitle": "Valence and core electrons · Lewis dot symbols · Octet rule · CH₄, NH₃, H₂O, BH₃ · Dative bonds · Formal charge · CO vs N₂ · Drawing rules",
+  "ref_html": "<h4>Formulas</h4><ul class='flist'><li>Formal charge = group valence − lone-pair e⁻ − bonds</li><li>Electron count = valence + bonds − FC</li><li>Nonbonding e⁻ = valence − bonds − FC</li><li>Common valence: H 1, F 1, O 2, N 3, C 4</li></ul>"
+ },
+ "lec8": {
+  "name": "Lecture 8",
+  "subtitle": "Motifs and formal charges · Drawing rules · POCl₃, O₃, NO₃⁻, N₂O, ClO₄⁻ · Resonance and bond order · Benzene · Odd-electron, hypovalent and hypervalent molecules",
+  "ref_html": "<h4>Formulas</h4><ul class='flist'><li>FC = valence − lone-pair e⁻ − bonds</li><li>Nonbonding e⁻ = valence − bonds − FC</li><li>Bond order = average over resonance structures (O₃ 1.5, NO₃⁻ 1.33, XeF₂ 0.5)</li></ul>"
+ },
+ "lec9": {
+  "name": "Lecture 9",
+  "subtitle": "Oxidation numbers · VSEPR (SN, AXₓEₑ) · Shapes for SN 2–6 · Lone pairs and angles · Multiple bonds · SF₆ · Molecular polarity",
+  "ref_html": "<h4>Rules</h4><ul class='flist'><li>Σ oxidation numbers = charge; elements = 0</li><li>F −1; O −2 (−1 in peroxides, + with F); H +1 (−1 with metals, B, Si)</li><li>SN = CN + LP; multiple bond = one domain</li><li>Repulsion: LP–LP > LP–BP > BP–BP</li></ul>"
+ },
+ "lec10": {
+  "name": "Lecture 10",
+  "subtitle": "Rutherford's problem · Quantization · Waves and c = νλ · EM spectrum · Black body radiation · Stefan and Wien · Ultraviolet catastrophe · Planck and E = hν",
+  "ref_html": "<h4>Constants and formulas</h4><ul class='flist'><li>c = 3.00 × 10⁸ m/s; c = νλ</li><li>h = 6.63 × 10⁻³⁴ J s; E = hν = hc/λ</li><li>Planck: ε = nhν</li><li>Stefan: I ∝ T⁴; Wien: Tλmax = const</li><li>Nₐ = 6.022 × 10²³</li></ul>"
+ },
+ "lec11": {
+  "name": "Lecture 11",
+  "subtitle": "Photoelectric effect · Work function · Line spectra · Balmer and Rydberg · Bohr model · Hydrogen transitions · Hydrogen-like ions · Bohr's shortcomings",
+  "ref_html": "<h4>Constants and formulas</h4><ul class='flist'><li>h = 6.63 × 10⁻³⁴ J s; c = 3.00 × 10⁸ m/s</li><li>KE = hν − Φ; Φ = hν₀</li><li>rₙ = n²a₀/Z; a₀ = 0.529 Å</li><li>Eₙ = −R_E Z²/n²; R_E = 2.18 × 10⁻¹⁸ J = 13.6 eV</li><li>1/λ = R_H(1/n₁² − 1/n₂²); R_H = 1.10 × 10⁷ m⁻¹</li><li>Nₐ = 6.022 × 10²³</li></ul>"
  }
 }
