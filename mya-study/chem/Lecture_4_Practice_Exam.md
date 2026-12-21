@@ -1,5 +1,15 @@
 # Chemistry Practice Exam: Lecture 4 — Main Group Elements, Groups 13–18
 
+**Summary**
+
+A walk across main groups 13–18, highlighting trends and memorable chemistry. Metallic character increases down each group, and heavy elements show the inert pair effect (TlCl, PbCl₂).
+
+- Carbon's allotropes (diamond, graphite, C₆₀), octane combustion, and CO₂ (dry ice, greenhouse effect, acidic oceans)
+- Nitrogen and phosphorus: nitric acid, nitrocellulose, white vs red P, matches
+- Oxygen: rust, thermite, hydrogen peroxide
+- Halogens (diatomic) and noble gases (Bartlett's first xenon compound, XeF₂/XeF₄/XeF₆)
+- Basic naming of ionic compounds, molecular compounds, oxyanions and acids
+
 ## Group 13: The Boron Group
 
 **1.** Going down Group 13 (B, Al, Ga, In, Tl), how does the character of the elements change?

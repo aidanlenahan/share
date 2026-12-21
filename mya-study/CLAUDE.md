@@ -115,6 +115,7 @@ Optional given formula line.
 - `**bold**`, `*italic*`, `` `code` ``, `- ` bullet lists, pipe tables, blank-line paragraphs.
 - Math is KaTeX: `\( inline \)` and `$$ display $$`. A single `$` is literal, so dollar amounts stay plain. Chem formulas/units can use Unicode (H₂O, ΔH°, kJ/mol).
 - Figures: `![alt text](chem/img/<set>/<name>.svg)` in a stem, option, explanation or Must Memorize table cell. Draw them with `tools/chemfig.py` (`Fig`, `lewis()`, bonds with wedges/dashes, lone pairs, formal charges); keep line art as minified SVG (smaller than WebP, sharp at any zoom) and use `save_webp()` only for raster images. Keep figures 460 units wide or less so they read on a phone; lay out multi-panel figures as 2×2, not 4 across. Never copy images out of lecture slides.
+- Lecture summary (optional): between the `# ` title and the first `## ` section, a line `**Summary**` followed by a short paragraph and bullets. It shows as a collapsible "Lecture summary" card above the reference panel. Preamble text without that line stays hidden.
 - `## Must Memorize` after the answer key (optional): condensed facts shown at the end of the set. Supports `###` subheadings, tables (with figures in cells), and bullet lists.
 - Not supported: numbered lists, nested lists, HTML.
 

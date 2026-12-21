@@ -1,5 +1,14 @@
 # Chemistry Practice Exam: Lecture 3 — Isotopes, Compounds, the Periodic Table, Groups 1–2
 
+**Summary**
+
+Isotopes, the two kinds of bonding, and the layout of the periodic table. Nuclide notation (A = Z + N), isotopes of H and C, and Urey's discovery of deuterium at Columbia.
+
+- Covalent bonds (shared electrons, drawn with lines, wedges and dashes) vs ionic bonds (electron transfer, non-directional salts)
+- The periodic table: group names (triels, tetrels, pnictogens, chalcogens, halogens, noble gases), 1–18 numbering, core vs valence electrons
+- Metals vs nonmetals vs metalloids
+- Hydrogen, helium, and the alkali (M⁺) and alkaline earth (M²⁺) metals
+
 ## Nuclides and Isotopes
 
 **1.** For the nuclide \( {}^{A}_{Z}\mathrm{X} \), which statement is correct?

@@ -1,5 +1,13 @@
 # Chemistry Practice Exam: Lecture 10 — Light, Quantization and Black Body Radiation
 
+**Summary**
+
+The start of quantum theory. Rutherford's planetary atom should collapse under classical physics, so something must be quantized: energy.
+
+- Light as a wave: c = νλ, amplitude and intensity, the electromagnetic spectrum
+- Black body radiation: Stefan's T⁴ law, Wien's law (Tλmax = constant), and red-hot vs white-hot
+- The classical "ultraviolet catastrophe", and Planck's fix: energy comes in quanta E = hν (h = 6.63 × 10⁻³⁴ J s)
+
 ## The Problem with Rutherford's Atom
 
 **1.** Rutherford proposed a "planetary" model in which electrons move around the nucleus. According to classical physics, what is wrong with this model?

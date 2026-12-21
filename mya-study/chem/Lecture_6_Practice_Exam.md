@@ -1,5 +1,14 @@
 # Chemistry Practice Exam: Lecture 6 — Bonding: General Concepts
 
+**Summary**
+
+The energetics of bonding. Ionic bonds form by electron transfer (ionization energy and electron affinity), and the huge lattice energy pays for it. Covalent bonds are shared electron pairs with a characteristic bond length and bond energy.
+
+- Electronegativity (Pauling scale), bond polarity, dipole moments and % ionic character
+- Ion sizes and isoelectronic series
+- Lattice energy ∝ Q₁Q₂/r, and why we get MgO and Na₂O but not Mg₂O or NaO
+- Bond energies and estimating reaction energies: ΔE = Σ(broken) – Σ(formed)
+
 ## Ionic vs Covalent; Energy Conventions
 
 **1.** What are the two fundamental types of bonding, and how do they differ?

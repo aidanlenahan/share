@@ -297,9 +297,15 @@ def main():
         for did, dname, dpath in DECKS.get(slug, []):
             decks.append({"id": did, "name": dname, "cards": parse_deck(ROOT / dpath), "href": f"cards/{did}.html", "path": dpath})
         memo = block(split_memo((ROOT / exam).read_text(encoding="utf-8").splitlines())[1])
+        lines = (ROOT / exam).read_text(encoding="utf-8").splitlines()
+        stop = next((i for i, l in enumerate(lines) if l.startswith("## ")), 0)
+        pre = [l for l in lines[1:stop] if l.strip() or True]
+        first = next((i for i, l in enumerate(pre) if l.strip()), None)
+        # opt-in: a preamble that starts with a "**Summary**" line becomes the Lecture summary card
+        summary = block(pre[first + 1:]) if first is not None and pre[first].strip() == "**Summary**" else ""
         r = ref.get(slug, {})
         data.append({"id": sid, "subject": subject, "slug": slug, "name": name, "title": r.get("subtitle", ""), "date": added_date(exam),
-                     "intro": r.get("ref_html", ""), "sections": secs, **({"memo": memo} if memo else {}), "count": n, "cards": ncards, "quizlet": quizlet,
+                     "intro": r.get("ref_html", ""), "sections": secs, **({"memo": memo} if memo else {}), **({"summary": summary} if summary else {}), "count": n, "cards": ncards, "quizlet": quizlet,
                      **({"decks": [{"name": d["name"], "href": d["href"], "count": len(d["cards"])} for d in decks]} if decks else {}),
                      "_decks": decks,
                      **({"open": True} if not mcq else {})})

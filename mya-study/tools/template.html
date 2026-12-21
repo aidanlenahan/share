@@ -213,6 +213,8 @@ h3.sec{font-size:22px;font-weight:600;letter-spacing:-.01em;margin:44px 0 14px;l
 .exp{margin-top:14px;padding:14px 16px;border-radius:10px;background:var(--sunken);font-size:15px;max-width:72ch}
 .fig{display:block;max-width:min(100%,460px);height:auto;margin:12px 0;padding:10px;background:#fff;border-radius:10px;border:1px solid var(--line,#ddd)}
 .opt .fig,.opts .fig{display:inline-block;max-width:200px;margin:4px 0;padding:6px;vertical-align:middle}
+.sumy .body p{margin:0 0 10px}
+.sumy .body ul{margin:4px 0 10px;padding-left:20px}
 .memo{margin:40px 0 24px;padding:20px 22px;border-radius:14px;background:var(--sunken);font-size:15.5px}
 .memo .sec{margin-top:0}
 .memo table{border-collapse:collapse;margin:10px 0;font-size:14.5px;display:block;overflow-x:auto;max-width:100%}
@@ -654,6 +656,7 @@ function render(){
         ${g.decks ? `<div class="decks" role="group" aria-label="Flashcards">${g.decks.map(d => `<a class="quizlet deck" href="${d.href}">${icon('cards')}${d.name} flashcards<span class="dn">${d.count}</span></a>`).join('')}</div>` : ''}
         <span class="counts">${g.cards ? `<b>${g.cards}</b> flashcards · ` : g.decks ? `<b>${g.decks.reduce((n, d) => n + d.count, 0)}</b> flashcards · ` : ''}<b>${g.count}</b> ${open ? 'open-ended problems with worked solutions' : 'practice problems'}</span>
       </div>
+      ${g.summary ? `<details class="ref sumy" open><summary>Lecture summary${icon('chev','i chev')}</summary><div class="body">${g.summary}</div></details>` : ''}
       ${g.intro.trim() ? `<details class="ref"><summary>${g.subject === 'psych' ? 'Key frameworks' : open || g.subject === 'calc' ? 'Strategy and formulas' : 'Formulas and constants'}${icon('chev','i chev')}</summary><div class="body">${g.intro}</div></details>` : ''}
     </section></aside>
     <div class="col">

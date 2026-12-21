@@ -1,5 +1,14 @@
 # Chemistry Practice Exam: Lecture 9 — Oxidation Numbers, VSEPR and Polarity
 
+**Summary**
+
+From bookkeeping to 3-D shape. Oxidation numbers assign shared electrons to the more electronegative atom (the opposite extreme from formal charge) and are used for naming and redox.
+
+- Rules for oxidation numbers (F –1, O –2 except peroxides and OF₂, H ±1)
+- VSEPR theory: steric number = atoms + lone pairs, AXₓEₑ notation, and shapes for steric numbers 2–6 (tetrahedral, trigonal pyramid, bent, see-saw, T-shape, square planar, and more)
+- Lone pairs repel more and prefer equatorial sites; VSEPR's limits (H₂S at 92°)
+- Molecular polarity: polar bonds can cancel (CO₂, CCl₄) or not (H₂O, NF₃); uses of SF₆
+
 ## Formal Charge vs Oxidation Number
 
 **1.** How do formal charges and oxidation numbers differ in the way bonds are (hypothetically) broken?

@@ -1,5 +1,14 @@
 # Chemistry Practice Exam: Lecture 11 — The Photoelectric Effect, Atomic Spectra and the Bohr Atom
 
+**Summary**
+
+Two more experiments that forced quantum theory, and the first quantum model of the atom. In the photoelectric effect, light behaves as photons (Einstein): electrons are ejected only above a threshold frequency, with KE = hν – Φ.
+
+- Line spectra: each element emits and absorbs only certain wavelengths (Balmer, Rydberg)
+- The Bohr model of hydrogen: rₙ = n²a₀, Eₙ = –R_E/n², and photons from jumps between levels
+- Series: transitions down to n = 1 are UV, to n = 2 visible, to n = 3 IR
+- Hydrogen-like ions (Z²/n² scaling), and why Bohr's model was eventually replaced
+
 ## The Photoelectric Effect
 
 **1.** Who first showed that electrons are ejected from a metal exposed to ultraviolet radiation?
