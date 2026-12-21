@@ -178,5 +178,60 @@
   "name": "Lecture 11",
   "subtitle": "Photoelectric effect · Work function · Line spectra · Balmer and Rydberg · Bohr model · Hydrogen transitions · Hydrogen-like ions · Bohr's shortcomings",
   "ref_html": "<h4>Constants and formulas</h4><ul class='flist'><li>h = 6.63 × 10⁻³⁴ J s; c = 3.00 × 10⁸ m/s</li><li>KE = hν − Φ; Φ = hν₀</li><li>rₙ = n²a₀/Z; a₀ = 0.529 Å</li><li>Eₙ = −R_E Z²/n²; R_E = 2.18 × 10⁻¹⁸ J = 13.6 eV</li><li>1/λ = R_H(1/n₁² − 1/n₂²); R_H = 1.10 × 10⁷ m⁻¹</li><li>Nₐ = 6.022 × 10²³</li></ul>"
+ },
+ "lec12": {
+  "name": "Lecture 12",
+  "subtitle": "Interference · Standing waves · de Broglie · Electron diffraction · Uncertainty principle · Schrödinger equation · Particle in a box",
+  "ref_html": "<h4>Constants and formulas</h4><ul class='flist'><li>h = 6.63 × 10⁻³⁴ J s; mₑ = 9.11 × 10⁻³¹ kg</li><li>λ = h/mv = h/p</li><li>ΔpΔx ≥ h/4π</li><li>Box: Eₙ = n²h²/8mL²</li></ul>"
+ },
+ "lec13": {
+  "name": "Lecture 13",
+  "subtitle": "Hydrogen orbitals · Quantum numbers n, l, mₗ · Angular momentum · s, p, d, f · Nodes · Radial distribution · Orbital shapes",
+  "ref_html": "<h4>Formulas</h4><ul class='flist'><li>Eₙ = −R_E Z²/n²; R_E = 2.18 × 10⁻¹⁸ J</li><li>l = 0…n−1; mₗ = −l…+l; n² orbitals per shell</li><li>|L| = √(l(l+1)) h/2π</li><li>Nodes: angular l; radial n−l−1; total n−1</li><li>Radial distribution = 4πr²R²</li></ul>"
+ },
+ "lec14": {
+  "name": "Lecture 14",
+  "subtitle": "Nodes · Hydrogen-like ions · Electron spin · Stern–Gerlach · Hartree SCF · Zeff, shielding, penetration · Aufbau and n + l · Pauli and Hund · H to Ne",
+  "ref_html": "<h4>Formulas</h4><ul class='flist'><li>Zeff = Z − S</li><li>Eₙₗ = −R_E Zeff²/n²; R_E = 13.6 eV = 2.18 × 10⁻¹⁸ J</li><li>Nodes: total n−1; angular l; radial n−1−l</li><li>Shell capacity 2n²</li></ul><h4>Filling order</h4><ul class='flist'><li>1s 2s 2p 3s 3p 4s 3d 4p 5s 4d 5p 6s 4f 5d 6p 7s 5f 6d 7p</li></ul>"
+ },
+ "lec15": {
+  "name": "Lecture 15",
+  "subtitle": "3d vs 4s · Transition metal configurations · Ions · Radius, IE and EA trends · Lewis model problems · Valence bond theory · σ and π bonds",
+  "ref_html": "<h4>Key facts</h4><ul class='flist'><li>Cr [Ar]3d⁵4s¹; Cu [Ar]3d¹⁰4s¹</li><li>Mⁿ⁺ ions: [Ar]3dⁿ (lose 4s first)</li><li>IE dips: B/Al (np), O (paired p)</li><li>Single = σ; double = σ + π; triple = σ + 2π</li></ul>"
+ },
+ "lec16": {
+  "name": "Lecture 16",
+  "subtitle": "Promotion and hybridization · sp, sp², sp³ · No d hybrids · VB theory problems · Singlet vs triplet O₂ · LCAO · Bonding and antibonding · Bond order · H₂, He₂, O₂, F₂",
+  "ref_html": "<h4>Formulas</h4><ul class='flist'><li>Bond order = (bonding e⁻ − antibonding e⁻)/2</li><li>sp: linear, 2 p left; sp²: 120°, 1 p left; sp³: tetrahedral</li></ul><h4>O₂/F₂ MO order</h4><ul class='flist'><li>σ2s &lt; σ*2s &lt; σ2p &lt; π2p &lt; π*2p &lt; σ*2p</li></ul>"
+ },
+ "lec17": {
+  "name": "Lecture 17",
+  "subtitle": "N₂ · Why B₂ and C₂ break the O₂ diagram · sp mixing · Normal vs abnormal MO order · Bond orders B₂–Ne₂ · Heteronuclear diatomics (HF, CO) · H₂O MOs and why water is bent",
+  "ref_html": "<h4>Formulas</h4><ul class='flist'><li>Bond order = (bonding e⁻ − antibonding e⁻)/2</li></ul><h4>MO orders</h4><ul class='flist'><li>Li₂–N₂: σ2s &lt; σ*2s &lt; π2p &lt; σ2p &lt; π*2p &lt; σ*2p</li><li>O₂, F₂: σ2s &lt; σ*2s &lt; σ2p &lt; π2p &lt; π*2p &lt; σ*2p</li></ul>"
+ },
+ "lec18": {
+  "name": "Lecture 18",
+  "subtitle": "Bonding models compared · VB + MO for organics · Alkanes, alkenes, alkynes · cis/trans · Butadiene and benzene π MOs · X-ray diffraction · Spectroscopy regions · Beer–Lambert",
+  "ref_html": "<h4>Formulas</h4><ul class='flist'><li>T = I_S/I_R; A = ln(I_R/I_S) = −ln T (lecture's form)</li><li>Beer–Lambert: A = εcl</li><li>E_tot = E_el + E_vib + E_rot + E_trans</li></ul><h4>Regions</h4><ul class='flist'><li>Electronic: UV-vis; vibrational: IR; rotational: microwave</li></ul>"
+ },
+ "lec19": {
+  "name": "Lecture 19",
+  "subtitle": "π → π* transitions · cis–trans isomerization and vision · Conjugation and color · Potential energy curve · Hooke's law · Vibrational levels · IR selection rules · Normal modes · IR regions · Greenhouse effect",
+  "ref_html": "<h4>Formulas</h4><ul class='flist'><li>ν = (1/2π)√(k/µ); µ = m₁m₂/(m₁+m₂)</li><li>E_v = hν(v + ½); Δv = ±1</li><li>Hooke: F = −kx; E = ½kx²</li><li>Modes: 3n−5 (linear), 3n−6 (nonlinear)</li><li>ν̃ = 1/λ (cm⁻¹)</li></ul>"
+ },
+ "lec20": {
+  "name": "Lecture 20",
+  "subtitle": "Moment of inertia · Rotational levels E = hBJ(J+1) · ΔJ = ±1 and permanent dipole · Microwave oven · NMR spin states · Shielding and chemical shift · TMS and δ · Counting signals · Integration · n + 1 splitting",
+  "ref_html": "<h4>Formulas</h4><ul class='flist'><li>I = µR<sub>e</sub>², µ = m₁m₂/(m₁+m₂)</li><li>E<sub>J</sub> = hBJ(J+1), B = h/8π²I; degeneracy 2J+1</li><li>ν(J→J+1) = 2B(J+1); line spacing 2B</li><li>δ = [(ν − ν<sub>ref</sub>)/ν<sub>ref</sub>] × 10⁶ ppm</li><li>n neighbors → n+1 lines (1:1, 1:2:1, 1:3:3:1)</li></ul>"
+ },
+ "lec21": {
+  "name": "Lecture 21",
+  "subtitle": "Transition metal definition · Characteristics and catalysis · Lanthanide contraction · Oxidation states · Ligands, coordination number, denticity · Werner's cobalt complexes · cis/trans and fac/mer · Enantiomers and chirality · Crystal field splitting",
+  "ref_html": "<h4>Oxidation number</h4><ul class='flist'><li>Metal = complex charge − Σ ligand charges</li><li>0: NH₃, H₂O, CO · −1: Cl⁻, CN⁻, OH⁻, NO₂⁻, RCO₂⁻ · −2: O²⁻</li></ul><h4>Octahedral crystal field</h4><ul class='flist'><li>e<sub>g</sub> (d<sub>x²−y²</sub>, d<sub>z²</sub>): +3/5 Δ<sub>o</sub></li><li>t<sub>2g</sub> (d<sub>xy</sub>, d<sub>xz</sub>, d<sub>yz</sub>): −2/5 Δ<sub>o</sub></li></ul>"
+ },
+ "lec22": {
+  "name": "Lecture 22",
+  "subtitle": "Octahedral vs tetrahedral splitting · High and low spin · dⁿ counts · Magnetism · Color and the spectrochemical series · Ligand field theory · Hydrocarbon classes · Isomer types and chirality · Aromatics · Functional groups · Naming",
+  "ref_html": "<h4>Crystal field</h4><ul class='flist'><li>dⁿ = group number − charge</li><li>Octahedral: three below two; tetrahedral: two below three; Δ<sub>T</sub> &lt; Δ<sub>o</sub></li><li>I⁻ &lt; Br⁻ &lt; Cl⁻ &lt; F⁻, OH⁻ &lt; H₂O &lt; NH₃ &lt; en &lt; CO, CN⁻</li></ul><h4>Hydrocarbons</h4><ul class='flist'><li>Alkane CₙH₂ₙ₊₂ (cyclic CₙH₂ₙ) · alkene CₙH₂ₙ · alkyne CₙH₂ₙ₋₂</li><li>ortho 1,2 · meta 1,3 · para 1,4</li></ul>"
  }
 }

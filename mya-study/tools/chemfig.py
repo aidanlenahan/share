@@ -160,3 +160,33 @@ def lewis(f, atoms, bonds=(), pairs=None, charges=None, dots=None, size=22, dx=0
         x, y, s = atoms[k]
         f.circle(x + dx + size * 0.8, y + dy - size * 0.72, size * 0.33, fill="#fff", stroke=color, w=1.3)
         f.text(x + dx + size * 0.8, y + dy - size * 0.74, q, size=int(size * 0.55), color=color)
+
+
+def _spins(n_orb, n_e):
+    """Hund filling: list per orbital of 'u', 'ud' or ''."""
+    occ = [""] * n_orb
+    for i in range(n_e):
+        k = i % n_orb if i < n_orb else (i - n_orb) % n_orb
+        occ[k] += "u" if i < n_orb else "d"
+    return occ
+
+
+def mo_level(f, x, y, n_orb, n_e, w=34, gap=10, label=None, label_side="right", size=13):
+    """Draw n_orb degenerate levels centred at x, filled with n_e electrons (Hund's rule)."""
+    total = n_orb * w + (n_orb - 1) * gap
+    x0 = x - total / 2
+    for i, o in enumerate(_spins(n_orb, n_e)):
+        xa = x0 + i * (w + gap)
+        f.line(xa, y, xa + w, y, w=2.2)
+        cx = xa + w / 2
+        if o == "u":
+            f.arrow(cx, y + 9, cx, y - 13, w=1.6, head=6)
+        elif o == "ud":
+            f.arrow(cx - 5, y + 9, cx - 5, y - 13, w=1.6, head=6)
+            f.arrow(cx + 5, y - 13, cx + 5, y + 9, w=1.6, head=6)
+    if label:
+        if label_side == "right":
+            f.text(x0 + total + 8, y, label, size=size, anchor="start")
+        else:
+            f.text(x0 - 8, y, label, size=size, anchor="end")
+    return (x0, x0 + total)
