@@ -1,5 +1,14 @@
 # Chemistry Practice Exam: Lecture 1 — Review of Basic Chemical Concepts
 
+**Summary**
+
+A tour of why chemistry matters. It starts with alchemy (Newton was a secret alchemist) and the periodic table, then asks which elements are most common: oxygen and silicon dominate the Earth's surface, while O, C and H dominate the body ("Calcium CHNOPS"). Some elements are "endangered" because use scatters them (P, Li, In), so recycling matters.
+
+- Trace metals: iron in hemoglobin; tetrahedral Zn(II) enzyme sites built from His, Cys, Asp and Glu
+- Agriculture: the Haber process (N₂ + 3H₂ ⇌ 2NH₃) feeds about 40% of the world and fueled WWI explosives
+- Medicine: penicillin, Taxol and cisplatin
+- Materials and environment: polyethylene, and hydrodesulfurization (removing S from crude oil)
+
 ## Alchemy and the Periodic Table
 
 **1.** Before modern chemistry there was alchemy. According to the lecture, what was a supreme quest of alchemy?

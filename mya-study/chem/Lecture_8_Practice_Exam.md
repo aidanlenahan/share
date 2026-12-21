@@ -1,5 +1,13 @@
 # Chemistry Practice Exam: Lecture 8 — Drawing Lewis Structures, Resonance and the Octet Rule
 
+**Summary**
+
+A step-by-step recipe for drawing Lewis structures and handling cases where one structure is not enough. Learn the common motifs (which bonding patterns give 0, +1 or –1 formal charge), then move electron pairs until every atom has an octet.
+
+- Worked examples: CO₂, POCl₃, O₃, NO₃⁻, N₂O, ClO₄⁻
+- Resonance: the real molecule is an average, which gives fractional bond orders (O₃ 1.5, benzene 1.5, NO₃⁻ 1.33)
+- Octet-rule breakdowns: odd-electron molecules (NO, NO₂), hypovalent BH₃ and BF₃, and "hypervalent" XeF₂, PF₅ and SF₆, which do not really use d orbitals
+
 ## Common Motifs and Formal Charges
 
 **1.** According to the lecture, when is the formal charge on an atom zero?

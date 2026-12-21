@@ -1,5 +1,14 @@
 # Chemistry Practice Exam: Lecture 7 — Lewis Structures, Dative Bonds and Formal Charge
 
+**Summary**
+
+Lewis structures: how to represent bonding with dots and lines. Only valence electrons matter, and atoms tend to reach an octet (H a duet).
+
+- Lewis dot symbols and simple molecules: CH₄, NH₃, H₂O, HF, and electron-poor BH₃
+- Dative (coordinate) bonds and Lewis acids/bases: H₃N→BH₃
+- Formal charge = valence – lone-pair electrons – bonds, and quick electron counting
+- Why CO (⁻C≡O⁺) differs from N₂ even though both have a triple bond
+
 ## Valence and Core Electrons
 
 **1.** To a first approximation, the chemistry of an element depends on:

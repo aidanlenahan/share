@@ -1,5 +1,13 @@
 # Chemistry Practice Exam: Lecture 2 — Atoms, Molecules and Ions (Part 1)
 
+**Summary**
+
+How chemists learned what matter is made of. It defines elements (same atomic number), compounds, mixtures and allotropes, then traces the laws that led to atoms: conservation of mass (Lavoisier), definite proportions (Proust) and multiple proportions (Dalton).
+
+- Dalton's atomic theory, and which postulates turned out wrong (isotopes, divisible atoms)
+- Gay-Lussac's combining gas volumes, Avogadro's hypothesis, and Cannizzaro's atomic masses
+- Inside the atom: Thomson's electron (e/m), Millikan's charge, the plum pudding model, and Rutherford's gold foil experiment revealing a tiny, dense nucleus
+
 ## Defining an Element
 
 **1.** Boyle's early definition of an element was "a substance that could not be broken down into two or more simpler substances." Why does the lecture call this definition obsolete?

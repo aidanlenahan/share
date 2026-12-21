@@ -1,5 +1,14 @@
 # Chemistry Practice Exam: Lecture 5 — Stoichiometry
 
+**Summary**
+
+Stoichiometry: turning chemical equations into amounts. Atomic masses come from the mass spectrometer (relative to ¹²C) and are weighted averages of isotopes.
+
+- The mole and Avogadro's number (6.022 × 10²³), molar mass, and molar gas volume (22.4 L at STP)
+- Mass percent, empirical vs molecular formulas, and combustion analysis
+- Balancing equations
+- Limiting reactant (smallest moles ÷ coefficient), theoretical yield and percent yield
+
 ## Atomic Masses and the Mass Spectrometer
 
 **1.** Accurate relative atomic masses required the invention of which instrument?
